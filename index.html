@@ -53,6 +53,23 @@
 .override-box{background:#fff;border:1px solid #c9d1bc;border-radius:9px;padding:10px 12px;margin-top:10px;font-size:13px}
 .override-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .override-row input{flex:1 1 200px;margin-top:0;padding:7px 9px;font-size:13px}
+.goal-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.goal-chip{padding:9px 13px;border-radius:11px;border:1px solid var(--line);background:#fffdf6;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;line-height:1.35}
+.goal-chip.selected{border-color:var(--accent);background:#fdf3dc;color:var(--accent);font-weight:700;box-shadow:0 0 0 2px rgba(176,91,59,.14)}
+.concept-live{margin:14px 0 0;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:#faf4e4;font-size:13.5px}
+.concept-live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 14px;margin-top:8px}
+.concept-live-item{font-size:13px;line-height:1.4}
+.concept-live-item strong{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.vp-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;margin-right:6px;vertical-align:middle}
+.vp-badge.confirmed{background:#e4efe0;color:#2f5e3b}
+.vp-badge.partial{background:#fae9c8;color:#7a4b10}
+.vp-badge.suggested{background:#f3e6e2;color:#8e4329}
+.vp-badge.open{background:#ece6d7;color:var(--muted)}
+.vp-note{margin:8px 0 12px;padding:9px 12px;border-radius:10px;background:#f7f1e1;border:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.rooms-subnav{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px;padding:8px 10px;border-radius:12px;background:#f7f0df;border:1px solid var(--line)}
+.rooms-subnav .room-tab{padding:7px 10px;font-size:12.5px}
+@media (max-width:720px){.concept-grid{grid-template-columns:1fr}}
 .help-bar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .help-box{background:#eef3e2;border-left:3px solid #557d58;border-radius:6px;padding:10px 12px;font-size:13px;margin:8px 0}
 .status-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--edge)}
@@ -168,6 +185,60 @@ const words = {
     l3SetupCanSkip:'Необязательно выбирать всё сразу — ты можешь войти в первую комнату и вернуться к основе в любой момент.',
     l3BackSetup:'← К основе дома',
     l3BackPrevRoom:'← В предыдущую комнату',
+    l3QuickTab:'Быстрый путь',
+    l3QuickBadge:'Основной путь',
+    l3DetailedToggle:'Проработать детали (4 комнаты)',
+    l3DetailedHint:'По желанию: здесь можно самостоятельно продумать разделы, списки и правила — но для обращения к Асе это необязательно.',
+    l3GoalsHeading:'Зачем ты создаёшь этот продукт?',
+    l3GoalsHint:'Можно выбрать одну или несколько целей сразу — если продукт решает несколько задач.',
+    l3GoalsCustom:'Опиши свою цель своими словами',
+    l3GoalsPicked:'Выбранные цели:',
+    l3ToQuick:'Перейти к быстрому пути →',
+    l3OrDetailed:'Или сразу открыть 4 подробные комнаты',
+    l3QuickTitle:'Быстрый путь к концепции',
+    l3QuickSub:'Короткие вопросы на обычном языке. Можно пропустить любой шаг или посмотреть результат в любой момент — а сложные детали оставим исполнителю.',
+    l3QuickViewNow:'Посмотреть, что получилось →',
+    l3QuickUseDiff:'Использовать отличие из 2-го уровня и уточнить',
+    l3QuickGoalsPrefill:'Уже выбрано в основе дома:',
+    l3QuickDetailedPreserved:'В 4 комнатах уже есть подробные настройки по этому разделу — они сохранены.',
+    l3QuickOpenDetails:'Открыть в комнате',
+    l3QuickLiveTitle:'Как складывается твой дом',
+    l3QuickLiveEmpty:'Ещё не уточнено (обсудим с исполнителем)',
+    l3QuickDefer:'Обсудить с исполнителем',
+    l3QuickToConcept:'Посмотреть концепцию и проверить →',
+    l3QuickStepPrefix:'Шаг',
+    l3ConceptTab:'Концепция и проверка',
+    l3ConceptDisclaimer:'Это предварительный сценарий концепции на основе ваших ответов, а не работающий прототип и не подтверждение спроса.',
+    l3ConceptStatusConfirmed:'Подтверждено вами',
+    l3ConceptStatusPartial:'Частично уточнено',
+    l3ConceptStatusSuggested:'Предложение игры (не подтверждено)',
+    l3ConceptStatusOpen:'Обсудим с исполнителем',
+    l3ConceptEdit:'Изменить',
+    l3ConceptBackSummary:'← Вернуться к концепции',
+    l3ConceptTZTitle:'Предварительный проект ТЗ',
+    l3ConceptTZSub:'Здесь собрано всё, что уже определено по идее. Недостающие детали честно вынесены в список вопросов для совместной проработки с исполнителем.',
+    l3ConceptOpenListTitle:'Вопросы для совместной проработки с исполнителем',
+    l3ConceptOpenDefault:['Проектирование структуры экранов и интерфейса','Детальные правила обработки и сценарии исключений','Выбор технологий и техническая реализация'],
+    l3ConceptReadyNote:'Опорные решения концепции',
+    l3ConceptNextTitle:'Что можно сделать дальше',
+    l3ConceptNextSub:'Ты уже проделал полезную работу над идеей. Оставшиеся детали можно спокойно обсудить с Асей — проходить 4 комнаты для этого необязательно.',
+    l3ActionSaveMap:'Сохранить и вернуться в квартал',
+    l3ActionLater:'Продолжить позднее',
+    l3ActionDetails:'Проработать детали (4 комнаты)',
+    l3ActionContactAsya:'Обсудить реализацию с Асей',
+    l3ConceptDraftTitle:'Черновик обращения к Асе (сформирован локально)',
+    l3ConceptDraftHint:'Ничего не отправляется автоматически. Просмотри текст, скопируй его и перейди на Portfo.ru по ссылке ниже, когда будешь готов.',
+    l3ConceptCopy:'Скопировать черновик',
+    l3ConceptOpenPortfo:'Перейти на Portfo.ru ↗',
+    l3ConceptVisitorSteps:['1. Зачем посетитель приходит','2. Что он сможет сделать','3. Какую пользу получит','4. Что произойдёт после этого'],
+    l3QuickQuestions:[
+      { id:'goal', title:'Чего ты хочешь добиться с помощью своего продукта?', why:'Помогает сразу понять главный коммерческий или практический смысл проекта — от этого зависит вся концепция.' },
+      { id:'audience', title:'Кому и в какой ситуации он будет полезен?', why:'Опиши простыми словами, кто откроет продукт и в какой ситуации это произойдёт. Выдумывать проблемы за аудиторию не нужно.' },
+      { id:'actions', title:'Что человек сможет сделать внутри продукта?', why:'Достаточно 1–2 фраз о главном действии. Проектировать алгоритмы, кнопки и экраны не нужно — это задача исполнителя.' },
+      { id:'benefit', title:'Какую пользу он получит?', why:'Что ценного человек увидит или поймёт, чтобы продукт действительно оказался полезным.' },
+      { id:'next_step', title:'Что ты предложишь ему после этого?', why:'Например, обсудить настройку под его задачи, оставить обращение, сохранить результат или перейти к следующему шагу.' },
+      { id:'materials', title:'Есть ли у тебя материалы или пожелания, которые помогут воплотить идею?', why:'Любые наброски, примеры, пожелания по внешнему виду или срокам. Если пока ничего нет — это абсолютно нормально.' }
+    ],
     l3NextRoomPrefix:'Перейти в комнату',
     l3ContinueAt:'Продолжить:',
     l3SwitchTypeConfirm:'В комнатах уже есть сохранённые ответы. При смене типа продукта старые ответы НЕ удалятся, но часть из них будет отмечена как «требует пересмотра». Сменить тип продукта?',
@@ -326,6 +397,60 @@ const words = {
     l3SetupCanSkip:'You do not have to decide everything now — you can enter Room 1 and return here anytime.',
     l3BackSetup:'← Back to foundation',
     l3BackPrevRoom:'← Previous room',
+    l3QuickTab:'Quick path',
+    l3QuickBadge:'Main path',
+    l3DetailedToggle:'Work on details (4 rooms)',
+    l3DetailedHint:'Optional: here you can detail sections, lists, and rules yourself — not required to contact Asya.',
+    l3GoalsHeading:'What do you want to achieve with this product?',
+    l3GoalsHint:'You can select one or several goals if your product serves multiple purposes.',
+    l3GoalsCustom:'Describe your goal in your own words',
+    l3GoalsPicked:'Selected goals:',
+    l3ToQuick:'Go to Quick path →',
+    l3OrDetailed:'Or open the 4 detailed rooms directly',
+    l3QuickTitle:'Quick path to concept',
+    l3QuickSub:'Short plain-language questions. Skip any step or preview what you have at any moment — complex design details stay with the developer.',
+    l3QuickViewNow:'See what we have so far →',
+    l3QuickUseDiff:'Use your edge from Level 2 and refine',
+    l3QuickGoalsPrefill:'Already chosen in foundation:',
+    l3QuickDetailedPreserved:'Detailed settings already exist in the 4 rooms for this area — they are preserved.',
+    l3QuickOpenDetails:'Open in room',
+    l3QuickLiveTitle:'How your house is taking shape',
+    l3QuickLiveEmpty:'Not specified yet (to discuss with developer)',
+    l3QuickDefer:'Discuss with developer',
+    l3QuickToConcept:'View concept and check →',
+    l3QuickStepPrefix:'Step',
+    l3ConceptTab:'Concept & check',
+    l3ConceptDisclaimer:'This is a preliminary concept scenario based on your answers, not a working prototype or proof of demand.',
+    l3ConceptStatusConfirmed:'Confirmed by you',
+    l3ConceptStatusPartial:'Partially defined',
+    l3ConceptStatusSuggested:'Game suggestion (unconfirmed)',
+    l3ConceptStatusOpen:'To discuss with developer',
+    l3ConceptEdit:'Edit',
+    l3ConceptBackSummary:'← Back to concept',
+    l3ConceptTZTitle:'Preliminary project brief',
+    l3ConceptTZSub:'Everything already defined for your idea. Missing details are listed honestly as open questions to work through with the developer.',
+    l3ConceptOpenListTitle:'Open questions for joint work with the developer',
+    l3ConceptOpenDefault:['Screen structure and interface design','Detailed processing rules and edge cases','Technology choice and implementation'],
+    l3ConceptReadyNote:'Core concept pillars',
+    l3ConceptNextTitle:'What you can do next',
+    l3ConceptNextSub:'You have already done valuable work on your idea. Remaining details can be discussed with Asya — completing the 4 rooms is not required.',
+    l3ActionSaveMap:'Save and return to district',
+    l3ActionLater:'Continue later',
+    l3ActionDetails:'Work on details (4 rooms)',
+    l3ActionContactAsya:'Discuss implementation with Asya',
+    l3ConceptDraftTitle:'Draft message to Asya (created locally)',
+    l3ConceptDraftHint:'Nothing is sent automatically. Review the text, copy it, and open Portfo.ru via the link below whenever you are ready.',
+    l3ConceptCopy:'Copy draft',
+    l3ConceptOpenPortfo:'Open Portfo.ru ↗',
+    l3ConceptVisitorSteps:['1. Why the visitor comes','2. What they can do','3. What value they get','4. What happens next'],
+    l3QuickQuestions:[
+      { id:'goal', title:'What do you want to achieve with your product?', why:'Clarifies the main business or practical purpose — everything else builds on this.' },
+      { id:'audience', title:'Who is it useful for and in what situation?', why:'Describe in plain words who opens the product and when. No need to invent problems.' },
+      { id:'actions', title:'What can a person do inside the product?', why:'1–2 sentences about the main action are enough. Algorithms, screens, and architecture are the developer’s job.' },
+      { id:'benefit', title:'What value do they get?', why:'What useful outcome makes the product genuinely helpful to the visitor.' },
+      { id:'next_step', title:'What will you offer them after that?', why:'For example, tailored customization for their workflow, contacting you, or saving the result.' },
+      { id:'materials', title:'Do you have any materials or wishes that will help bring the idea to life?', why:'Notes, examples, style or timing wishes. Having nothing prepared yet is completely fine.' }
+    ],
     l3NextRoomPrefix:'Go to Room',
     l3ContinueAt:'Continue:',
     l3SwitchTypeConfirm:'You already have saved answers in the rooms. Switching product type will NOT delete them, but some answers will be marked “Needs review”. Switch product type?',
@@ -579,10 +704,24 @@ const blankRooms = () => ({
   result: { answers: {}, updatedAt: null },
   functionality: { answers: {}, updatedAt: null }
 });
-const interiorViews = ['setup','content','mechanics','result','functionality','summary'];
+const interiorViews = ['setup','quick','content','mechanics','result','functionality','summary'];
+const businessGoalCatalog = [
+  { id:'free_to_paid_custom', label:['Дать бесплатную базовую версию, а затем предлагать платную настройку под клиента','Offer a free basic version, then paid customization for the client'] },
+  { id:'attract_clients', label:['Привлечь новых клиентов и получить обращения','Attract new clients and receive inquiries'] },
+  { id:'sell_product', label:['Продавать сам цифровой продукт или доступ к нему','Sell the digital product or paid access to it'] },
+  { id:'internal_tool', label:['Решить внутреннюю задачу своей компании или команды','Solve an internal task for my company or team'] },
+  { id:'educate_showcase', label:['Обучать, помогать разбираться в теме или показывать свой опыт','Educate, help people understand a topic, or showcase expertise'] },
+  { id:'other', label:['Свой вариант','My own goal'] }
+];
+const businessGoalIds = businessGoalCatalog.map(g => g.id);
 const blankInterior = () => ({
   started: false,
   completed: false,
+  pathMode: 'quick',
+  detailedOpen: false,
+  quickStep: 0,
+  businessGoals: [],
+  businessGoalCustom: '',
   activeRoom: 'content',
   activeView: 'setup',
   activeStep: { content: 0, mechanics: 0, result: 0, functionality: 0 },
@@ -754,9 +893,17 @@ const migrateState = raw => {
   saved.implementationFormatCustom = typeof saved.implementationFormatCustom === 'string' ? saved.implementationFormatCustom : '';
   const rawInt = raw.interior && typeof raw.interior === 'object' ? raw.interior : {};
   const rawSteps = rawInt.activeStep && typeof rawInt.activeStep === 'object' ? rawInt.activeStep : {};
+  const cleanRooms = sanitizeRooms(rawInt.rooms);
+  const hasExistingRoomAnswers = roomIds.some(rid => Object.values(cleanRooms[rid]?.answers || {}).some(a => a && (a.value?.trim() || (a.items && a.items.length > 0))));
+  const rawGoals = Array.isArray(rawInt.businessGoals) ? [...new Set(rawInt.businessGoals.filter(g => businessGoalIds.includes(g)))] : [];
   saved.interior = {
     started: Boolean(rawInt.started),
     completed: Boolean(rawInt.completed),
+    pathMode: rawInt.pathMode === 'detailed' || (!rawInt.pathMode && hasExistingRoomAnswers) ? 'detailed' : 'quick',
+    detailedOpen: typeof rawInt.detailedOpen === 'boolean' ? rawInt.detailedOpen : hasExistingRoomAnswers,
+    quickStep: Number.isInteger(rawInt.quickStep) && rawInt.quickStep >= 0 && rawInt.quickStep <= 5 ? rawInt.quickStep : 0,
+    businessGoals: rawGoals,
+    businessGoalCustom: typeof rawInt.businessGoalCustom === 'string' ? rawInt.businessGoalCustom.slice(0, 240) : '',
     activeRoom: roomIds.includes(rawInt.activeRoom) ? rawInt.activeRoom : 'content',
     activeView: interiorViews.includes(rawInt.activeView) ? rawInt.activeView : 'setup',
     activeStep: {
@@ -767,7 +914,7 @@ const migrateState = raw => {
     },
     existingMaterialsNote: typeof rawInt.existingMaterialsNote === 'string' ? rawInt.existingMaterialsNote : '',
     helperDrafts: sanitizeHelperDrafts(rawInt.helperDrafts),
-    rooms: sanitizeRooms(rawInt.rooms)
+    rooms: cleanRooms
   };
   saved.vault = sanitizeVault(raw.vault);
   saved.publicProfile = sanitizePublicProfile(raw.publicProfile);
@@ -1533,6 +1680,137 @@ function answerPreviewText(ans) {
   if (ans.items && ans.items.length > 0) return ans.items.map(i => i.text).join('; ');
   return ans.value || '';
 }
+function getQuickField(stepId, type = state.productType) {
+  if (stepId === 'goal') return { room: 'content', key: 'business_goal' };
+  if (stepId === 'audience') return { room: 'content', key: 'audience' };
+  if (stepId === 'actions') {
+    if (type === 'landing') return { room: 'mechanics', key: 'target_actions' };
+    if (type === 'catalog') return { room: 'mechanics', key: 'catalog_search' };
+    if (type === 'game') return { room: 'mechanics', key: 'game_rules' };
+    if (type === 'checklist' || type === 'quiz' || type === 'calculator') return { room: 'mechanics', key: 'entry_point' };
+    return { room: 'mechanics', key: 'visitor_actions' };
+  }
+  if (stepId === 'benefit') return { room: 'result', key: 'visitor_benefit' };
+  if (stepId === 'next_step') return { room: 'result', key: 'next_step' };
+  if (stepId === 'materials') return { room: null, key: 'existingMaterialsNote' };
+  return null;
+}
+
+function getQuickDetailedRefs(stepId, record = state) {
+  const pt = record.productType;
+  const r = record.interior?.rooms || {};
+  const check = (rm, keys) => keys.filter(k => isTouchedAnswer(r[rm]?.answers?.[k])).map(k => ({ room: rm, key: k }));
+  if (stepId === 'actions') {
+    if (pt === 'checklist') return check('mechanics', ['answer_options','processing_rules','problem_detection','branching_rules']);
+    if (pt === 'quiz') return check('mechanics', ['answer_options','processing_rules']);
+    if (pt === 'calculator') return check('mechanics', ['calc_logic','calc_recalc']);
+    if (pt === 'landing') return check('mechanics', ['form_fields_destination','after_action']);
+    if (pt === 'catalog') return check('mechanics', ['catalog_action']);
+    return check('mechanics', ['processing_rules']);
+  }
+  if (stepId === 'benefit') return check('result', ['result_view','recommendations_logic','result_export']);
+  return [];
+}
+
+function formatBusinessGoals(record = state) {
+  const ids = record.interior?.businessGoals || [];
+  const parts = [];
+  for (const gid of ids) {
+    if (gid === 'other') {
+      if (record.interior?.businessGoalCustom?.trim()) parts.push(record.interior.businessGoalCustom.trim());
+    } else {
+      const obj = businessGoalCatalog.find(g => g.id === gid);
+      if (obj) parts.push(local(obj.label));
+    }
+  }
+  return parts;
+}
+
+function buildQuickConcept(record = state) {
+  const r = record.interior?.rooms || {};
+  const pt = record.productType;
+  const goalsList = formatBusinessGoals(record);
+  const readAns = (stepId) => {
+    const f = getQuickField(stepId, pt);
+    if (!f) return { text: '', status: 'open', ans: null, room: null, key: null };
+    if (f.room === null) {
+      const note = (record.interior?.existingMaterialsNote || '').trim();
+      return { text: note, status: note ? 'confirmed' : 'open', ans: null, room: null, key: f.key };
+    }
+    const ans = r[f.room]?.answers?.[f.key] || null;
+    const rawText = (ans?.value || '').trim();
+    if (!ans || !rawText) {
+      return { text: '', status: 'open', ans, room: f.room, key: f.key };
+    }
+    if (ans.status === 'suggested') return { text: rawText, status: 'suggested', ans, room: f.room, key: f.key };
+    if (ans.status === 'partial') return { text: rawText, status: 'partial', ans, room: f.room, key: f.key };
+    if (ans.status === 'need_help' || ans.status === 'unsure' || ans.status === 'unanswered') return { text: rawText, status: 'open', ans, room: f.room, key: f.key };
+    return { text: rawText, status: 'confirmed', ans, room: f.room, key: f.key };
+  };
+
+  const goalAns = readAns('goal');
+  const goalText = [goalsList.join('; '), goalAns.text].filter(Boolean).join('. ');
+  const goalStatus = goalAns.status !== 'open' ? goalAns.status : (goalsList.length ? 'confirmed' : 'open');
+
+  const audience = readAns('audience');
+  const actions = readAns('actions');
+  const benefit = readAns('benefit');
+  // Also fallback to result_view if user filled it in detailed rooms but not visitor_benefit
+  const resViewAns = r.result?.answers?.result_view;
+  const benefitFinal = benefit.text ? benefit : (resViewAns?.value?.trim() ? {
+    text: resViewAns.value.trim(),
+    status: resViewAns.status === 'suggested' ? 'suggested' : resViewAns.status === 'partial' ? 'partial' : isConfirmedAnswer(resViewAns) ? 'confirmed' : 'open',
+    ans: resViewAns, room: 'result', key: 'result_view'
+  } : benefit);
+  const nextStep = readAns('next_step');
+  const materials = readAns('materials');
+
+  const pillars = [
+    { stepIdx: 0, id: 'goal', text: goalText, status: goalStatus, room: 'content', key: 'business_goal' },
+    { stepIdx: 1, id: 'audience', text: audience.text, status: audience.status, room: audience.room, key: audience.key },
+    { stepIdx: 2, id: 'actions', text: actions.text, status: actions.status, room: actions.room, key: actions.key },
+    { stepIdx: 3, id: 'benefit', text: benefitFinal.text, status: benefitFinal.status, room: benefitFinal.room, key: benefitFinal.key },
+    { stepIdx: 4, id: 'next_step', text: nextStep.text, status: nextStep.status, room: nextStep.room, key: nextStep.key },
+    { stepIdx: 5, id: 'materials', text: materials.text, status: materials.status, room: null, key: 'existingMaterialsNote' }
+  ];
+  const confirmedPillars = pillars.slice(0, 5).filter(p => p.status === 'confirmed').length;
+  return { pillars, goalsList, confirmedPillars };
+}
+
+function buildConceptDraftText(record = state) {
+  const w = t();
+  const concept = buildQuickConcept(record);
+  const ptObj = productCatalog.find(p => p.id === record.productType);
+  const ptLabel = ptObj ? local(ptObj.label) + (record.productType === 'other' && record.productTypeCustom ? `: ${record.productTypeCustom}` : '') : w.undecided;
+  const implObj = implCatalog.find(f => f.id === record.implementationFormat);
+  const implLabel = implObj ? local(implObj.label) + (record.implementationFormat === 'other' && record.implementationFormatCustom ? `: ${record.implementationFormatCustom}` : '') : w.undecided;
+  const lines = [
+    `${w.ideaTitle}: ${record.idea || '—'}`,
+    `${w.diffTitle}: ${record.difference || '—'}`,
+    `${w.l3SetupReadyType}: ${ptLabel}`,
+    `${w.l3SetupReadyImpl}: ${implLabel}`,
+    ''
+  ];
+  const openQuestions = [];
+  concept.pillars.forEach((p, idx) => {
+    const qTitle = w.l3QuickQuestions[idx]?.title || p.id;
+    if (p.text && p.status === 'confirmed') {
+      lines.push(`${qTitle}\n${p.text}`);
+    } else if (p.text && p.status === 'partial') {
+      lines.push(`${qTitle} [${w.l3ConceptStatusPartial}]\n${p.text}`);
+      openQuestions.push(qTitle);
+    } else if (p.text && p.status === 'suggested') {
+      lines.push(`${qTitle} [${w.l3ConceptStatusSuggested}]\n${p.text}`);
+      openQuestions.push(qTitle);
+    } else {
+      openQuestions.push(qTitle);
+    }
+  });
+  lines.push('', `${w.l3ConceptOpenListTitle}:`);
+  [...openQuestions, ...w.l3ConceptOpenDefault].forEach(item => lines.push(`- ${item}`));
+  return lines.join('\n');
+}
+
 function buildVisitorScenario(record = state) {
   const r = record.interior.rooms;
   const activeByRoom = Object.fromEntries(roomIds.map(rid => [rid, new Set(getRoomQuestions(rid, record.productType, record).map(q => q.key))]));
@@ -2051,6 +2329,41 @@ function persistHelperDraft() {
 
 function flushDraftBeforeNav() {
   if (helpOpenKey && helperState.key === helpOpenKey) persistHelperDraft();
+  const qForm = app.querySelector('form[data-form="quickAnswer"]');
+  if (qForm) {
+    const stepId = qForm.dataset.stepid;
+    const ta = qForm.querySelector('textarea[name="value"]');
+    if (stepId && ta) {
+      const val = ta.value.trim();
+      const field = getQuickField(stepId, state.productType);
+      if (field && field.room === null) {
+        if (val !== (state.interior.existingMaterialsNote || '').trim()) {
+          state.interior.existingMaterialsNote = val.slice(0, 600);
+          save();
+        }
+      } else if (field && field.room) {
+        const cur = state.interior.rooms[field.room]?.answers?.[field.key];
+        const prevVal = (cur?.value || '').trim();
+        if (val !== prevVal) {
+          if (cur?.status === 'suggested') {
+            setRoomAnswer(field.room, field.key, val, val ? 'suggested' : 'unanswered', 'game', { needsReview: false, openSubQuestions: [] });
+          } else {
+            const keepPartial = Boolean(val && cur?.status === 'partial' && cur.openSubQuestions?.length);
+            const nextStatus = val ? (keepPartial ? 'partial' : 'user_answer') : (cur && ['unsure','need_help','not_applicable'].includes(cur.status) ? cur.status : 'unanswered');
+            setRoomAnswer(field.room, field.key, val, nextStatus, 'user', {
+              needsReview: false,
+              openSubQuestions: keepPartial ? cur.openSubQuestions : []
+            });
+          }
+          if (prevVal && prevVal !== val) {
+            const refs = [...getDownstreamRefs(field.room, field.key, state), ...getQuickDetailedRefs(stepId, state)];
+            if (refs.length) { markLinkedForReview(refs, 'quick_changed'); save(); }
+          }
+        }
+      }
+    }
+    return;
+  }
   const ta = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"]');
   if (!ta) return;
   const form = ta.closest('form');
@@ -2127,18 +2440,23 @@ function renderHelperWizard(roomId, q, w) {
   </div>`;
 }
 
+let summaryDraftVisible = false;
+
 function renderInterior() {
   const w = t();
   const view = interiorViews.includes(state.interior.activeView) ? state.interior.activeView : 'setup';
   const metrics = getInteriorMetrics(state);
+  const concept = buildQuickConcept(state);
   const scenario = scenarios[state.scene];
   const ptObj = productCatalog.find(p => p.id === state.productType);
   const ptText = ptObj ? local(ptObj.label) + (state.productType === 'other' && state.productTypeCustom ? `: ${state.productTypeCustom}` : '') : w.undecided;
+  const showRoomsNav = state.interior.detailedOpen || roomIds.includes(view);
 
   let bodyHtml = '';
   if (view === 'setup') bodyHtml = renderSetupView(w);
+  else if (view === 'quick') bodyHtml = renderQuickView(w, concept);
   else if (roomIds.includes(view)) bodyHtml = renderRoomView(view, w);
-  else bodyHtml = renderSummaryView(w, metrics);
+  else bodyHtml = renderSummaryView(w, metrics, concept);
 
   app.innerHTML = `${corruptedBanner()}<section class="interior">
     <div class="interior-head">
@@ -2153,17 +2471,25 @@ function renderInterior() {
       <span><strong>${esc(w.model)}:</strong> ${esc(local(scenario.model))}</span>
       <span><strong>${esc(w.format)}:</strong> ${esc(ptText)}</span>
     </div>
-    <div class="metrics-bar">
-      <div class="metric"><strong>${esc(w.l3ProgressPass)}:</strong> ${metrics.passed} / ${metrics.total} (${metrics.passPct}%)
-        <div class="metric-track"><div class="metric-fill" style="width:${metrics.passPct}%"></div></div></div>
-      <div class="metric"><strong>${esc(w.l3ProgressReady)}:</strong> ${metrics.ready} / ${metrics.total} (${metrics.readyPct}%)
-        <div class="metric-track"><div class="metric-fill ready" style="width:${metrics.readyPct}%"></div></div></div>
-    </div>
     <nav class="house-nav" aria-label="${esc(w.l3Title)}">
       <button type="button" class="room-tab ${view==='setup'?'active':''}" data-action="iView" data-id="setup">
         <strong>⌂ ${esc(w.l3Setup)}</strong>
-        <span class="room-badge ${state.productType?'done':''}">${esc(state.productType ? ptText.slice(0,22) : w.undecided)}</span>
+        <span class="room-badge ${state.productType || state.interior.businessGoals.length?'done':''}">${esc(state.productType ? ptText.slice(0,22) : w.undecided)}</span>
       </button>
+      <button type="button" class="room-tab ${view==='quick'?'active':''}" data-action="iView" data-id="quick">
+        <strong>✦ ${esc(w.l3QuickTab)}</strong>
+        <span class="room-badge ${concept.confirmedPillars>=3?'done':'progress'}">${concept.confirmedPillars}/5</span>
+      </button>
+      <button type="button" class="room-tab ${view==='summary'?'active':''}" data-action="iView" data-id="summary">
+        <strong>★ ${esc(w.l3ConceptTab)}</strong>
+        <span class="room-badge ${concept.confirmedPillars>=3?'done':'progress'}">${esc(w.l3ConceptReadyNote.split(' ')[0])}</span>
+      </button>
+      <button type="button" class="room-tab ${roomIds.includes(view)?'active':''}" data-action="toggleDetailedNav">
+        <strong>⊞ ${esc(w.l3DetailedToggle)}</strong>
+        <span class="room-badge ${metrics.ready>0?'progress':''}">${metrics.ready}/${metrics.total}</span>
+      </button>
+    </nav>
+    ${showRoomsNav ? `<div class="rooms-subnav">
       ${roomIds.map((rid, idx) => {
         const st = getRoomStatus(rid, state);
         return `<button type="button" class="room-tab ${view===rid?'active':''}" data-action="iView" data-id="${rid}">
@@ -2171,11 +2497,7 @@ function renderInterior() {
           <span class="room-badge ${st}">${esc(w.l3RoomStatus[st])}</span>
         </button>`;
       }).join('')}
-      <button type="button" class="room-tab ${view==='summary'?'active':''}" data-action="iView" data-id="summary">
-        <strong>★ ${esc(w.l3Summary)}</strong>
-        <span class="room-badge ${metrics.openCount===0 && metrics.total>0?'done':'progress'}">${metrics.ready}/${metrics.total}</span>
-      </button>
-    </nav>
+    </div>` : ''}
     ${bodyHtml}
     <p class="notice" id="notice" role="status">${esc(saveError || notice)}</p>
   </section>`;
@@ -2185,11 +2507,12 @@ function continueLabel() {
   const w = t();
   if (!state.interior.started) return w.l3Start;
   const v = state.interior.activeView;
+  if (v === 'quick') return `${w.l3ContinueAt} ${w.l3QuickTab} →`;
   if (roomIds.includes(v)) {
     const idx = roomIds.indexOf(v) + 1;
     return `${w.l3ContinueAt} ${idx}. ${w.l3Rooms[v]} →`;
   }
-  if (v === 'summary') return `${w.l3ContinueAt} ${w.l3Summary} →`;
+  if (v === 'summary') return `${w.l3ContinueAt} ${w.l3ConceptTab} →`;
   return w.l3Continue;
 }
 function typeGuidance(pt, view) {
@@ -2241,9 +2564,19 @@ function renderSetupView(w) {
   const ptLabel = ptObj ? local(ptObj.label) + (state.productType === 'other' && state.productTypeCustom ? `: ${state.productTypeCustom}` : '') : w.undecided;
   const implObj = implCatalog.find(f => f.id === state.implementationFormat);
   const implLabel = implObj ? local(implObj.label) + (state.implementationFormat === 'other' && state.implementationFormatCustom ? `: ${state.implementationFormatCustom}` : '') : w.undecided;
+  const goals = state.interior.businessGoals || [];
+  const goalsLabels = formatBusinessGoals(state);
   return `<div>
-    <p class="help-box" style="margin-top:0">${esc(w.l3JourneyHint)}</p>
-    <h2>${esc(w.l3TypeHeading)}</h2>
+    <h2>${esc(w.l3GoalsHeading)}</h2>
+    <p class="muted">${esc(w.l3GoalsHint)}</p>
+    <div class="goal-chips">
+      ${businessGoalCatalog.map(g => `<button type="button" class="goal-chip ${goals.includes(g.id)?'selected':''}" data-action="toggleBusinessGoal" data-id="${g.id}">${esc(local(g.label))}</button>`).join('')}
+    </div>
+    ${goals.includes('other') ? `<form data-form="businessGoalCustom" class="inline-form">
+      <label class="field">${esc(w.l3GoalsCustom)}<input name="custom" value="${esc(state.interior.businessGoalCustom || '')}" maxlength="240"></label>
+      <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>` : ''}
+
+    <h2 style="margin-top:22px">${esc(w.l3TypeHeading)}</h2>
     <p class="muted">${esc(w.l3TypeHint)}</p>
     <div class="choice-grid">
       ${productCatalog.map(p => `<button type="button" class="choice-card ${state.productType===p.id?'selected':''}" data-action="setProductType" data-id="${p.id}">
@@ -2252,35 +2585,105 @@ function renderSetupView(w) {
     ${state.productType==='other'?`<form data-form="productTypeCustom" class="inline-form">
       <label class="field">${esc(w.l3TypeCustom)}<input name="custom" value="${esc(state.productTypeCustom)}" maxlength="120"></label>
       <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>`:''}
-    ${state.productType?`<div class="feedback" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
-      <span><strong>${esc(w.l3TypePicked)}</strong> ${esc(ptLabel)}</span>
-      <button type="button" class="secondary" data-action="scrollToImpl">${esc(w.l3GoToImpl)}</button>
-    </div>`:''}
-    <h2 id="impl-section" style="margin-top:22px">${esc(w.l3ImplHeading)}</h2>
-    <p class="muted">${esc(w.l3ImplHint)}</p>
-    <div class="choice-grid">
-      ${implCatalog.map(f => `<button type="button" class="choice-card ${state.implementationFormat===f.id?'selected':''}" data-action="setImplFormat" data-id="${f.id}">
-        <strong>${esc(local(f.label))}</strong><span>${esc(local(f.desc))}</span></button>`).join('')}
-    </div>
-    ${state.implementationFormat==='other'?`<form data-form="implFormatCustom" class="inline-form">
-      <label class="field">${esc(w.l3ImplCustom)}<input name="custom" value="${esc(state.implementationFormatCustom)}" maxlength="120"></label>
-      <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>`:''}
+
     <div id="setup-summary" class="invite-card">
-      <div class="invite-card-top"><span aria-hidden="true">⌂</span><span>${esc(w.l3SetupReadyTitle)}</span></div>
+      <div class="invite-card-top"><span aria-hidden="true">✦</span><span>${esc(w.l3SetupReadyTitle)}</span></div>
+      ${goalsLabels.length ? `<p style="margin-bottom:6px"><strong>${esc(w.l3GoalsPicked)}</strong> ${esc(goalsLabels.join(' · '))}</p>` : ''}
       <p style="margin-bottom:6px"><strong>${esc(w.l3SetupReadyType)}:</strong> ${esc(ptLabel)} · <strong>${esc(w.l3SetupReadyImpl)}:</strong> ${esc(implLabel)}</p>
-      <p class="muted" style="margin-bottom:6px">${esc(typeGuidance(state.productType, 'setup'))}</p>
-      ${(!state.productType || !state.implementationFormat) ? `<p class="muted" style="margin-bottom:6px">${esc(w.l3SetupCanSkip)}</p>` : ''}
-      <button type="button" class="primary invite-btn" data-action="iViewRoom0">${esc(w.l3ToRooms)}</button>
+      <p class="muted" style="margin-bottom:10px">${esc(w.l3QuickSub)}</p>
+      <div class="panel-actions" style="margin-top:6px">
+        <button type="button" class="primary invite-btn" data-action="iViewQuick">${esc(w.l3ToQuick)}</button>
+        <button type="button" class="secondary" data-action="iView" data-id="summary">${esc(w.l3QuickViewNow)}</button>
+        <button type="button" class="quiet" data-action="iViewRoom0">${esc(w.l3OrDetailed)}</button>
+      </div>
     </div>
-    <div class="pantry-preview">
-      <h3>${esc(w.l3PantryTitle)}</h3>
-      <p class="muted">${esc(w.l3PantryNote)}</p>
-      <form data-form="existingMaterials">
-        <label class="field">${esc(w.l3ExistingLabel)}
-          <textarea name="existing" maxlength="600" placeholder="${esc(w.l3ExistingPlaceholder)}">${esc(state.interior.existingMaterialsNote)}</textarea>
-        </label>
-        <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div>
+
+    <details style="margin-top:16px">
+      <summary style="cursor:pointer;font-weight:700;color:var(--muted)">${esc(w.l3ImplHeading)} (${esc(implLabel)})</summary>
+      <p class="muted" style="margin-top:8px">${esc(w.l3ImplHint)}</p>
+      <div class="choice-grid">
+        ${implCatalog.map(f => `<button type="button" class="choice-card ${state.implementationFormat===f.id?'selected':''}" data-action="setImplFormat" data-id="${f.id}">
+          <strong>${esc(local(f.label))}</strong><span>${esc(local(f.desc))}</span></button>`).join('')}
+      </div>
+      ${state.implementationFormat==='other'?`<form data-form="implFormatCustom" class="inline-form">
+        <label class="field">${esc(w.l3ImplCustom)}<input name="custom" value="${esc(state.implementationFormatCustom)}" maxlength="120"></label>
+        <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>`:''}
+    </details>
+  </div>`;
+}
+
+function renderQuickView(w, concept) {
+  const qs = w.l3QuickQuestions;
+  const idx = Math.max(0, Math.min(qs.length - 1, state.interior.quickStep || 0));
+  const qDef = qs[idx];
+  const field = getQuickField(qDef.id, state.productType);
+  const ans = field?.room ? (state.interior.rooms[field.room]?.answers?.[field.key] || { value:'', status:'unanswered', openSubQuestions:[] }) : { value: state.interior.existingMaterialsNote || '', status: state.interior.existingMaterialsNote?.trim() ? 'user_answer' : 'unanswered', openSubQuestions:[] };
+  const fullKey = field?.room ? `${field.room}:${field.key}` : '';
+  const examples = field?.room ? getQuestionExamples(field.room, field.key, state.productType) : [];
+  const detailedRefs = getQuickDetailedRefs(qDef.id, state);
+  const goalsLabels = formatBusinessGoals(state);
+
+  const liveLabels = state.lang === 'en'
+    ? ['Goal','Audience','Main action','Value','Next step']
+    : ['Цель','Для кого','Что делает','Польза','Следующий шаг'];
+
+  return `<div>
+    <h2>✦ ${esc(w.l3QuickTitle)}</h2>
+    <p class="muted">${esc(w.l3QuickSub)}</p>
+    <div class="q-dots">
+      ${qs.map((item, i) => {
+        const p = concept.pillars[i];
+        const cls = i===idx ? 'active' : p?.status==='confirmed' ? 'answered' : p?.status==='partial' || p?.status==='suggested' ? 'unresolved' : '';
+        return `<button type="button" class="q-dot ${cls}" data-action="quickStep" data-step="${i}">${i+1}</button>`;
+      }).join('')}
+    </div>
+    <div class="q-card">
+      ${qDef.id === 'goal' && goalsLabels.length ? `<div class="ctx-ref"><strong>${esc(w.l3QuickGoalsPrefill)}</strong> ${esc(goalsLabels.join(' · '))}</div>` : ''}
+      ${detailedRefs.length ? `<div class="ctx-ref">${esc(w.l3QuickDetailedPreserved)} <button type="button" class="quiet" style="padding:2px 7px;font-size:11px;margin-left:4px" data-action="jumpQ" data-room="${detailedRefs[0].room}" data-key="${detailedRefs[0].key}">${esc(w.l3QuickOpenDetails)}</button></div>` : ''}
+      ${ans.status==='suggested' ? `<span class="suggested-tag">${esc(w.l3SuggestedTag)}</span>` : ''}
+      ${ans.status==='partial' ? `<span class="partial-tag">${esc(w.l3PartialTag)}${ans.openSubQuestions?.length ? ': ' + esc(ans.openSubQuestions.join(', ')) : ''}</span>` : ''}
+      <h3>${idx+1}. ${esc(qDef.title)}</h3>
+      <p class="muted">${esc(qDef.why)}</p>
+      ${field?.room ? `<div class="help-bar">
+        <button type="button" class="quiet" data-action="toggleHelp" data-id="${fullKey}">${esc(w.l3HelpExplain)}</button>
+        ${examples.length ? `<button type="button" class="quiet" data-action="toggleExample" data-id="${fullKey}">${esc(w.l3ShowExample)}</button>` : ''}
+      </div>` : ''}
+      ${fullKey && helpOpenKey===fullKey ? renderHelperWizard(field.room, { key: field.key, title:[qDef.title,qDef.title] }, w) : ''}
+      ${fullKey && exampleOpenKey===fullKey ? `<div class="help-box">
+        <strong>${esc(w.l3ShowExample)}:</strong>
+        ${examples.map((ex, ei) => `<div style="margin-top:6px"><p style="margin-bottom:4px">${examples.length>1 ? `<strong>${ei+1}.</strong> ` : ''}${esc(ex)}</p>
+          <button type="button" class="secondary" style="padding:5px 10px;font-size:12px" data-action="useExample" data-room="${field.room}" data-key="${field.key}" data-ei="${ei}">${esc(w.l3UseExample)}</button>
+        </div>`).join('')}
+      </div>` : ''}
+      ${qDef.id === 'benefit' && state.difference && !ans.value.trim() ? `<div class="panel-actions" style="margin-bottom:8px">
+        <button type="button" class="quiet" data-action="quickUseDiff">${esc(w.l3QuickUseDiff)}</button>
+      </div>` : ''}
+      <form data-form="quickAnswer" data-stepid="${qDef.id}">
+        <textarea name="value" maxlength="1000" placeholder="${esc(w.l3WriteOwn)}">${esc(ans.value)}</textarea>
+        ${ans.status==='suggested' && field?.room ? `<div class="panel-actions"><button type="button" class="secondary" data-action="confirmSuggested" data-room="${field.room}" data-key="${field.key}">${esc(w.l3ConfirmSuggested)}</button></div>`:''}
+        ${ans.status==='partial' && ans.openSubQuestions?.length && field?.room ? `<div class="panel-actions"><button type="button" class="secondary" data-action="confirmPartialResolved" data-room="${field.room}" data-key="${field.key}">${esc(w.l3ConfirmPartial)}</button></div>`:''}
       </form>
+      ${field?.room ? `<div class="status-pills">
+        <button type="button" class="status-pill ${ans.status==='need_help'?'active':''}" data-action="qStatus" data-room="${field.room}" data-key="${field.key}" data-status="need_help">${esc(w.l3QuickDefer)}</button>
+      </div>` : ''}
+    </div>
+
+    <div class="panel-actions">
+      ${idx > 0 ? `<button type="button" class="secondary" data-action="quickStep" data-step="${idx-1}">${esc(w.l3PrevQ)}</button>`
+        : `<button type="button" class="secondary" data-action="iView" data-id="setup">${esc(w.l3BackSetup)}</button>`}
+      ${idx < qs.length - 1 ? `<button type="button" class="primary" data-action="quickSaveNext" data-step="${idx+1}">${esc(w.l3SaveAndNext)}</button>`
+        : `<button type="button" class="primary" data-action="quickToSummary">${esc(w.l3QuickToConcept)}</button>`}
+      <button type="button" class="quiet" data-action="quickToSummary">${esc(w.l3QuickViewNow)}</button>
+    </div>
+
+    <div class="concept-live">
+      <strong>⌂ ${esc(w.l3QuickLiveTitle)}</strong>
+      <div class="concept-live-grid">
+        ${concept.pillars.slice(0, 5).map((p, pi) => `<div class="concept-live-item">
+          <strong>${esc(liveLabels[pi])}</strong>
+          ${p.text ? esc(p.text.slice(0, 120)) + (p.text.length > 120 ? '…' : '') : `<span class="muted">${esc(w.l3QuickLiveEmpty)}</span>`}
+        </div>`).join('')}
+      </div>
     </div>
   </div>`;
 }
@@ -2405,61 +2808,96 @@ function renderRoomView(roomId, w) {
   </div>`;
 }
 
-function renderSummaryView(w, metrics) {
+function renderSummaryView(w, metrics, concept = buildQuickConcept(state)) {
   const issues = checkConsistency(state);
-  const scenarioSteps = buildVisitorScenario(state);
-  const openItems = [];
-  const partialItems = [];
-  const helpItems = [];
-  for (const rid of roomIds) {
-    const qs = getRoomQuestions(rid, state.productType, state);
-    const answers = state.interior.rooms[rid].answers;
-    for (let i = 0; i < qs.length; i++) {
-      const q = qs[i];
-      const a = answers[q.key];
-      if (a?.status === 'need_help') helpItems.push({ room: rid, idx: i, title: local(q.title) });
-      else if (a?.status === 'partial') partialItems.push({ room: rid, idx: i, title: local(q.title) });
-      else if (!isConfirmedAnswer(a) || a?.needsReview) openItems.push({ room: rid, idx: i, title: local(q.title), review: Boolean(a?.needsReview) });
-    }
-  }
+  const ptObj = productCatalog.find(p => p.id === state.productType);
+  const ptLabel = ptObj ? local(ptObj.label) + (state.productType === 'other' && state.productTypeCustom ? `: ${state.productTypeCustom}` : '') : w.undecided;
+  const badgeMeta = (st) => st === 'confirmed'
+    ? { cls: 'confirmed', label: w.l3ConceptStatusConfirmed }
+    : st === 'partial'
+    ? { cls: 'partial', label: w.l3ConceptStatusPartial }
+    : st === 'suggested'
+    ? { cls: 'suggested', label: w.l3ConceptStatusSuggested }
+    : { cls: 'open', label: w.l3ConceptStatusOpen };
+
+  const visitorPillars = [
+    concept.pillars[1], // 1. Зачем посетитель приходит (audience)
+    concept.pillars[2], // 2. Что он сможет сделать (actions)
+    concept.pillars[3], // 3. Какую пользу получит (benefit)
+    concept.pillars[4]  // 4. Что произойдёт после этого (next_step)
+  ];
+
+  const openQuestions = [];
+  concept.pillars.forEach((p, idx) => {
+    if (p.status !== 'confirmed') openQuestions.push({ title: w.l3QuickQuestions[idx].title, stepIdx: idx });
+  });
+
   return `<div>
-    <h2>★ ${esc(w.l3Summary)}</h2>
-    <p class="muted">${esc(w.l3StageNote)}</p>
-    <div class="consistency-box">
-      <h3>${esc(w.l3ConsistencyTitle)}</h3>
-      ${issues.length ? `<ul>${issues.map(it => `<li>${esc(it.text)} <button type="button" class="quiet" style="padding:2px 7px;font-size:11px" data-action="jumpQ" data-room="${it.room}" data-key="${it.key}">${esc(w.l3GoFix)}</button></li>`).join('')}</ul>`
-      : `<p style="margin-bottom:0">${esc(w.l3ConsistencyOk)}</p>`}
-    </div>
+    <h2>★ ${esc(w.l3ConceptTab)}</h2>
+    <p class="muted">${esc(w.l3ConceptTZSub)}</p>
+
     <h3>${esc(w.l3VisitorTitle)}</h3>
-    <p class="muted">${esc(w.l3VisitorSub)}</p>
+    <div class="vp-note">${esc(w.l3ConceptDisclaimer)}</div>
     <div class="visitor-preview">
-      ${scenarioSteps.map((st, idx) => `<div class="vp-step">
-        <strong>${esc(w.l3VisitorSteps[idx])}</strong>
-        ${st.text ? `<span>${esc(st.text)}</span>`
-          : st.isPartial ? `<span><em class="vp-missing">${esc(w.l3VisitorPartial)}</em> ${esc(st.partialText)}</span> <button type="button" class="quiet" style="padding:2px 6px;font-size:11px;margin-left:4px" data-action="jumpQ" data-room="${st.room}" data-key="${st.key}">${esc(w.l3GoFix)}</button>`
-          : `<span class="vp-missing">${esc(st.needsReview ? w.l3VisitorReview : w.l3VisitorMissing)}</span> <button type="button" class="quiet" style="padding:2px 6px;font-size:11px;margin-left:4px" data-action="jumpQ" data-room="${st.room}" data-key="${st.key}">${esc(w.l3GoFix)}</button>`}
-      </div>`).join('')}
+      ${visitorPillars.map((p, idx) => {
+        const b = badgeMeta(p.status);
+        return `<div class="vp-step">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+            <strong>${esc(w.l3ConceptVisitorSteps[idx])}</strong>
+            <div>
+              <span class="vp-badge ${b.cls}">${esc(b.label)}</span>
+              <button type="button" class="quiet" style="padding:2px 8px;font-size:11.5px" data-action="quickStepJump" data-step="${p.stepIdx}">${esc(w.l3ConceptEdit)}</button>
+            </div>
+          </div>
+          ${p.text ? `<span>${esc(p.text)}</span>` : `<span class="vp-missing">${esc(w.l3QuickLiveEmpty)}</span>`}
+        </div>`;
+      }).join('')}
     </div>
-    <div class="blueprint grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:0;border:0;box-shadow:none;background:none">
+
+    ${issues.length ? `<div class="consistency-box">
+      <h3>${esc(w.l3ConsistencyTitle)}</h3>
+      <ul>${issues.map(it => `<li>${esc(it.text)} <button type="button" class="quiet" style="padding:2px 7px;font-size:11px" data-action="jumpQ" data-room="${it.room}" data-key="${it.key}">${esc(w.l3GoFix)}</button></li>`).join('')}</ul>
+    </div>` : ''}
+
+    <div class="concept-grid">
       <div class="sheet">
-        <h3>${esc(w.l3SummaryWorked)} (${metrics.ready} / ${metrics.total})</h3>
-        <ul class="route-list">${roomIds.map(rid => `<li><strong>${esc(w.l3Rooms[rid])}:</strong> ${esc(w.l3RoomStatus[getRoomStatus(rid, state)])}</li>`).join('')}</ul>
-        ${partialItems.length ? `<p class="muted footnote"><strong>${esc(w.l3SummaryPartial)}:</strong> ${partialItems.length}</p>` : ''}
+        <h3>${esc(w.l3ConceptTZTitle)}</h3>
+        <ul class="route-list">
+          <li><strong>${esc(w.ideaTitle)}:</strong> ${esc(state.idea || '—')}</li>
+          <li><strong>${esc(w.diffTitle)}:</strong> ${esc(state.difference || '—')}</li>
+          <li><strong>${esc(w.l3SetupReadyType)}:</strong> ${esc(ptLabel)}</li>
+          ${concept.goalsList.length ? `<li><strong>${esc(w.l3GoalsPicked)}</strong> ${esc(concept.goalsList.join('; '))}</li>` : ''}
+          ${concept.pillars.map((p, idx) => p.text ? `<li><strong>${esc(w.l3QuickQuestions[idx].title)}</strong><br>${esc(p.text)}</li>` : '').join('')}
+        </ul>
       </div>
       <div class="sheet">
-        <h3>${esc(w.l3SummaryHelp)} (${helpItems.length}) · ${esc(w.l3SummaryOpen)} (${openItems.length})</h3>
-        ${helpItems.length ? `<ul class="route-list">${helpItems.slice(0,6).map(it => `<li>${esc(it.title)} <button type="button" class="quiet" style="padding:1px 6px;font-size:11px" data-action="qStepView" data-room="${it.room}" data-step="${it.idx}">${esc(w.l3GoFix)}</button></li>`).join('')}</ul>` : ''}
-        ${openItems.length ? `<p class="muted footnote">${esc(w.l3SummaryOpen)}: ${openItems.length}</p>` : ''}
+        <h3>${esc(w.l3ConceptOpenListTitle)}</h3>
+        <ul class="route-list">
+          ${openQuestions.map(oq => `<li>${esc(oq.title)} <button type="button" class="quiet" style="padding:1px 6px;font-size:11px" data-action="quickStepJump" data-step="${oq.stepIdx}">${esc(w.l3ConceptEdit)}</button></li>`).join('')}
+          ${w.l3ConceptOpenDefault.map(item => `<li class="muted">${esc(item)}</li>`).join('')}
+        </ul>
       </div>
     </div>
+
     <div class="invite-card">
-      <h3>${esc(w.l3FinalText)}</h3>
-      <p class="muted">${esc(w.l3FinalSub)}</p>
+      <h3>${esc(w.l3ConceptNextTitle)}</h3>
+      <p class="muted">${esc(w.l3ConceptNextSub)}</p>
       <div class="panel-actions">
-        ${button('blueprint', w.l3BackBlueprint, 'primary')}
-        ${button('download', w.download, 'secondary')}
-        ${button('iViewRoom0', w.l3Rooms.content, 'quiet')}
+        <button type="button" class="primary" data-action="summaryInquiry">${esc(w.l3ActionContactAsya)}</button>
+        <button type="button" class="secondary" data-action="iViewRoom0">${esc(w.l3ActionDetails)}</button>
+        <button type="button" class="secondary" data-action="saveAndMap">${esc(w.l3ActionSaveMap)}</button>
+        <button type="button" class="quiet" data-action="blueprint">${esc(w.l3ActionLater)}</button>
       </div>
+      ${summaryDraftVisible ? `<div class="share" style="margin-top:12px">
+        <label class="field"><strong>${esc(w.l3ConceptDraftTitle)}</strong>
+          <textarea id="concept-draft-value" rows="9" readonly>${esc(buildConceptDraftText(state))}</textarea>
+        </label>
+        <div class="panel-actions">
+          <button type="button" class="secondary" data-action="copyConceptDraft">${esc(w.l3ConceptCopy)}</button>
+          <a class="primary" href="https://portfo.ru/#collab-form" target="_blank" rel="noopener">${esc(w.l3ConceptOpenPortfo)}</a>
+        </div>
+        <p class="muted" style="margin-top:8px">${esc(w.l3ConceptDraftHint)}</p>
+      </div>` : ''}
     </div>
   </div>`;
 }
@@ -2782,6 +3220,7 @@ document.addEventListener('click', event=>{
       break;
     case 'iViewRoom0':
       flushDraftBeforeNav();
+      state.interior.detailedOpen = true;
       state.interior.activeView = 'content';
       state.interior.activeRoom = 'content';
       helpOpenKey = '';
@@ -2789,6 +3228,104 @@ document.addEventListener('click', event=>{
       save();
       render();
       window.scrollTo({top:0,behavior:'instant'});
+      break;
+    case 'iViewQuick':
+      flushDraftBeforeNav();
+      state.interior.activeView = 'quick';
+      helpOpenKey = '';
+      exampleOpenKey = '';
+      save();
+      render();
+      window.scrollTo({top:0,behavior:'instant'});
+      break;
+    case 'toggleDetailedNav':
+      flushDraftBeforeNav();
+      state.interior.detailedOpen = !state.interior.detailedOpen;
+      if (state.interior.detailedOpen && !roomIds.includes(state.interior.activeView)) {
+        state.interior.activeView = state.interior.activeRoom || 'content';
+      }
+      save();
+      render();
+      break;
+    case 'toggleBusinessGoal': {
+      if (businessGoalIds.includes(id)) {
+        const cur = Array.isArray(state.interior.businessGoals) ? state.interior.businessGoals : [];
+        state.interior.businessGoals = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id];
+        save();
+        render();
+      }
+      break;
+    }
+    case 'quickStep':
+    case 'quickSaveNext': {
+      flushDraftBeforeNav();
+      const idx = Number(control.dataset.step);
+      if (Number.isInteger(idx) && idx >= 0 && idx < 6) {
+        state.interior.activeView = 'quick';
+        state.interior.quickStep = idx;
+        helpOpenKey = '';
+        exampleOpenKey = '';
+        save();
+        if (action === 'quickSaveNext') effect();
+        render();
+      }
+      break;
+    }
+    case 'quickStepJump': {
+      flushDraftBeforeNav();
+      const idx = Number(control.dataset.step);
+      if (Number.isInteger(idx) && idx >= 0 && idx < 6) {
+        state.interior.activeView = 'quick';
+        state.interior.quickStep = idx;
+        helpOpenKey = '';
+        exampleOpenKey = '';
+        save();
+        render();
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+      break;
+    }
+    case 'quickUseDiff': {
+      if (state.difference?.trim()) {
+        setRoomAnswer('result', 'visitor_benefit', state.difference.trim(), 'user_answer', 'user', { needsReview: false });
+        notice = w.saved;
+        render();
+      }
+      break;
+    }
+    case 'quickToSummary':
+      flushDraftBeforeNav();
+      state.interior.activeView = 'summary';
+      state.interior.completed = true;
+      helpOpenKey = '';
+      exampleOpenKey = '';
+      save();
+      effect(true);
+      render();
+      window.scrollTo({top:0,behavior:'instant'});
+      break;
+    case 'summaryInquiry':
+      summaryDraftVisible = !summaryDraftVisible;
+      render();
+      break;
+    case 'copyConceptDraft': {
+      const text = buildConceptDraftText(state);
+      navigator.clipboard?.writeText(text).then(() => {
+        notice = w.copied;
+        render();
+      }).catch(() => {
+        const ta = document.querySelector('#concept-draft-value');
+        ta?.select();
+        notice = w.copied;
+        render();
+      });
+      break;
+    }
+    case 'saveAndMap':
+      flushDraftBeforeNav();
+      save();
+      notice = w.saved;
+      switchPanel('');
       break;
     case 'setProductType': {
       const res = changeProductType(id);
@@ -2798,7 +3335,7 @@ document.addEventListener('click', event=>{
         }
       }
       render();
-      if (id !== 'other') document.querySelector('#impl-section')?.scrollIntoView({ behavior:'smooth', block:'start' });
+      if (id !== 'other') document.querySelector('#setup-summary')?.scrollIntoView({ behavior:'smooth', block:'nearest' });
       break;
     }
     case 'scrollToImpl':
@@ -2952,7 +3489,7 @@ document.addEventListener('click', event=>{
       const chosen = exList[ei] || exList[0];
       if (chosen) {
         const cur = state.interior.rooms[rm]?.answers?.[key];
-        const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"]')?.value?.trim() || '';
+        const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"], form[data-form="quickAnswer"] textarea[name="value"]')?.value?.trim() || '';
         const existingText = taVal || cur?.value?.trim() || '';
         if (existingText && cur?.status !== 'suggested' && !confirm(w.l3OverwriteConfirm)) break;
         setRoomAnswer(rm, key, chosen, 'suggested', 'game', { needsReview: false, openSubQuestions: [] });
@@ -2966,7 +3503,7 @@ document.addEventListener('click', event=>{
     case 'confirmPartialResolved': {
       const rm = control.dataset.room, key = control.dataset.key;
       const cur = state.interior.rooms[rm]?.answers?.[key];
-      const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"]')?.value?.trim();
+      const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"], form[data-form="quickAnswer"] textarea[name="value"]')?.value?.trim();
       const val = taVal !== undefined ? taVal : (cur?.value || '');
       if (val) {
         setRoomAnswer(rm, key, val, 'confirmed', 'user', { needsReview: false, openSubQuestions: [] });
@@ -2987,7 +3524,7 @@ document.addEventListener('click', event=>{
     case 'qStatus': {
       const rm = control.dataset.room, key = control.dataset.key, st = control.dataset.status;
       const cur = state.interior.rooms[rm]?.answers?.[key] || {};
-      const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"]')?.value?.trim();
+      const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"], form[data-form="quickAnswer"] textarea[name="value"]')?.value?.trim();
       const val = taVal !== undefined ? taVal : (cur.value || '');
       setRoomAnswer(rm, key, val, st, 'user', { items: cur.items || [], needsReview: false });
       render();
@@ -3105,7 +3642,13 @@ document.addEventListener('submit', event=>{
   if (!type) return;
   event.preventDefault();
   const fields=Object.fromEntries(new FormData(form));
-  if (type==='productTypeCustom') {
+  if (type==='businessGoalCustom') {
+    state.interior.businessGoalCustom = (fields.custom || '').trim().slice(0, 240);
+    notice = t().saved;
+    save();
+    render();
+    return;
+  } else if (type==='productTypeCustom') {
     state.productTypeCustom = (fields.custom || '').trim().slice(0, 120);
     notice = t().saved;
     save();
