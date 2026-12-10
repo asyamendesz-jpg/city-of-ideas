@@ -62,7 +62,11 @@
 .vp-step{background:#edf0df;border-radius:10px;padding:11px 13px;font-size:13px}
 .vp-step strong{display:block;margin-bottom:4px;color:var(--green)}
 .vp-missing{color:#8e3c22;font-style:italic}
-.invite-card{background:#fff6de;border:2px solid #c97a49;border-radius:12px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 12px #b95d371a}
+.invite-card{background:#e7ede0;border:1px solid #9bac81;border-radius:14px;padding:20px 22px;margin:18px 0}
+.invite-card-top{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.invite-card h3{font-size:clamp(21px,2.5vw,27px);color:var(--green);font-weight:750;margin:0 0 12px;line-height:1.2}
+.invite-card .invite-btn{display:block;width:100%;text-align:center;padding:14px 18px;font-size:16px;margin:14px 0 10px}
+.invite-card .invite-sub{margin:0;font-size:13px;color:var(--muted)}
 @media(max-width:720px){.hotspot[data-action=neighbor]{max-width:18%}.hotspot[data-action=home]{max-width:25%}.world-label{max-width:19%;max-height:11%;overflow:hidden}.house-nav{grid-template-columns:repeat(2,1fr)}.metrics-bar,.visitor-preview{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -118,9 +122,11 @@ const words = {
     clearCorrupted:'Очистить повреждённые данные',
     clearCorruptedPrompt:'Удалить повреждённые данные из браузера? Убедись, что ты уже скачал(а) резервную копию.',
     l3InviteTitle:'Обустрой дом изнутри',
-    l3InviteText:'У твоего проекта уже есть дом, своё отличие и маршрут посетителя. Теперь давай решим, что будет внутри, как всё будет работать и какую пользу получит посетитель.',
-    l3Start:'Обустрой дом изнутри',
-    l3Continue:'Продолжить обустройство дома',
+    l3InviteText:'У твоего проекта уже есть дом, своё отличие и маршрут посетителя.',
+    l3InviteText2:'Теперь реши, что будет внутри, как всё будет работать и какую пользу получит посетитель.',
+    l3InviteSub:'Следующий шаг к созданию технического задания',
+    l3Start:'Обустрой дом изнутри →',
+    l3Continue:'Продолжить обустройство дома →',
     l3Title:'Обустройство дома изнутри',
     l3BackBlueprint:'К чертежу',
     l3Setup:'Основа дома',
@@ -232,9 +238,11 @@ const words = {
     clearCorrupted:'Clear corrupted data',
     clearCorruptedPrompt:'Delete the corrupted data from this browser? Make sure you have already downloaded a backup copy.',
     l3InviteTitle:'Furnish the house inside',
-    l3InviteText:'Your project already has a house, its difference, and a visitor route. Now let’s decide what goes inside, how it works, and what value the visitor gets.',
-    l3Start:'Furnish the house inside',
-    l3Continue:'Continue furnishing the house',
+    l3InviteText:'Your project already has a house, its difference, and a visitor route.',
+    l3InviteText2:'Now decide what goes inside, how it will work, and what value the visitor gets.',
+    l3InviteSub:'Next step toward a technical specification',
+    l3Start:'Furnish the house inside →',
+    l3Continue:'Continue furnishing the house →',
     l3Title:'Furnishing the house inside',
     l3BackBlueprint:'To blueprint',
     l3Setup:'House foundation',
@@ -1578,12 +1586,12 @@ function renderBlueprint(record) {
     <label class="field">${w.format}<select name="format"><option value="" ${!formatOptions.includes(record.format)?'selected':''}>${w.undecided}</option>${formatOptions.map(f=>`<option value="${f}" ${f===record.format?'selected':''}>${w[f]}</option>`).join('')}</select></label>
     <label class="field">${w.notes}<textarea name="notes" maxlength="350">${esc(record.notes)}</textarea></label>
     <div class="panel-actions"><button class="primary">${w.save}</button></div></form></details>`}
-    <div class="panel-actions">${!shared?button('interior',state.interior.started?w.l3Continue:w.l3Start,'primary'):''}
-    ${!shared?button('share',child?w.adult:w.share,'secondary'):''}
+    <div class="panel-actions">${!shared?button('share',child?w.adult:w.share,'secondary'):''}
     ${button('download',w.download)}${shared?button('own',w.startOwn):button('map',w.returnGame)}</div>
     ${shareVisible&&!shared?`<div class="share"><p>${child?w.adultHint:w.shareDisabled}</p></div>`:''}
-    ${!shared?`<div class="invite-card"><div class="kicker">${w.level} 3</div><h3>${esc(w.l3InviteTitle)}</h3><p>${esc(w.l3InviteText)}</p>
-      <div class="panel-actions">${button('interior',state.interior.started?w.l3Continue:w.l3Start,'primary')}</div></div>`:''}
+    ${!shared?`<div class="invite-card"><div class="invite-card-top"><span aria-hidden="true">⌂</span><span>${w.level} 3</span></div><h3>${esc(w.l3InviteTitle)}</h3><p>${esc(w.l3InviteText)}</p><p>${esc(w.l3InviteText2)}</p>
+      <button type="button" class="primary invite-btn" data-action="interior">${esc(state.interior.started?w.l3Continue:w.l3Start)}</button>
+      <p class="invite-sub">${esc(w.l3InviteSub)}</p></div>`:''}
     <hr style="border:0;border-top:1px solid var(--edge);margin:22px 0">
     ${child?`<p>${w.adultHint}</p>`:`<p>${w.invitation}</p><p><strong>${w.written}</strong></p>
     ${button('inquiry',w.contact,'primary')}
