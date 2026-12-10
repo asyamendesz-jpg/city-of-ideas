@@ -54,7 +54,15 @@ const words = {
     source:'Идеи основаны на PDF «16 неисчерпаемых источников дохода на сайтах».',
     action:['Выбери карточку','Заполни места','Испытай маршрут','Дом открыт'],
     okay:'Посетитель продолжает путь.', returnGame:'Вернуться в квартал',
-    sharedNote:'Чтобы поделиться чертежом, открой игру по её веб-адресу.', edit:'Редактировать чертёж'
+    sharedNote:'Чтобы поделиться чертежом, открой игру по её веб-адресу.', edit:'Редактировать чертёж',
+    shareDisabled:'Для защиты конфиденциальности создание новых ссылок на чертёж временно отключено: данные проекта хранятся только в твоём браузере. Чтобы сохранить или передать проект Асе, скачай чертёж или скопируй заявку.',
+    legacyShareWarning:'Открыт чертёж по старой внешней ссылке (только для просмотра). Он не объединяется с твоим локальным проектом.',
+    saveError:'Не удалось сохранить прогресс в браузере (хранилище недоступно или переполнено). Скачай чертёж, чтобы не потерять данные.',
+    resetWarning:'В этом браузере есть сохранённые данные проекта. Перед сбросом рекомендуем скачать чертёж. Удалить текущий прогресс и начать заново?',
+    corruptedWarning:'Обнаружено повреждённое сохранение проекта. Исходные данные не удалены и не перезаписаны. Сначала скачай резервную копию данных для восстановления.',
+    downloadCorrupted:'Скачать исходные данные',
+    clearCorrupted:'Очистить повреждённые данные',
+    clearCorruptedPrompt:'Удалить повреждённые данные из браузера? Убедись, что ты уже скачал(а) резервную копию.'
   },
   en: {
     city:'City of Ideas', edition:'PORTFO · PLAYABLE DISTRICT 01', level:'Level',
@@ -92,7 +100,15 @@ const words = {
     source:'Inspired by the supplied guide on 16 ways to earn from websites.',
     action:['Choose a card','Fill the spaces','Test the route','House unlocked'],
     okay:'Your visitor moves on.', returnGame:'Return to the district',
-    sharedNote:'To share this blueprint, open the game at its web address.', edit:'Edit blueprint'
+    sharedNote:'To share this blueprint, open the game at its web address.', edit:'Edit blueprint',
+    shareDisabled:'To protect your privacy, creating new blueprint links is temporarily disabled: your project stays only in this browser. To save or send your project to Asya, download the blueprint or copy the inquiry.',
+    legacyShareWarning:'Viewing a blueprint from an external legacy link (read-only). It is not merged with your local project.',
+    saveError:'Could not save progress in this browser (storage unavailable or full). Download your blueprint so you do not lose your data.',
+    resetWarning:'This browser contains saved project data. We recommend downloading your blueprint first. Delete current progress and start over?',
+    corruptedWarning:'Corrupted saved project data was detected. The original data has not been deleted or overwritten. Download a backup copy first for recovery.',
+    downloadCorrupted:'Download raw data',
+    clearCorrupted:'Clear corrupted data',
+    clearCorruptedPrompt:'Delete the corrupted data from this browser? Make sure you have already downloaded a backup copy.'
   }
 };
 
@@ -245,24 +261,192 @@ function mapArt(homeState, focus, cover=false) {
 }
 
 const storageKey = 'portfo-city-v1';
+const SCHEMA_VERSION = 2;
 const formatOptions = ['website','app','interactive'];
-const blank = () => ({
-  lang:'ru', avatar:null, x:224, y:304, idea:'', difference:'', scene:'general',
-  slots:[null,null,null,null], open:false, notes:'', format:'', effects:false, music:false
+const productTypes = ['site','landing','checklist','quiz','calculator','catalog','game','app','other','undecided'];
+const implementationFormats = ['standalone_page','site_section','multipage_site','web_app','other','undecided'];
+const answerStatuses = ['user_answer','suggested','confirmed','unanswered','unsure','need_help','not_applicable'];
+const roomIds = ['content','mechanics','result','functionality'];
+const roomTopics = {
+  content: ['audience','audienceNeeds','coreContent','blocksAndQuestions','sourceMaterials','examplesAndWishes'],
+  mechanics: ['entryPoint','visitorActions','userInputs','choicesOffered','processingLogic','transitionsAndScenarios'],
+  result: ['finalResult','recommendations','outputArtifact','presentationFormat','saveOrDownload','nextStep'],
+  functionality: ['coreFeatures','extraFeatures','v1Requirements','futureGrowth','constraints','securityAndPrivacy','specialWishes']
+};
+const vaultLimits = {
+  maxFiles: 10,
+  maxFileBytes: 10 * 1024 * 1024,
+  maxTotalBytes: 50 * 1024 * 1024,
+  maxLinks: 15,
+  allowedExtensions: ['pdf','docx','xlsx','txt','csv','jpg','png']
+};
+const blankRooms = () => ({
+  content: { answers: {}, updatedAt: null },
+  mechanics: { answers: {}, updatedAt: null },
+  result: { answers: {}, updatedAt: null },
+  functionality: { answers: {}, updatedAt: null }
 });
-const read = () => {
-  try {
-    const saved = {...blank(),...JSON.parse(localStorage.getItem(storageKey) || '{}')};
-    if (saved.format != null && saved.format !== '' && !formatOptions.includes(saved.format)) saved.format = '';
-    return saved;
+const blankInterior = () => ({
+  started: false,
+  completed: false,
+  activeRoom: 'content',
+  existingMaterialsNote: '',
+  rooms: blankRooms()
+});
+const blankVault = () => ({
+  storage: 'indexeddb',
+  dbName: 'portfo-city-vault',
+  files: [],
+  links: [],
+  generalComment: ''
+});
+const blankPublicProfile = () => ({
+  publicTitle: '',
+  publicDescription: '',
+  houseStyle: 'default',
+  publishConsent: false,
+  consentedAt: null
+});
+const blank = () => ({
+  schemaVersion: SCHEMA_VERSION,
+  lang:'ru', avatar:null, x:224, y:304, idea:'', difference:'', scene:'general',
+  slots:[null,null,null,null], open:false, notes:'', format:'', effects:false, music:false,
+  productType:'', productTypeCustom:'',
+  implementationFormat:'', implementationFormatCustom:'',
+  interior: blankInterior(),
+  vault: blankVault(),
+  publicProfile: blankPublicProfile()
+});
+const sanitizeAnswer = raw => {
+  if (!raw || typeof raw !== 'object') return null;
+  const status = answerStatuses.includes(raw.status) ? raw.status : 'unanswered';
+  const source = raw.source === 'game' ? 'game' : 'user';
+  return {
+    value: typeof raw.value === 'string' ? raw.value : '',
+    status,
+    source,
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null
+  };
+};
+const sanitizeRooms = rawRooms => {
+  const base = blankRooms();
+  if (!rawRooms || typeof rawRooms !== 'object') return base;
+  for (const id of roomIds) {
+    const src = rawRooms[id];
+    if (!src || typeof src !== 'object') continue;
+    const answers = {};
+    if (src.answers && typeof src.answers === 'object') {
+      for (const [k, v] of Object.entries(src.answers)) {
+        const clean = sanitizeAnswer(v);
+        if (clean) answers[k] = clean;
+      }
+    }
+    base[id] = { answers, updatedAt: typeof src.updatedAt === 'string' ? src.updatedAt : null };
   }
-  catch { return blank(); }
+  return base;
+};
+const sanitizeVault = rawVault => {
+  const base = blankVault();
+  if (!rawVault || typeof rawVault !== 'object') return base;
+  if (Array.isArray(rawVault.files)) {
+    base.files = rawVault.files
+      .filter(f => f && typeof f === 'object' && typeof f.id === 'string' && typeof f.name === 'string')
+      .slice(0, vaultLimits.maxFiles)
+      .map(f => ({
+        id: f.id,
+        name: f.name,
+        type: typeof f.type === 'string' ? f.type : '',
+        size: Number.isFinite(f.size) && f.size >= 0 ? f.size : 0,
+        comment: typeof f.comment === 'string' ? f.comment : '',
+        storedLocally: Boolean(f.storedLocally),
+        addedAt: typeof f.addedAt === 'string' ? f.addedAt : null
+      }));
+  }
+  if (Array.isArray(rawVault.links)) {
+    base.links = rawVault.links
+      .filter(l => l && typeof l === 'object' && typeof l.id === 'string' && typeof l.url === 'string')
+      .slice(0, vaultLimits.maxLinks)
+      .map(l => ({
+        id: l.id,
+        url: l.url,
+        title: typeof l.title === 'string' ? l.title : '',
+        comment: typeof l.comment === 'string' ? l.comment : '',
+        addedAt: typeof l.addedAt === 'string' ? l.addedAt : null
+      }));
+  }
+  base.generalComment = typeof rawVault.generalComment === 'string' ? rawVault.generalComment : '';
+  return base;
+};
+const sanitizePublicProfile = rawPub => {
+  const base = blankPublicProfile();
+  if (!rawPub || typeof rawPub !== 'object') return base;
+  base.publicTitle = typeof rawPub.publicTitle === 'string' ? rawPub.publicTitle : '';
+  base.publicDescription = typeof rawPub.publicDescription === 'string' ? rawPub.publicDescription : '';
+  base.houseStyle = typeof rawPub.houseStyle === 'string' && rawPub.houseStyle ? rawPub.houseStyle : 'default';
+  base.publishConsent = Boolean(rawPub.publishConsent);
+  base.consentedAt = base.publishConsent && typeof rawPub.consentedAt === 'string' ? rawPub.consentedAt : null;
+  return base;
+};
+const migrateState = raw => {
+  const base = blank();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+  const saved = { ...base, ...raw };
+  saved.schemaVersion = SCHEMA_VERSION;
+  saved.lang = saved.lang === 'en' ? 'en' : 'ru';
+  saved.avatar = ['woman','man','girl','boy'].includes(saved.avatar) ? saved.avatar : null;
+  saved.x = Number.isFinite(saved.x) ? saved.x : base.x;
+  saved.y = Number.isFinite(saved.y) ? saved.y : base.y;
+  saved.idea = typeof saved.idea === 'string' ? saved.idea : '';
+  saved.difference = typeof saved.difference === 'string' ? saved.difference : '';
+  saved.scene = Object.hasOwn(scenarios, saved.scene) ? saved.scene : 'general';
+  saved.slots = Array.isArray(saved.slots) && saved.slots.length === 4 ? saved.slots.map(s => typeof s === 'string' ? s : null) : [null,null,null,null];
+  saved.open = Boolean(saved.open);
+  saved.notes = typeof saved.notes === 'string' ? saved.notes : '';
+  saved.format = formatOptions.includes(saved.format) ? saved.format : '';
+  saved.effects = Boolean(saved.effects);
+  saved.music = Boolean(saved.music);
+  saved.productType = productTypes.includes(saved.productType) ? saved.productType : '';
+  saved.productTypeCustom = typeof saved.productTypeCustom === 'string' ? saved.productTypeCustom : '';
+  saved.implementationFormat = implementationFormats.includes(saved.implementationFormat) ? saved.implementationFormat : '';
+  saved.implementationFormatCustom = typeof saved.implementationFormatCustom === 'string' ? saved.implementationFormatCustom : '';
+  const rawInt = raw.interior && typeof raw.interior === 'object' ? raw.interior : {};
+  saved.interior = {
+    started: Boolean(rawInt.started),
+    completed: Boolean(rawInt.completed),
+    activeRoom: roomIds.includes(rawInt.activeRoom) ? rawInt.activeRoom : 'content',
+    existingMaterialsNote: typeof rawInt.existingMaterialsNote === 'string' ? rawInt.existingMaterialsNote : '',
+    rooms: sanitizeRooms(rawInt.rooms)
+  };
+  saved.vault = sanitizeVault(raw.vault);
+  saved.publicProfile = sanitizePublicProfile(raw.publicProfile);
+  return saved;
+};
+let corruptedRaw = null;
+const read = () => {
+  corruptedRaw = null;
+  let rawText = null;
+  try {
+    rawText = localStorage.getItem(storageKey);
+  } catch {
+    return blank();
+  }
+  if (!rawText) return blank();
+  try {
+    const parsed = JSON.parse(rawText);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      corruptedRaw = rawText;
+      return blank();
+    }
+    return migrateState(parsed);
+  } catch {
+    corruptedRaw = rawText;
+    return blank();
+  }
 };
 let state = read();
-let panel = '', neighbor = '', selection = null, step = -1, error = '', notice = '';
+let panel = '', neighbor = '', selection = null, step = -1, error = '', notice = '', saveError = '';
 let shareVisible = false, inquiryVisible = false, invalidShare = false;
 let shared = decodeShare();
-if (shared && !state.avatar) state.lang = shared.lang;
 
 const app = document.querySelector('#app');
 const settings = document.querySelector('#settings');
@@ -272,7 +456,124 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 const data = () => scenarios[state.scene];
-const save = () => { try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {} };
+const save = () => {
+  if (corruptedRaw !== null) {
+    saveError = t().corruptedWarning;
+    const status = document.querySelector('#notice');
+    if (status) status.textContent = saveError;
+    return false;
+  }
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    saveError = '';
+    return true;
+  } catch {
+    saveError = t().saveError;
+    const status = document.querySelector('#notice');
+    if (status) status.textContent = saveError;
+    return false;
+  }
+};
+const updatePublicProfile = (patch = {}) => {
+  if (!patch || typeof patch !== 'object') return false;
+  const pub = state.publicProfile;
+  const nextTitle = patch.publicTitle !== undefined ? String(patch.publicTitle) : pub.publicTitle;
+  const nextDesc = patch.publicDescription !== undefined ? String(patch.publicDescription) : pub.publicDescription;
+  const nextStyle = patch.houseStyle !== undefined && String(patch.houseStyle) ? String(patch.houseStyle) : pub.houseStyle;
+  const changed = nextTitle !== pub.publicTitle || nextDesc !== pub.publicDescription || nextStyle !== pub.houseStyle;
+  pub.publicTitle = nextTitle;
+  pub.publicDescription = nextDesc;
+  pub.houseStyle = nextStyle;
+  if (changed) {
+    pub.publishConsent = false;
+    pub.consentedAt = null;
+  }
+  save();
+  return changed;
+};
+const confirmPublicConsent = () => {
+  if (!state.publicProfile.publicTitle.trim()) return false;
+  state.publicProfile.publishConsent = true;
+  state.publicProfile.consentedAt = new Date().toISOString();
+  save();
+  return true;
+};
+const countAnsweredInterior = (record = state) => {
+  let count = 0;
+  for (const id of roomIds) {
+    const answers = record.interior?.rooms?.[id]?.answers || {};
+    for (const a of Object.values(answers)) {
+      if (a && (a.value?.trim() || ['user_answer','confirmed','unsure','need_help','not_applicable'].includes(a.status))) count++;
+    }
+  }
+  return count;
+};
+const setRoomAnswer = (roomId, questionKey, value = '', status = 'user_answer', source = 'user') => {
+  if (!roomIds.includes(roomId) || typeof questionKey !== 'string' || !questionKey) return false;
+  const safeStatus = answerStatuses.includes(status) ? status : 'unanswered';
+  const safeSource = source === 'game' ? 'game' : 'user';
+  const now = new Date().toISOString();
+  state.interior.started = true;
+  state.interior.rooms[roomId].answers[questionKey] = {
+    value: typeof value === 'string' ? value.trim() : '',
+    status: safeStatus,
+    source: safeSource,
+    updatedAt: now
+  };
+  state.interior.rooms[roomId].updatedAt = now;
+  return save();
+};
+const changeProductType = (nextType, { confirmed = false, customValue = '' } = {}) => {
+  if (nextType !== '' && !productTypes.includes(nextType)) return { changed: false, reason: 'invalid' };
+  const answeredCount = countAnsweredInterior(state);
+  if (state.productType && state.productType !== nextType && answeredCount > 0 && !confirmed) {
+    return { changed: false, requiresConfirmation: true, answeredCount };
+  }
+  state.productType = nextType;
+  state.productTypeCustom = nextType === 'other' && typeof customValue === 'string' ? customValue.trim() : '';
+  save();
+  return { changed: true, requiresConfirmation: false, answeredCount };
+};
+const getUnresolvedQuestions = (record = state) => {
+  const unresolved = [];
+  for (const id of roomIds) {
+    const answers = record.interior?.rooms?.[id]?.answers || {};
+    for (const [key, item] of Object.entries(answers)) {
+      if (!item) continue;
+      if (['unanswered','unsure','need_help'].includes(item.status) || (item.status === 'suggested' && item.source === 'game')) {
+        unresolved.push({ room: id, key, status: item.status, value: item.value || '' });
+      }
+    }
+  }
+  return unresolved;
+};
+const buildProjectExportSchema = (record = state) => ({
+  schemaVersion: SCHEMA_VERSION,
+  exportedAt: new Date().toISOString(),
+  project: {
+    lang: record.lang,
+    idea: record.idea,
+    difference: record.difference,
+    scene: record.scene,
+    format: record.format,
+    notes: record.notes,
+    productType: record.productType,
+    productTypeCustom: record.productTypeCustom,
+    implementationFormat: record.implementationFormat,
+    implementationFormatCustom: record.implementationFormatCustom,
+    route: scenarios[record.scene]?.route || [],
+    open: Boolean(record.open)
+  },
+  interior: record.interior,
+  unresolvedQuestions: getUnresolvedQuestions(record),
+  vault: {
+    storage: record.vault.storage,
+    files: record.vault.files,
+    links: record.vault.links,
+    generalComment: record.vault.generalComment
+  },
+  publicProfile: record.publicProfile
+});
 const matching = idea => Object.keys(plots).find(id => scenarios[id]?.match?.test(idea)) || 'general';
 const gameStep = () => state.open ? 3 : step >= 0 ? 2 : state.difference ? 1 : 0;
 const goal = record => scenarios[record.scene].goal ? local(scenarios[record.scene].goal) :
@@ -306,9 +607,15 @@ function render() {
     renderWorld();
   }
 }
+function corruptedBanner() {
+  if (corruptedRaw === null) return '';
+  const w = t();
+  return `<div class="feedback error" role="alert"><p>${esc(w.corruptedWarning)}</p>
+    <div class="panel-actions">${button('downloadCorrupted',w.downloadCorrupted,'primary')}${button('clearCorrupted',w.clearCorrupted,'quiet')}</div></div>`;
+}
 function renderOpening() {
   const w = t();
-  app.innerHTML = `<section class="opening"><div>
+  app.innerHTML = `${corruptedBanner()}<section class="opening"><div>
     <div class="kicker">${w.edition}</div><h1>${w.city}</h1><p>${w.intro}</p>
     <h2>${w.welcome}</h2><div class="avatar-grid" aria-label="${w.choose}">
     ${Object.keys(avatars).map(id=>`<button class="avatar" data-action="avatar" data-id="${id}">${person(id)}${w[id]}</button>`).join('')}
@@ -326,7 +633,7 @@ function renderWorld() {
   const homeAction = state.open ? w.blueprint : !state.idea ? w.build : state.difference ? w.door : w.home;
   const homeX = !state.idea ? 29 : plots.home/10;
   const visitor = panel === 'puzzle' && step >= 0;
-  app.innerHTML = `<div class="title-row"><div><div class="kicker">${w.edition}</div><h1>${w.city}</h1></div>
+  app.innerHTML = `${corruptedBanner()}<div class="title-row"><div><div class="kicker">${w.edition}</div><h1>${w.city}</h1></div>
     <span class="level">${w.level} ${state.open?2:1}</span></div>
     ${steps(gameStep())}<section id="world" class="world" aria-label="${w.map}">
     ${mapArt(state.open?'open':state.idea?'built':'empty',target)}
@@ -372,9 +679,16 @@ function puzzle() {
     ${selection?.from!=null?button('remove',w.remove):''}${button('clear',w.clear,'quiet')}</div>
     <p class="feedback ${error?'error':''}" role="status">${esc(error || notice || w.ready)}</p>`;
 }
-function projectRecord(record) {
-  const format = formatOptions.includes(record.format) ? record.format : '';
-  return {v:1,lang:state.lang,idea:record.idea,difference:record.difference,scene:record.scene,format,notes:record.notes||'',status:'draft'};
+function publicSharePayload(record) {
+  const pub = record?.publicProfile;
+  if (!pub || !pub.publishConsent || !pub.publicTitle?.trim()) return null;
+  return {
+    v: SCHEMA_VERSION,
+    lang: record.lang === 'en' ? 'en' : 'ru',
+    publicTitle: pub.publicTitle.trim().slice(0, 90),
+    publicDescription: (pub.publicDescription || '').trim().slice(0, 200),
+    houseStyle: pub.houseStyle || 'default'
+  };
 }
 function decodeShare() {
   if (!location.hash.startsWith('#project=')) return null;
@@ -387,13 +701,11 @@ function decodeShare() {
     if(payload.v!==1 || !Object.hasOwn(scenarios,payload.scene) || !['ru','en'].includes(payload.lang) ||
       !formatOk || !['idea','difference','notes'].every(k=>typeof payload[k]==='string') ||
       !payload.idea.trim() || payload.idea.length>90 || payload.difference.length>160 || payload.notes.length>350) throw Error('Invalid');
-    return payload;
+    return { ...payload, untrustedLegacy: true };
   } catch { invalidShare=true; return null; }
 }
-function shareUrl(record) {
-  const bytes=new TextEncoder().encode(JSON.stringify(projectRecord(record)));
-  const code=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return location.origin+location.pathname+'#project='+code;
+function shareUrl() {
+  return '';
 }
 function brief(record) {
   const w=t(), scene=scenarios[record.scene];
@@ -406,6 +718,7 @@ function renderBlueprint(record) {
   const w=t(), scenario=scenarios[record.scene], child=['boy','girl'].includes(state.avatar) && !shared;
   app.innerHTML = `<section class="blueprint">
     <div class="kicker">${shared?w.readOnly:w.level+' 2 · '+w.success}</div><h1>${esc(record.idea)}</h1>
+    ${shared?`<p class="feedback">${esc(w.legacyShareWarning)}</p>`:''}
     <div class="world" style="aspect-ratio:3.2">${mapArt('open',null,true)}<span class="world-caption">${esc(shared?w.sharedTitle:record.idea)}</span></div>
     <p class="muted footnote">${w.status} · <strong>${w.statuses.draft}</strong> · ${esc(formatLabel(record.format))}</p>
     <div class="grid"><div class="sheet"><h3>${w.topic}</h3><p>${esc(record.difference)}</p><h3>${w.goal}</h3><p>${esc(goal(record))}</p></div>
@@ -419,15 +732,13 @@ function renderBlueprint(record) {
     <div class="panel-actions"><button class="primary">${w.save}</button></div></form></details>`}
     <div class="panel-actions">${!shared?button('share',child?w.adult:w.share,'primary'):''}
     ${button('download',w.download)}${shared?button('own',w.startOwn):button('map',w.returnGame)}</div>
-    ${shareVisible&&!shared?`<div class="share"><p>${child?w.adultHint:w.shareHint}</p>
-      ${location.protocol==='file:'?`<p>${w.sharedNote}</p>`:`<label class="field">${w.shareLabel}<input id="share-value" readonly value="${esc(shareUrl(record))}"></label>${button('copyLink',w.copyLink)}`}
-      </div>`:''}
+    ${shareVisible&&!shared?`<div class="share"><p>${child?w.adultHint:w.shareDisabled}</p></div>`:''}
     <hr style="border:0;border-top:1px solid var(--edge);margin:22px 0">
     ${child?`<p>${w.adultHint}</p>`:`<p>${w.invitation}</p><p><strong>${w.written}</strong></p>
     ${button('inquiry',w.contact,'primary')}
     ${inquiryVisible?`<div class="share"><label class="field">${w.draft}<textarea id="inquiry-value" rows="8" readonly>${esc(brief(record))}</textarea></label>
     <div class="panel-actions">${button('copyDraft',w.copyDraft)}<a class="primary" href="https://portfo.ru/#collab-form" target="_blank" rel="noopener">${w.form}</a></div><p class="muted">${w.paste}</p></div>`:''}`}
-    <p class="notice" id="notice" role="status">${esc(notice)}</p>
+    <p class="notice" id="notice" role="status">${esc(saveError || notice)}</p>
     </section>`;
 }
 
@@ -569,7 +880,7 @@ function updateSetting(action) {
     else if (state.effects) effect();
     else silence('effects');
   }
-  save();
+  if (!shared) save();
   render();
   const newForm=app.querySelector('form');
   if (newForm?.dataset.form===formType && formType) {
@@ -729,14 +1040,34 @@ document.addEventListener('click', event=>{
     case 'copyLink': copyField('share-value'); break;
     case 'copyDraft': copyField('inquiry-value'); break;
     case 'download': download(shared||state); break;
+    case 'downloadCorrupted':
+      if (corruptedRaw !== null) {
+        const url = URL.createObjectURL(new Blob([corruptedRaw], {type:'text/plain;charset=utf-8'}));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'city-of-ideas-recovery.txt';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(url), 1000);
+      }
+      break;
+    case 'clearCorrupted':
+      if (corruptedRaw !== null && confirm(w.clearCorruptedPrompt)) {
+        corruptedRaw = null;
+        saveError = '';
+        state = {...blank(), lang:state.lang, effects:state.effects, music:state.music};
+        save();
+        render();
+      }
+      break;
     case 'own':
       history.replaceState(null,'',location.pathname+location.search);
       shared=null;
       invalidShare=false;
       switchPanel('');
       break;
-    case 'reset':
-      if (confirm(w.resetPrompt)) {
+    case 'reset': {
+      const hasData = Boolean(state.idea || state.difference || state.notes || countAnsweredInterior(state) > 0 || state.vault.files.length > 0 || state.vault.links.length > 0);
+      if (confirm(hasData ? w.resetWarning : w.resetPrompt)) {
         state={...blank(),lang:state.lang,effects:state.effects,music:state.music};
         panel='';
         selection=null;
@@ -749,6 +1080,8 @@ document.addEventListener('click', event=>{
         render();
         window.scrollTo(0,0);
       }
+      break;
+    }
   }
 });
 document.addEventListener('submit', event=>{
@@ -814,7 +1147,6 @@ document.addEventListener('dragend',()=>{dragged=null;});
 window.addEventListener('hashchange',()=>{
   invalidShare=false;
   shared=decodeShare();
-  if (shared) state.lang=shared.lang;
   render();
 });
 document.addEventListener('visibilitychange',()=>{
