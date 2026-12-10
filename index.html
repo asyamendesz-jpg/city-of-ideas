@@ -84,9 +84,9 @@
 .spec-tag.review{background:#f6e2d5;color:#8e4329}
 @media print{
   body{background:#fff !important;color:#111 !important}
-  header,footer,.house-nav,.rooms-subnav,.interior-head,.interior-context,.panel-actions,.spec-toolbar,.invite-card,.visitor-preview,.vp-note,.concept-grid,.consistency-box,.notice,.corrupt-banner,.help-box{display:none !important}
+  header,footer,.house-nav,.rooms-subnav,.interior-head,.interior-context,.panel-actions,.spec-toolbar,.invite-card,.visitor-preview,.vp-note,.concept-grid,.consistency-box,.notice,.corrupt-banner,.help-box,.interior > div > h2,.interior > div > h3,.interior > div > .muted{display:none !important}
   .interior,.spec-panel{border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;background:#fff !important}
-  .spec-doc{font-size:12pt;line-height:1.5;color:#000}
+  .spec-doc{display:block !important;font-size:12pt;line-height:1.5;color:#000}
   .spec-doc h4{color:#000;border-bottom:1px solid #999;page-break-after:avoid}
 }
 .help-bar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
@@ -3126,18 +3126,6 @@ function renderSummaryView(w, metrics, concept = buildQuickConcept(state)) {
         <button type="button" class="quiet" data-action="saveAndMap">${esc(w.l3ActionSaveMap)}</button>
         <button type="button" class="quiet" data-action="blueprint">${esc(w.l3ActionLater)}</button>
       </div>
-      ${specViewVisible ? `<div class="spec-panel">
-        <div class="spec-toolbar">
-          <strong>${esc(w.l3SpecTitle)}</strong>
-          <div class="panel-actions" style="margin-top:0">
-            <button type="button" class="primary" style="padding:7px 11px;font-size:13px" data-action="downloadSpecTxt">${esc(w.l3SpecDownloadTxt)}</button>
-            <button type="button" class="secondary" style="padding:7px 11px;font-size:13px" data-action="downloadSpecMd">${esc(w.l3SpecDownloadMd)}</button>
-            <button type="button" class="secondary" style="padding:7px 11px;font-size:13px" data-action="printSpec">${esc(w.l3SpecPrintPdf)}</button>
-            <button type="button" class="quiet" style="padding:7px 11px;font-size:13px" data-action="copySpec">${esc(w.l3SpecCopy)}</button>
-          </div>
-        </div>
-        ${buildProjectSpec(state, 'html')}
-      </div>` : ''}
       ${summaryDraftVisible ? `<div class="share" style="margin-top:12px">
         <label class="field"><strong>${esc(w.l3ConceptDraftTitle)}</strong>
           <textarea id="concept-draft-value" rows="9" readonly>${esc(buildConceptDraftText(state))}</textarea>
@@ -3149,6 +3137,18 @@ function renderSummaryView(w, metrics, concept = buildQuickConcept(state)) {
         <p class="muted" style="margin-top:8px">${esc(w.l3ConceptDraftHint)}</p>
       </div>` : ''}
     </div>
+    ${specViewVisible ? `<div class="spec-panel">
+      <div class="spec-toolbar">
+        <strong>${esc(w.l3SpecTitle)}</strong>
+        <div class="panel-actions" style="margin-top:0">
+          <button type="button" class="primary" style="padding:7px 11px;font-size:13px" data-action="downloadSpecTxt">${esc(w.l3SpecDownloadTxt)}</button>
+          <button type="button" class="secondary" style="padding:7px 11px;font-size:13px" data-action="downloadSpecMd">${esc(w.l3SpecDownloadMd)}</button>
+          <button type="button" class="secondary" style="padding:7px 11px;font-size:13px" data-action="printSpec">${esc(w.l3SpecPrintPdf)}</button>
+          <button type="button" class="quiet" style="padding:7px 11px;font-size:13px" data-action="copySpec">${esc(w.l3SpecCopy)}</button>
+        </div>
+      </div>
+      ${buildProjectSpec(state, 'html')}
+    </div>` : ''}
   </div>`;
 }
 
