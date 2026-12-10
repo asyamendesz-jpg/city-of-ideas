@@ -42,6 +42,17 @@
 .q-card h3{font-size:18px;margin-bottom:6px}
 .review-tag{display:inline-block;background:#f6dfd2;color:#8e3c22;border:1px solid #d79c82;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
 .suggested-tag{display:inline-block;background:#f7e9c2;color:#6c5019;border:1px solid #cfb26d;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+.partial-tag{display:inline-block;background:#e8eef6;color:#274763;border:1px solid #9ab4cc;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+.ctx-ref{background:#eef1e4;border:1px solid #cdd5be;border-radius:9px;padding:9px 12px;font-size:12px;margin-bottom:11px}
+.ctx-ref strong{color:var(--green)}
+.helper-wizard{background:#f2f6ea;border:1px solid #a4b895;border-radius:11px;padding:13px 14px;margin:10px 0 12px}
+.helper-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--muted)}
+.helper-opts{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.helper-opt{border:1px solid #b4c0a4;background:#fffcf3;border-radius:9px;padding:7px 11px;font-size:13px;text-align:left}
+.helper-opt.picked{background:#d7eac8;border-color:var(--green);font-weight:750}
+.override-box{background:#fff;border:1px solid #c9d1bc;border-radius:9px;padding:10px 12px;margin-top:10px;font-size:13px}
+.override-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.override-row input{flex:1 1 200px;margin-top:0;padding:7px 9px;font-size:13px}
 .help-bar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .help-box{background:#eef3e2;border-left:3px solid #557d58;border-radius:6px;padding:10px 12px;font-size:13px;margin:8px 0}
 .status-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--edge)}
@@ -161,12 +172,43 @@ const words = {
     l3ContinueAt:'Продолжить:',
     l3SwitchTypeConfirm:'В комнатах уже есть сохранённые ответы. При смене типа продукта старые ответы НЕ удалятся, но часть из них будет отмечена как «требует пересмотра». Сменить тип продукта?',
     l3ReviewTag:'Требует пересмотра',
-    l3SuggestedTag:'Предложенный пример — подтверди, чтобы он стал твоим требованием',
+    l3SuggestedTag:'Предложенный пример — отредактируй под свой проект и подтверди',
+    l3PartialTag:'Частично проработано — часть деталей ещё открыта',
     l3ConfirmSuggested:'Подтвердить как своё требование',
     l3SaveAnswer:'Сохранить ответ',
+    l3SaveAndNext:'Сохранить и продолжить →',
+    l3WriteOwn:'Напиши своими словами…',
     l3ShowExample:'Покажи пример',
     l3HelpExplain:'Помоги разобраться',
     l3UseExample:'Взять за основу',
+    l3OverwriteConfirm:'В поле уже есть твой ответ. Заменить его примером для редактирования?',
+    l3HelperTitle:'Интерактивный помощник',
+    l3HelperStep:'Шаг',
+    l3HelperOwn:'Свой вариант',
+    l3HelperOwnPlaceholder:'Напиши свой вариант…',
+    l3HelperDontKnow:'Пока не знаю',
+    l3HelperNext:'Дальше →',
+    l3HelperBack:'← Назад',
+    l3HelperClose:'Закрыть помощник',
+    l3HelperDraftTitle:'Предварительная формулировка на основе твоих решений',
+    l3HelperOpenNote:'Остались открытыми вопросы:',
+    l3HelperApply:'Подтвердить этот ответ',
+    l3HelperApplyPartial:'Сохранить известное (часть открыта)',
+    l3HelperDefer:'Отложить для обсуждения с исполнителем',
+    l3SummaryPartial:'Частично проработано',
+    l3VisitorPartial:'Частично определено (часть деталей требует уточнения):',
+    l3CtxFromContent:'Из комнаты «Содержание»:',
+    l3CtxFromMechanics:'Из комнаты «Механика»:',
+    l3CtxFromResult:'Из комнаты «Результат»:',
+    l3CtxOverrides:'Индивидуальные настройки по вопросам:',
+    l3ConfirmPartial:'Подтвердить: все подвопросы решены',
+    l3OverrideTitle:'Индивидуальные варианты ответов для конкретных вопросов (необязательно)',
+    l3OverrideHint:'Если для отдельного вопроса нужны особые варианты ответов, укажи их здесь — для остальных сработают общие варианты выше.',
+    l3OverridePlaceholder:'Например: Да, без задержек / Задержка до 2 дней / Свой вариант',
+    l3RuleOverrideTitle:'Индивидуальные правила обработки для конкретных вопросов (необязательно)',
+    l3RuleOverrideHint:'Укажи, какой ответ по конкретному вопросу считается проблемным и какую реакцию или рекомендацию он вызывает (не считай «Нет» проблемой автоматически).',
+    l3RuleOverridePlaceholder:'Например: Ответ «Да» = задержка (добавить в список проблем и дать рекомендацию)',
+    l3WhyLabel:'Зачем это нужно:',
     l3StatusUnsure:'Пока не знаю',
     l3StatusHelp:'Нужна помощь исполнителя',
     l3StatusNA:'Не относится к моему проекту',
@@ -288,12 +330,43 @@ const words = {
     l3ContinueAt:'Continue:',
     l3SwitchTypeConfirm:'You already have saved answers in the rooms. Switching product type will NOT delete them, but some answers will be marked “Needs review”. Switch product type?',
     l3ReviewTag:'Needs review',
-    l3SuggestedTag:'Suggested example — confirm to make it your requirement',
+    l3SuggestedTag:'Suggested example — edit for your project and confirm',
+    l3PartialTag:'Partially defined — some details are still open',
     l3ConfirmSuggested:'Confirm as my requirement',
     l3SaveAnswer:'Save answer',
+    l3SaveAndNext:'Save and continue →',
+    l3WriteOwn:'Write in your own words…',
     l3ShowExample:'Show example',
-    l3HelpExplain:'Help me understand',
+    l3HelpExplain:'Help me figure it out',
     l3UseExample:'Use as starting point',
+    l3OverwriteConfirm:'You already have an answer in this field. Replace it with the example to edit?',
+    l3HelperTitle:'Interactive guide',
+    l3HelperStep:'Step',
+    l3HelperOwn:'My own option',
+    l3HelperOwnPlaceholder:'Write your own option…',
+    l3HelperDontKnow:'Not sure yet',
+    l3HelperNext:'Next →',
+    l3HelperBack:'← Back',
+    l3HelperClose:'Close guide',
+    l3HelperDraftTitle:'Draft wording based on your choices',
+    l3HelperOpenNote:'Still open:',
+    l3HelperApply:'Confirm this answer',
+    l3HelperApplyPartial:'Save known parts (some still open)',
+    l3HelperDefer:'Leave for discussion with developer',
+    l3SummaryPartial:'Partially defined',
+    l3VisitorPartial:'Partially defined (some details need clarification):',
+    l3CtxFromContent:'From Room “Content”:',
+    l3CtxFromMechanics:'From Room “Mechanics”:',
+    l3CtxFromResult:'From Room “Result”:',
+    l3CtxOverrides:'Question-specific rules:',
+    l3ConfirmPartial:'Confirm: all sub-questions resolved',
+    l3OverrideTitle:'Custom answer options for specific questions (optional)',
+    l3OverrideHint:'If a specific question needs its own answer options, add them here — others will use the shared options above.',
+    l3OverridePlaceholder:'For example: Yes, on time / Delay up to 2 days / Other',
+    l3RuleOverrideTitle:'Question-specific processing rules (optional)',
+    l3RuleOverrideHint:'Specify which answer indicates an issue for a specific question and what reaction/recommendation it triggers (do not assume “No” is always an issue).',
+    l3RuleOverridePlaceholder:'For example: Answer “Yes” = delay (flag as issue and show recommendation)',
+    l3WhyLabel:'Why this matters:',
     l3StatusUnsure:'Not sure yet',
     l3StatusHelp:'Need developer’s help',
     l3StatusNA:'Not applicable to my project',
@@ -485,7 +558,7 @@ const SCHEMA_VERSION = 2;
 const formatOptions = ['website','app','interactive'];
 const productTypes = ['site','landing','checklist','quiz','calculator','catalog','game','app','other','undecided'];
 const implementationFormats = ['standalone_page','site_section','multipage_site','web_app','other','undecided'];
-const answerStatuses = ['user_answer','suggested','confirmed','unanswered','unsure','need_help','not_applicable'];
+const answerStatuses = ['user_answer','suggested','confirmed','partial','unanswered','unsure','need_help','not_applicable'];
 const roomIds = ['content','mechanics','result','functionality'];
 const roomTopics = {
   content: ['audience','audienceNeeds','coreContent','blocksAndQuestions','sourceMaterials','examplesAndWishes'],
@@ -514,6 +587,7 @@ const blankInterior = () => ({
   activeView: 'setup',
   activeStep: { content: 0, mechanics: 0, result: 0, functionality: 0 },
   existingMaterialsNote: '',
+  helperDrafts: {},
   rooms: blankRooms()
 });
 const blankVault = () => ({
@@ -555,6 +629,13 @@ const sanitizeAnswer = raw => {
   const source = raw.source === 'game' ? 'game' : 'user';
   const items = Array.isArray(raw.items) ? raw.items.map(sanitizeItem).filter(Boolean) : [];
   const linkedTo = Array.isArray(raw.linkedTo) ? raw.linkedTo.filter(x => typeof x === 'string' && x) : [];
+  const openSubQuestions = Array.isArray(raw.openSubQuestions) ? raw.openSubQuestions.filter(x => typeof x === 'string' && x) : [];
+  const itemOverrides = {};
+  if (raw.itemOverrides && typeof raw.itemOverrides === 'object' && !Array.isArray(raw.itemOverrides)) {
+    for (const [k, v] of Object.entries(raw.itemOverrides)) {
+      if (typeof k === 'string' && typeof v === 'string' && v.trim()) itemOverrides[k] = v.trim().slice(0, 240);
+    }
+  }
   return {
     value: typeof raw.value === 'string' ? raw.value : '',
     items,
@@ -563,8 +644,32 @@ const sanitizeAnswer = raw => {
     needsReview: Boolean(raw.needsReview),
     reviewReason: typeof raw.reviewReason === 'string' ? raw.reviewReason : '',
     linkedTo,
+    openSubQuestions,
+    itemOverrides,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null
   };
+};
+const sanitizeHelperDrafts = rawDrafts => {
+  const out = {};
+  if (!rawDrafts || typeof rawDrafts !== 'object' || Array.isArray(rawDrafts)) return out;
+  for (const [k, v] of Object.entries(rawDrafts)) {
+    if (typeof k !== 'string' || !v || typeof v !== 'object') continue;
+    const choices = {};
+    if (v.choices && typeof v.choices === 'object' && !Array.isArray(v.choices)) {
+      for (const [sid, c] of Object.entries(v.choices)) {
+        if (!c || typeof c !== 'object') continue;
+        if (c.mode === 'option' && typeof c.value === 'string') choices[sid] = { mode: 'option', value: c.value.slice(0, 240) };
+        else if (c.mode === 'custom') choices[sid] = { mode: 'custom', custom: typeof c.custom === 'string' ? c.custom.slice(0, 240) : '' };
+        else if (c.mode === 'dont_know') choices[sid] = { mode: 'dont_know' };
+      }
+    }
+    out[k] = {
+      step: Number.isInteger(v.step) && v.step >= 0 ? v.step : 0,
+      choices,
+      draftText: typeof v.draftText === 'string' ? v.draftText.slice(0, 1000) : null
+    };
+  }
+  return out;
 };
 const sanitizeRooms = rawRooms => {
   const base = blankRooms();
@@ -661,6 +766,7 @@ const migrateState = raw => {
       functionality: Number.isInteger(rawSteps.functionality) && rawSteps.functionality >= 0 ? rawSteps.functionality : 0
     },
     existingMaterialsNote: typeof rawInt.existingMaterialsNote === 'string' ? rawInt.existingMaterialsNote : '',
+    helperDrafts: sanitizeHelperDrafts(rawInt.helperDrafts),
     rooms: sanitizeRooms(rawInt.rooms)
   };
   saved.vault = sanitizeVault(raw.vault);
@@ -769,6 +875,8 @@ const setRoomAnswer = (roomId, questionKey, value = '', status = 'user_answer', 
     needsReview: extra.needsReview !== undefined ? Boolean(extra.needsReview) : false,
     reviewReason: extra.reviewReason !== undefined ? String(extra.reviewReason) : '',
     linkedTo: Array.isArray(extra.linkedTo) ? extra.linkedTo : (Array.isArray(prev.linkedTo) ? prev.linkedTo : []),
+    openSubQuestions: Array.isArray(extra.openSubQuestions) ? extra.openSubQuestions : (safeStatus === 'partial' && Array.isArray(prev.openSubQuestions) ? prev.openSubQuestions : []),
+    itemOverrides: extra.itemOverrides !== undefined ? extra.itemOverrides : (prev.itemOverrides || {}),
     updatedAt: now
   };
   state.interior.rooms[roomId].updatedAt = now;
@@ -807,8 +915,8 @@ const getUnresolvedQuestions = (record = state) => {
     const answers = record.interior?.rooms?.[id]?.answers || {};
     for (const [key, item] of Object.entries(answers)) {
       if (!item || !activeKeys.has(key)) continue;
-      if (['unanswered','unsure','need_help'].includes(item.status) || (item.status === 'suggested' && item.source === 'game') || item.needsReview) {
-        unresolved.push({ room: id, key, status: item.status, needsReview: Boolean(item.needsReview), value: item.value || '' });
+      if (['unanswered','unsure','need_help','partial'].includes(item.status) || (item.status === 'suggested' && item.source === 'game') || item.needsReview) {
+        unresolved.push({ room: id, key, status: item.status, needsReview: Boolean(item.needsReview), openSubQuestions: item.openSubQuestions || [], value: item.value || '' });
       }
     }
   }
@@ -1271,7 +1379,7 @@ function getRoomStatus(roomId, record = state) {
     const a = answers[q.key];
     if (isTouchedAnswer(a)) touched++;
     if (isConfirmedAnswer(a)) confirmed++;
-    if (a && (['unsure','need_help'].includes(a.status) || a.status === 'suggested' || a.needsReview)) openCount++;
+    if (a && (['unsure','need_help','partial'].includes(a.status) || a.status === 'suggested' || a.needsReview)) openCount++;
   }
   if (touched === 0) return 'empty';
   if (openCount > 0) return 'open';
@@ -1279,7 +1387,7 @@ function getRoomStatus(roomId, record = state) {
   return 'progress';
 }
 function getInteriorMetrics(record = state) {
-  let total = 0, passed = 0, ready = 0, openCount = 0, helpCount = 0;
+  let total = 0, passed = 0, ready = 0, openCount = 0, helpCount = 0, partialCount = 0;
   for (const rid of roomIds) {
     const qs = getRoomQuestions(rid, record.productType, record);
     const answers = record.interior?.rooms?.[rid]?.answers || {};
@@ -1288,12 +1396,13 @@ function getInteriorMetrics(record = state) {
       const a = answers[q.key];
       if (isTouchedAnswer(a)) passed++;
       if (isConfirmedAnswer(a) && !a.needsReview) ready++;
-      if (!a || ['unanswered','unsure','need_help','suggested'].includes(a.status) || a.needsReview) openCount++;
+      if (!a || ['unanswered','unsure','need_help','suggested','partial'].includes(a.status) || a.needsReview) openCount++;
       if (a && a.status === 'need_help') helpCount++;
+      if (a && a.status === 'partial') partialCount++;
     }
   }
   return {
-    total, passed, ready, openCount, helpCount,
+    total, passed, ready, openCount, helpCount, partialCount,
     passPct: total ? Math.round((passed / total) * 100) : 0,
     readyPct: total ? Math.round((ready / total) * 100) : 0
   };
@@ -1428,17 +1537,19 @@ function buildVisitorScenario(record = state) {
   const r = record.interior.rooms;
   const activeByRoom = Object.fromEntries(roomIds.map(rid => [rid, new Set(getRoomQuestions(rid, record.productType, record).map(q => q.key))]));
   const pick = (rm, keys) => {
-    let reviewHit = null;
+    let reviewHit = null, partialHit = null;
     for (const k of keys) {
       if (!activeByRoom[rm].has(k)) continue;
       const ans = r[rm]?.answers?.[k];
-      if (ans?.needsReview && isTouchedAnswer(ans)) { reviewHit ||= { text: '', needsReview: true, room: rm, key: k }; continue; }
+      if (ans?.needsReview && isTouchedAnswer(ans)) { reviewHit ||= { text: '', needsReview: true, isPartial: false, partialText: '', room: rm, key: k }; continue; }
+      if (ans?.status === 'partial' && ans.value?.trim()) { partialHit ||= { text: '', needsReview: false, isPartial: true, partialText: ans.value, room: rm, key: k }; continue; }
       const txt = answerPreviewText(ans);
-      if (txt) return { text: txt, needsReview: false, room: rm, key: k };
+      if (txt) return { text: txt, needsReview: false, isPartial: false, partialText: '', room: rm, key: k };
     }
     if (reviewHit) return reviewHit;
+    if (partialHit) return partialHit;
     const firstActive = keys.find(k => activeByRoom[rm].has(k)) || keys[0];
-    return { text: '', needsReview: false, room: rm, key: firstActive };
+    return { text: '', needsReview: false, isPartial: false, partialText: '', room: rm, key: firstActive };
   };
   return [
     pick('mechanics', ['entry_point']),
@@ -1448,6 +1559,284 @@ function buildVisitorScenario(record = state) {
     pick('result', ['result_view','visitor_benefit']),
     pick('result', ['next_step'])
   ];
+}
+
+function getQuestionExamples(roomId, key, type) {
+  const isRu = state.lang !== 'en';
+  const pt = productTypes.includes(type) ? type : 'undecided';
+  const byKey = {
+    audience: {
+      checklist: isRu ? [
+        'Мастерская ремонта: приёмщик проверяет комплект документов перед выдачей техники клиенту, когда нужно за пару минут убедиться, что ничего не забыто.',
+        'Учебный центр: администратор проверяет готовность аудитории и материалов за час до начала занятия.'
+      ] : [
+        'Repair studio: front-desk staff check paperwork before handing equipment back to a client.',
+        'Training center: coordinator checks room and materials one hour before a workshop starts.'
+      ],
+      landing: isRu ? [
+        'Частный дизайнер интерьеров: владельцы квартир, которые выбирают специалиста для ремонта и хотят увидеть реальные работы и понятный порядок сотрудничества.',
+        'Онлайн-школа английского: взрослые специалисты, которым нужен разговорный курс под рабочие задачи.'
+      ] : [
+        'Interior designer: homeowners comparing portfolios and looking for a clear working process.',
+        'Language tutor: working professionals seeking a practical speaking course.'
+      ],
+      default: isRu ? [
+        'Небольшая кофейня: постоянные гости, которые хотят быстро посмотреть сезонное меню с телефона.',
+        'Сервисная компания: руководители, которым нужно навести порядок в регулярной задаче без сложных программ.'
+      ] : [
+        'Local cafe: regular guests quickly checking the seasonal menu on their phone.',
+        'Service team: managers organizing a recurring workflow without heavy software.'
+      ]
+    },
+    checklist_groups: {
+      default: isRu ? [
+        'Для проверки мероприятия: 1) Подготовка площадки → 2) Работа с участниками → 3) Итоги после завершения.',
+        'Для проверки заказов: 1) Приём заявки → 2) Выполнение и контроль качества → 3) Выдача и закрывающие документы.'
+      ] : [
+        'For an event check: 1) Venue setup → 2) Guest experience → 3) Wrap-up.',
+        'For order handling: 1) Intake → 2) Fulfillment & QC → 3) Handoff & paperwork.'
+      ]
+    },
+    answer_options: {
+      default: isRu ? [
+        'Вариант по состоянию: «Выполнено полностью / Есть сложности / Не выполняется / Не знаю».',
+        'Вариант по частоте: «Почти никогда / Иногда случается / Происходит регулярно / Не относится к нам».'
+      ] : [
+        'Status scale: “Fully in place / Some friction / Missing / Not sure”.',
+        'Frequency scale: “Rarely / Sometimes / Regularly / Not applicable”.'
+      ]
+    },
+    processing_rules: {
+      default: isRu ? [
+        'Для каждого вопроса задано, какой именно ответ сигнализирует о проблеме (в вопросе «Всё ли проверено?» — ответ «Нет», в вопросе «Бывают ли сбои?» — ответ «Да»).',
+        'Проблемные ответы суммируются по каждой группе; группа с наибольшим числом сигналов выводится первой.'
+      ] : [
+        'Each question defines which answer signals an issue (“Is everything checked?” → No; “Do delays happen?” → Yes).',
+        'Flagged answers are grouped by stage; the stage with the most flags appears first.'
+      ]
+    },
+    problem_detection: {
+      default: isRu ? [
+        'Если в одном этапе отмечено 2 и более проблемных сигнала, этап помечается как требующий внимания в первую очередь.',
+        'Отдельные критичные вопросы (отмеченные как важные) сразу выводят предупреждение, даже если сбой всего один.'
+      ] : [
+        'If 2+ issue signals appear in one stage, that stage is flagged as top priority.',
+        'Critical questions trigger an alert immediately even on a single flagged answer.'
+      ]
+    },
+    result_view: {
+      checklist: isRu ? [
+        'Карта этапов: какие этапы работают стабильно, а где обнаружены сбои, с коротким списком отмеченных проблем.',
+        'Короткий отчёт: 2–3 главных узких места и перечень пунктов, на которые пользователь ответил «Не знаю».'
+      ] : [
+        'Stage map showing stable stages vs. stages with flagged issues and a short list of findings.',
+        'Compact summary: top 2–3 bottlenecks plus items marked “Not sure”.'
+      ],
+      default: isRu ? [
+        'Наглядный итоговый экран с главным выводом в 2–3 строках и возможностью раскрыть подробности.',
+        'Структурированная карточка с итоговыми цифрами или подобранным вариантом и понятным пояснением.'
+      ] : [
+        'Clear summary screen with the main takeaway in 2–3 lines and expandable details.',
+        'Structured result card with key figures or matched option and plain explanation.'
+      ]
+    },
+    landing_blocks: {
+      default: isRu ? [
+        'Для услуги: 1) Главный экран с пользой → 2) С какой задачей помогаем → 3) 3 примера работ → 4) Как проходит работа → 5) Контакты.',
+        'Для мастерской: 1) Обложка → 2) Что можно заказать → 3) Фото и отзывы → 4) Частые вопросы → 5) Как написать.'
+      ] : [
+        'For a service: 1) Hero value → 2) Problems solved → 3) 3 case studies → 4) How we work → 5) Contact.',
+        'For a studio: 1) Cover → 2) Offerings → 3) Photos & reviews → 4) FAQ → 5) Write to us.'
+      ]
+    }
+  };
+  const group = byKey[key];
+  if (group) return group[pt] || group.default;
+  const q = getRoomQuestions(roomId, pt, state, true).find(x => x.key === key);
+  return q ? [local(q.example)] : [];
+}
+
+function getHelperSteps(roomId, key, type) {
+  const isRu = state.lang !== 'en';
+  const pt = productTypes.includes(type) ? type : 'undecided';
+  if (key === 'audience') {
+    return [
+      {
+        id: 'who',
+        prompt: isRu ? 'Кто чаще всего будет пользоваться этим продуктом?' : 'Who will use this product most often?',
+        label: isRu ? 'Кто пользуется' : 'Main audience',
+        options: isRu ? ['Руководитель или владелец','Сотрудник на своём участке','Клиент или покупатель','Команда целиком'] : ['Owner or manager','Staff specialist','Client or customer','Whole team']
+      },
+      {
+        id: 'when',
+        prompt: isRu ? 'В какой ситуации человек открывает продукт?' : 'In what situation do they open it?',
+        label: isRu ? 'Ситуация' : 'Situation',
+        options: isRu ? ['Когда уже возникла проблема и нужно найти причину','Для регулярной проверки перед важным шагом','Чтобы выбрать подходящий вариант или услугу','Чтобы познакомиться с проектом'] : ['When a problem occurred and needs diagnosis','For a routine check before a key step','To compare or choose an option','To learn about the project']
+      },
+      {
+        id: 'time',
+        prompt: isRu ? 'Сколько времени обычно есть у посетителя?' : 'How much time does the visitor usually have?',
+        label: isRu ? 'Время' : 'Available time',
+        options: isRu ? ['Несколько минут на бегу','Спокойно 10–15 минут','Возвращается к инструменту регулярно'] : ['A few quick minutes','10–15 focused minutes','Returns to the tool regularly']
+      }
+    ];
+  }
+  if (key === 'answer_options') {
+    return [
+      {
+        id: 'scale',
+        prompt: isRu ? 'Как посетителю удобнее отвечать на вопросы?' : 'How should visitors answer the questions?',
+        label: isRu ? 'Формат ответов' : 'Answer format',
+        options: isRu ? ['Простой выбор «Да / Нет»','Оценка по частоте (редко / иногда / регулярно)','Выбор конкретной причины из списка','Комбинация: для разных вопросов свои варианты'] : ['Simple Yes / No','Frequency scale (rarely / sometimes / regularly)','Pick a specific cause from a list','Mixed: different options for different questions']
+      },
+      {
+        id: 'unsure_opt',
+        prompt: isRu ? 'Нужны ли нейтральные варианты вроде «Не знаю» или «Не относится к нам»?' : 'Should neutral options like “Not sure” or “Not applicable” be included?',
+        label: isRu ? 'Нейтральные варианты' : 'Neutral options',
+        options: isRu ? ['Да, чтобы человек не угадывал','Только «Не знаю»','Нет, достаточно основных вариантов'] : ['Yes, so visitors do not guess','Only “Not sure”','No, main options are enough']
+      }
+    ];
+  }
+  if (key === 'processing_rules' || key === 'problem_detection') {
+    return [
+      {
+        id: 'signal',
+        prompt: isRu ? 'Как продукт понимает, что ответ указывает на проблему?' : 'How does the product know an answer indicates an issue?',
+        label: isRu ? 'Признак проблемы' : 'Issue signal',
+        options: isRu
+          ? ['Зависит от формулировки конкретного вопроса (где-то «Нет», а где-то «Да»)','По выбранному варианту причины или высокой частоте сбоя','У части вопросов разная важность (критичные и обычные)']
+          : ['Depends on each question’s wording (sometimes No, sometimes Yes)','Based on selected cause or high frequency','Some questions carry higher priority than others']
+      },
+      {
+        id: 'grouping',
+        prompt: isRu ? 'Как лучше объединять найденные сигналы?' : 'How should flagged signals be grouped?',
+        label: isRu ? 'Группировка' : 'Grouping',
+        options: isRu ? ['Сгруппировать по этапам или темам','Выделить 1–3 самых критичных участка вверху','Показать простой список всех отмеченных пунктов'] : ['Group by stages or topics','Highlight top 1–3 critical areas first','Show a plain list of all flagged items']
+      }
+    ];
+  }
+  if (key === 'result_view') {
+    return [
+      {
+        id: 'first_seen',
+        prompt: isRu ? 'Что посетитель должен увидеть на итоговом экране первым?' : 'What should the visitor see first on the result screen?',
+        label: isRu ? 'Главный итог' : 'Main outcome',
+        options: isRu ? ['Список проблемных участков или узких мест','Краткий вывод и понятную оценку ситуации','Подобранный вариант или расчёт','Понимание услуги и условий работы'] : ['List of bottlenecks or problem areas','Brief summary and status','Matched option or calculation','Clear overview of the offer']
+      },
+      {
+        id: 'detail_level',
+        prompt: isRu ? 'Насколько подробным должен быть итог?' : 'How detailed should the result be?',
+        label: isRu ? 'Подробность' : 'Detail level',
+        options: isRu ? ['Кратко на одном экране','Краткий вывод + раскрывающиеся подробности','Подробный разбор по каждому пункту'] : ['Brief on one screen','Brief summary + expandable details','Detailed breakdown per item']
+      }
+    ];
+  }
+  if (roomId === 'mechanics') {
+    return [
+      {
+        id: 'start_mode',
+        prompt: isRu ? 'Как посетитель начинает работу с этим шагом?' : 'How does the visitor start this step?',
+        label: isRu ? 'Начало' : 'Start',
+        options: isRu ? ['Сразу видит суть и переходит к действию','Сначала выбирает свою ситуацию','Идёт последовательно шаг за шагом'] : ['Sees the core value and acts right away','Picks their situation first','Goes step by step']
+      },
+      {
+        id: 'reaction',
+        prompt: isRu ? 'Какую реакцию продукта он ожидает сразу после действия?' : 'What immediate response do they expect?',
+        label: isRu ? 'Реакция продукта' : 'Product response',
+        options: isRu ? ['Показывается следующий подходящий шаг','Обновляется итог или подсказка на экране','Появляется понятное подтверждение действия'] : ['Next relevant step appears','Summary or hint updates on screen','Clear confirmation appears']
+      }
+    ];
+  }
+  if (roomId === 'functionality') {
+    return [
+      {
+        id: 'priority',
+        prompt: isRu ? 'Насколько это критично для первого запуска?' : 'How critical is this for the first version?',
+        label: isRu ? 'Приоритет' : 'Priority',
+        options: isRu ? ['Без этого продукт не сможет решать главную задачу','Желательно, но можно упростить на старте','Лучше отложить на будущее развитие'] : ['Essential for the main goal','Nice to have, can start simpler','Better for a later version']
+      },
+      {
+        id: 'devices',
+        prompt: isRu ? 'Где и как этим будут пользоваться?' : 'Where and how will people use it?',
+        label: isRu ? 'Условия работы' : 'Usage context',
+        options: isRu ? ['Чаще с телефона','В основном с компьютера','Одинаково важно на телефоне и компьютере'] : ['Mostly on mobile phones','Mostly on desktop','Equally important on phone and desktop']
+      }
+    ];
+  }
+  return [
+    {
+      id: 'goal',
+      prompt: isRu ? 'Какую главную пользу этот элемент даёт посетителю?' : 'What main value does this give the visitor?',
+      label: isRu ? 'Главная польза' : 'Main value',
+      options: isRu ? ['Помогает быстро понять суть','Экономит время на поиске ответа','Помогает принять решение о следующем шаге'] : ['Helps grasp the essence quickly','Saves time finding an answer','Helps decide the next step']
+    },
+    {
+      id: 'format',
+      prompt: isRu ? 'В каком виде это лучше подать?' : 'In what form should it be presented?',
+      label: isRu ? 'Подача' : 'Presentation',
+      options: isRu ? ['Короткий понятный текст','Структурированный список пунктов','Пошаговые карточки'] : ['Short plain text','Structured list of items','Step-by-step cards']
+    }
+  ];
+}
+
+function buildHelperDraft(steps, choices) {
+  const knownParts = [];
+  const openLabels = [];
+  for (const st of steps) {
+    const c = choices[st.id];
+    if (!c || c.mode === 'dont_know') {
+      openLabels.push(st.label);
+    } else if (c.mode === 'custom' && c.custom?.trim()) {
+      knownParts.push(`${st.label}: ${c.custom.trim()}`);
+    } else if (c.mode === 'option' && c.value?.trim()) {
+      knownParts.push(`${st.label}: ${c.value.trim()}`);
+    } else {
+      openLabels.push(st.label);
+    }
+  }
+  return {
+    text: knownParts.join('. ') + (knownParts.length ? '.' : ''),
+    openLabels
+  };
+}
+
+function renderContextRef(roomId, qKey, w) {
+  const r = state.interior.rooms;
+  const pt = state.productType;
+  const blocks = [];
+  if (roomId === 'mechanics' && (pt === 'checklist' || pt === 'quiz')) {
+    const gKey = pt === 'checklist' ? 'checklist_groups' : 'quiz_topics';
+    const qListKey = pt === 'checklist' ? 'checklist_questions' : 'quiz_questions';
+    const groups = r.content?.answers?.[gKey]?.items || [];
+    const qs = r.content?.answers?.[qListKey]?.items || [];
+    if (groups.length || qs.length) {
+      blocks.push(`<div><strong>${esc(w.l3CtxFromContent)}</strong> ${groups.length ? groups.map(g => esc(g.text)).join(' · ') : ''}${groups.length && qs.length ? '<br>' : ''}${qs.length ? qs.map((q,i) => `${i+1}) ${esc(q.text)}`).join('; ') : ''}</div>`);
+    }
+  }
+  if (roomId === 'result') {
+    const rules = answerPreviewText(r.mechanics?.answers?.problem_detection) || answerPreviewText(r.mechanics?.answers?.processing_rules);
+    if (rules) blocks.push(`<div><strong>${esc(w.l3CtxFromMechanics)}</strong> ${esc(rules)}</div>`);
+    if (pt === 'checklist' || pt === 'quiz') {
+      const qListKey = pt === 'checklist' ? 'checklist_questions' : 'quiz_questions';
+      const qItems = r.content?.answers?.[qListKey]?.items || [];
+      const qMap = Object.fromEntries(qItems.map(x => [x.id, x.text]));
+      const ovParts = [];
+      for (const mk of ['answer_options', 'processing_rules', 'problem_detection']) {
+        const ov = r.mechanics?.answers?.[mk]?.itemOverrides || {};
+        for (const [id, txt] of Object.entries(ov)) {
+          if (txt && qMap[id]) ovParts.push(`${esc(qMap[id])} → ${esc(txt)}`);
+        }
+      }
+      if (ovParts.length) blocks.push(`<div><strong>${esc(w.l3CtxOverrides)}</strong> ${ovParts.join('; ')}</div>`);
+    }
+  }
+  if (roomId === 'functionality') {
+    const mech = answerPreviewText(r.mechanics?.answers?.answer_options) || answerPreviewText(r.mechanics?.answers?.target_actions) || answerPreviewText(r.mechanics?.answers?.visitor_actions);
+    const res = answerPreviewText(r.result?.answers?.result_view);
+    if (mech) blocks.push(`<div><strong>${esc(w.l3CtxFromMechanics)}</strong> ${esc(mech)}</div>`);
+    if (res) blocks.push(`<div><strong>${esc(w.l3CtxFromResult)}</strong> ${esc(res)}</div>`);
+  }
+  return blocks.length ? `<div class="ctx-ref">${blocks.join('')}</div>` : '';
 }
 const matching = idea => Object.keys(plots).find(id => scenarios[id]?.match?.test(idea)) || 'general';
 const gameStep = () => state.open ? 3 : step >= 0 ? 2 : state.difference ? 1 : 0;
@@ -1624,6 +2013,119 @@ function renderBlueprint(record) {
 }
 
 let helpOpenKey = '', exampleOpenKey = '';
+let helperState = { key: '', step: 0, choices: {}, draftText: null };
+
+function loadHelperDraft(fullKey) {
+  const saved = state.interior.helperDrafts?.[fullKey];
+  if (saved && typeof saved === 'object') {
+    helperState = {
+      key: fullKey,
+      step: Number.isInteger(saved.step) && saved.step >= 0 ? saved.step : 0,
+      choices: JSON.parse(JSON.stringify(saved.choices || {})),
+      draftText: typeof saved.draftText === 'string' ? saved.draftText : null
+    };
+  } else {
+    helperState = { key: fullKey, step: 0, choices: {}, draftText: null };
+  }
+}
+
+function persistHelperDraft() {
+  if (!helperState.key) return;
+  const customInp = document.querySelector('#helper-custom-input');
+  const sid = customInp?.dataset?.stepid;
+  if (sid && helperState.choices[sid]?.mode === 'custom') {
+    helperState.choices[sid].custom = customInp.value || '';
+  }
+  const draftTa = document.querySelector('#helper-draft-area');
+  if (draftTa && typeof draftTa.value === 'string') helperState.draftText = draftTa.value;
+  if (!state.interior.helperDrafts || typeof state.interior.helperDrafts !== 'object') {
+    state.interior.helperDrafts = {};
+  }
+  state.interior.helperDrafts[helperState.key] = {
+    step: helperState.step,
+    choices: JSON.parse(JSON.stringify(helperState.choices || {})),
+    draftText: helperState.draftText
+  };
+  save();
+}
+
+function flushDraftBeforeNav() {
+  if (helpOpenKey && helperState.key === helpOpenKey) persistHelperDraft();
+  const ta = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"]');
+  if (!ta) return;
+  const form = ta.closest('form');
+  const rm = form?.dataset.room, key = form?.dataset.key;
+  if (!rm || !key || !roomIds.includes(rm)) return;
+  const cur = state.interior.rooms[rm]?.answers?.[key];
+  const val = ta.value.trim();
+  const prevVal = (cur?.value || '').trim();
+  if (val === prevVal) return;
+  // Editing a suggested example keeps status 'suggested' until user explicitly confirms it
+  if (cur?.status === 'suggested') {
+    setRoomAnswer(rm, key, val, val ? 'suggested' : 'unanswered', 'game', {
+      needsReview: false,
+      openSubQuestions: []
+    });
+    return;
+  }
+  // Editing a partial answer preserves openSubQuestions until explicitly resolved
+  const keepPartial = Boolean(val && cur?.status === 'partial' && cur.openSubQuestions?.length);
+  const nextStatus = val ? (keepPartial ? 'partial' : 'user_answer') : (cur && ['unsure','need_help','not_applicable'].includes(cur.status) ? cur.status : 'unanswered');
+  setRoomAnswer(rm, key, val, nextStatus, 'user', {
+    needsReview: false,
+    openSubQuestions: keepPartial ? cur.openSubQuestions : []
+  });
+  if (prevVal && prevVal !== val) {
+    const refs = getDownstreamRefs(rm, key, state);
+    if (refs.length) { markLinkedForReview(refs, 'upstream_changed'); save(); }
+  }
+}
+
+function renderHelperWizard(roomId, q, w) {
+  const steps = getHelperSteps(roomId, q.key, state.productType);
+  const total = steps.length;
+  const stIdx = Math.min(helperState.step, total);
+  const isFinal = stIdx >= total;
+
+  if (!isFinal) {
+    const st = steps[stIdx];
+    const picked = helperState.choices[st.id] || null;
+    return `<div class="helper-wizard">
+      <div class="helper-head">
+        <strong>${esc(w.l3HelperTitle)} · ${esc(w.l3HelperStep)} ${stIdx+1} / ${total}</strong>
+        <button type="button" class="quiet" style="padding:3px 8px;font-size:12px" data-action="helperClose">${esc(w.l3HelperClose)}</button>
+      </div>
+      <p style="margin-bottom:8px"><strong>${esc(st.prompt)}</strong></p>
+      <div class="helper-opts">
+        ${st.options.map((opt, oi) => `<button type="button" class="helper-opt ${picked?.mode==='option' && picked.value===opt?'picked':''}" data-action="helperPick" data-stepid="${esc(st.id)}" data-mode="option" data-oi="${oi}">${esc(opt)}</button>`).join('')}
+        <button type="button" class="helper-opt ${picked?.mode==='custom'?'picked':''}" data-action="helperPick" data-stepid="${esc(st.id)}" data-mode="custom">${esc(w.l3HelperOwn)}</button>
+        <button type="button" class="helper-opt ${picked?.mode==='dont_know'?'picked':''}" data-action="helperPick" data-stepid="${esc(st.id)}" data-mode="dont_know">${esc(w.l3HelperDontKnow)}</button>
+      </div>
+      ${picked?.mode==='custom' ? `<input id="helper-custom-input" data-stepid="${esc(st.id)}" value="${esc(picked.custom || '')}" placeholder="${esc(w.l3HelperOwnPlaceholder)}" maxlength="240">` : ''}
+      <div class="panel-actions">
+        ${stIdx > 0 ? `<button type="button" class="secondary" data-action="helperNav" data-dir="-1">${esc(w.l3HelperBack)}</button>` : ''}
+        <button type="button" class="primary" data-action="helperNav" data-dir="1">${esc(w.l3HelperNext)}</button>
+      </div>
+    </div>`;
+  }
+
+  const built = buildHelperDraft(steps, helperState.choices);
+  const draftVal = helperState.draftText !== null ? helperState.draftText : built.text;
+  const hasOpen = built.openLabels.length > 0;
+  return `<div class="helper-wizard">
+    <div class="helper-head">
+      <strong>${esc(w.l3HelperTitle)} · ${esc(w.l3HelperDraftTitle)}</strong>
+      <button type="button" class="quiet" style="padding:3px 8px;font-size:12px" data-action="helperClose">${esc(w.l3HelperClose)}</button>
+    </div>
+    ${hasOpen ? `<p class="muted" style="margin-bottom:8px"><strong>${esc(w.l3HelperOpenNote)}</strong> ${esc(built.openLabels.join(', '))}</p>` : ''}
+    <textarea id="helper-draft-area" maxlength="1000" placeholder="${esc(w.l3WriteOwn)}">${esc(draftVal)}</textarea>
+    <div class="panel-actions">
+      <button type="button" class="secondary" data-action="helperNav" data-dir="-1">${esc(w.l3HelperBack)}</button>
+      ${draftVal.trim() ? `<button type="button" class="primary" data-action="helperApply" data-room="${roomId}" data-key="${q.key}" data-partial="${hasOpen?'1':'0'}">${esc(hasOpen ? w.l3HelperApplyPartial : w.l3HelperApply)}</button>` : ''}
+      <button type="button" class="secondary" data-action="helperDefer" data-room="${roomId}" data-key="${q.key}">${esc(w.l3HelperDefer)}</button>
+    </div>
+  </div>`;
+}
 
 function renderInterior() {
   const w = t();
@@ -1789,10 +2291,11 @@ function renderRoomView(roomId, w) {
   let stepIdx = state.interior.activeStep[roomId] || 0;
   if (stepIdx >= qs.length) stepIdx = Math.max(0, qs.length - 1);
   const q = qs[stepIdx];
-  const ans = q ? (answers[q.key] || { value:'', items:[], status:'unanswered', source:'user', needsReview:false }) : null;
+  const ans = q ? (answers[q.key] || { value:'', items:[], status:'unanswered', source:'user', needsReview:false, openSubQuestions:[], itemOverrides:{} }) : null;
   const fullKey = q ? `${roomId}:${q.key}` : '';
   const roomIdx = roomIds.indexOf(roomId);
   const nextRoom = roomIds[roomIdx + 1];
+  const examples = q ? getQuestionExamples(roomId, q.key, state.productType) : [];
 
   let inputHtml = '';
   if (q && ans.status === 'not_applicable') {
@@ -1807,7 +2310,7 @@ function renderRoomView(roomId, w) {
     const groups = q.linkSource ? (state.interior.rooms[q.linkSource.room]?.answers?.[q.linkSource.key]?.items || []) : [];
     const groupMap = Object.fromEntries(groups.map(g => [g.id, g.text]));
     const items = ans.items || [];
-    inputHtml = `<div class="list-editor">
+    inputHtml = `${ans.value ? `<div class="help-box" style="margin-bottom:10px">${esc(ans.value)}</div>` : ''}<div class="list-editor">
       ${items.map((it, idx) => `<div class="list-item">
         <div class="list-item-main">
           <strong>${idx+1}. ${esc(it.text)}</strong>
@@ -1827,14 +2330,33 @@ function renderRoomView(roomId, w) {
       </form>
     </div>`;
   } else if (q) {
+    const qListKey = state.productType === 'checklist' ? 'checklist_questions' : state.productType === 'quiz' ? 'quiz_questions' : '';
+    const isRuleKey = q.key === 'processing_rules' || q.key === 'problem_detection';
+    const showOverrides = roomId === 'mechanics' && (q.key === 'answer_options' || isRuleKey) && Boolean(qListKey);
+    const linkedQs = showOverrides ? (state.interior.rooms.content?.answers?.[qListKey]?.items || []) : [];
+    const ovTitle = isRuleKey ? w.l3RuleOverrideTitle : w.l3OverrideTitle;
+    const ovHint = isRuleKey ? w.l3RuleOverrideHint : w.l3OverrideHint;
+    const ovPh = isRuleKey ? w.l3RuleOverridePlaceholder : w.l3OverridePlaceholder;
     inputHtml = `<form data-form="roomAnswer" data-room="${roomId}" data-key="${q.key}">
-      <textarea name="value" maxlength="1000" placeholder="${esc(local(q.example))}">${esc(ans.value)}</textarea>
-      <div class="panel-actions">
-        <button class="primary">${esc(w.l3SaveAnswer)}</button>
-        ${ans.status==='suggested'?`<button type="button" class="secondary" data-action="confirmSuggested" data-room="${roomId}" data-key="${q.key}">${esc(w.l3ConfirmSuggested)}</button>`:''}
-      </div>
-    </form>`;
+      <textarea name="value" maxlength="1000" placeholder="${esc(w.l3WriteOwn)}">${esc(ans.value)}</textarea>
+      ${ans.status==='suggested'?`<div class="panel-actions"><button type="button" class="secondary" data-action="confirmSuggested" data-room="${roomId}" data-key="${q.key}">${esc(w.l3ConfirmSuggested)}</button></div>`:''}
+      ${ans.status==='partial' && ans.openSubQuestions?.length ? `<div class="panel-actions"><button type="button" class="secondary" data-action="confirmPartialResolved" data-room="${roomId}" data-key="${q.key}">${esc(w.l3ConfirmPartial)}</button></div>`:''}
+    </form>
+    ${linkedQs.length ? `<div class="override-box">
+      <strong>${esc(ovTitle)}</strong>
+      <p class="muted" style="margin:4px 0 8px;font-size:12px">${esc(ovHint)}</p>
+      ${linkedQs.map((lq, li) => `<form class="override-row" data-form="itemOverride" data-room="${roomId}" data-key="${q.key}" data-itemid="${esc(lq.id)}">
+        <span style="flex:1 1 180px;font-size:12px">${li+1}. ${esc(lq.text)}</span>
+        <input name="override" value="${esc(ans.itemOverrides?.[lq.id] || '')}" placeholder="${esc(ovPh)}" maxlength="240">
+        <button class="quiet">${esc(w.l3SaveAnswer)}</button>
+      </form>`).join('')}
+    </div>` : ''}`;
   }
+
+  const nextActionLabel = stepIdx < qs.length - 1
+    ? w.l3SaveAndNext
+    : nextRoom ? `${w.l3NextRoomPrefix} ${roomIdx+2} · ${w.l3Rooms[nextRoom]} →`
+    : w.l3ToSummary;
 
   return `<div>
     <h2>${roomIdx+1}. ${esc(w.l3Rooms[roomId])}</h2>
@@ -1847,17 +2369,22 @@ function renderRoomView(roomId, w) {
       }).join('')}
     </div>
     ${q ? `<div class="q-card">
+      ${renderContextRef(roomId, q.key, w)}
       ${ans.needsReview ? `<span class="review-tag">⚠ ${esc(w.l3ReviewTag)}</span>` : ''}
       ${ans.status==='suggested' ? `<span class="suggested-tag">${esc(w.l3SuggestedTag)}</span>` : ''}
+      ${ans.status==='partial' ? `<span class="partial-tag">${esc(w.l3PartialTag)}${ans.openSubQuestions?.length ? ': ' + esc(ans.openSubQuestions.join(', ')) : ''}</span>` : ''}
       <h3>${stepIdx+1}. ${esc(local(q.title))}</h3>
-      <p class="muted">${esc(local(q.explain))}</p>
+      <p class="muted"><strong>${esc(w.l3WhyLabel)}</strong> ${esc(local(q.explain))}</p>
       <div class="help-bar">
-        <button type="button" class="quiet" data-action="toggleHelp" data-id="${fullKey}">${esc(w.l3HelpExplain)}</button>
-        <button type="button" class="quiet" data-action="toggleExample" data-id="${fullKey}">${esc(w.l3ShowExample)}</button>
+        ${q.kind !== 'yesno' ? `<button type="button" class="quiet" data-action="toggleHelp" data-id="${fullKey}">${esc(w.l3HelpExplain)}</button>` : ''}
+        ${examples.length ? `<button type="button" class="quiet" data-action="toggleExample" data-id="${fullKey}">${esc(w.l3ShowExample)}</button>` : ''}
       </div>
-      ${helpOpenKey===fullKey ? `<div class="help-box">${esc(local(q.explain))}</div>` : ''}
-      ${exampleOpenKey===fullKey ? `<div class="help-box"><strong>${esc(w.l3ShowExample)}:</strong> ${esc(local(q.example))}
-        ${q.kind==='text' ? `<div class="panel-actions" style="margin-top:8px"><button type="button" class="secondary" data-action="useExample" data-room="${roomId}" data-key="${q.key}">${esc(w.l3UseExample)}</button></div>` : ''}
+      ${helpOpenKey===fullKey ? renderHelperWizard(roomId, q, w) : ''}
+      ${exampleOpenKey===fullKey ? `<div class="help-box">
+        <strong>${esc(w.l3ShowExample)}:</strong>
+        ${examples.map((ex, ei) => `<div style="margin-top:6px"><p style="margin-bottom:4px">${examples.length>1 ? `<strong>${ei+1}.</strong> ` : ''}${esc(ex)}</p>
+          ${q.kind==='text' ? `<button type="button" class="secondary" style="padding:5px 10px;font-size:12px" data-action="useExample" data-room="${roomId}" data-key="${q.key}" data-ei="${ei}">${esc(w.l3UseExample)}</button>` : ''}
+        </div>`).join('')}
       </div>` : ''}
       ${inputHtml}
       ${ans.status !== 'not_applicable' ? `<div class="status-pills">
@@ -1871,9 +2398,9 @@ function renderRoomView(roomId, w) {
       ${stepIdx > 0 ? `<button type="button" class="secondary" data-action="qStep" data-room="${roomId}" data-step="${stepIdx-1}">${esc(w.l3PrevQ)}</button>` :
         roomIdx > 0 ? `<button type="button" class="secondary" data-action="iView" data-id="${roomIds[roomIdx-1]}">${esc(w.l3BackPrevRoom)}</button>` :
         `<button type="button" class="secondary" data-action="iView" data-id="setup">${esc(w.l3BackSetup)}</button>`}
-      ${stepIdx < qs.length - 1 ? `<button type="button" class="primary" data-action="qStep" data-room="${roomId}" data-step="${stepIdx+1}">${esc(w.l3NextQ)}</button>` :
-        nextRoom ? `<button type="button" class="primary" data-action="iView" data-id="${nextRoom}">${esc(w.l3NextRoomPrefix)} ${roomIdx+2} · ${esc(w.l3Rooms[nextRoom])} →</button>` :
-        `<button type="button" class="primary" data-action="iView" data-id="summary">${esc(w.l3ToSummary)}</button>`}
+      ${stepIdx < qs.length - 1 ? `<button type="button" class="primary" data-action="saveAndNext" data-room="${roomId}" data-step="${stepIdx+1}">${esc(nextActionLabel)}</button>` :
+        nextRoom ? `<button type="button" class="primary" data-action="saveAndView" data-id="${nextRoom}">${esc(nextActionLabel)}</button>` :
+        `<button type="button" class="primary" data-action="saveAndView" data-id="summary">${esc(nextActionLabel)}</button>`}
     </div>
   </div>`;
 }
@@ -1882,6 +2409,7 @@ function renderSummaryView(w, metrics) {
   const issues = checkConsistency(state);
   const scenarioSteps = buildVisitorScenario(state);
   const openItems = [];
+  const partialItems = [];
   const helpItems = [];
   for (const rid of roomIds) {
     const qs = getRoomQuestions(rid, state.productType, state);
@@ -1890,6 +2418,7 @@ function renderSummaryView(w, metrics) {
       const q = qs[i];
       const a = answers[q.key];
       if (a?.status === 'need_help') helpItems.push({ room: rid, idx: i, title: local(q.title) });
+      else if (a?.status === 'partial') partialItems.push({ room: rid, idx: i, title: local(q.title) });
       else if (!isConfirmedAnswer(a) || a?.needsReview) openItems.push({ room: rid, idx: i, title: local(q.title), review: Boolean(a?.needsReview) });
     }
   }
@@ -1906,13 +2435,16 @@ function renderSummaryView(w, metrics) {
     <div class="visitor-preview">
       ${scenarioSteps.map((st, idx) => `<div class="vp-step">
         <strong>${esc(w.l3VisitorSteps[idx])}</strong>
-        ${st.text ? `<span>${esc(st.text)}</span>` : `<span class="vp-missing">${esc(st.needsReview ? w.l3VisitorReview : w.l3VisitorMissing)}</span> <button type="button" class="quiet" style="padding:2px 6px;font-size:11px;margin-left:4px" data-action="jumpQ" data-room="${st.room}" data-key="${st.key}">${esc(w.l3GoFix)}</button>`}
+        ${st.text ? `<span>${esc(st.text)}</span>`
+          : st.isPartial ? `<span><em class="vp-missing">${esc(w.l3VisitorPartial)}</em> ${esc(st.partialText)}</span> <button type="button" class="quiet" style="padding:2px 6px;font-size:11px;margin-left:4px" data-action="jumpQ" data-room="${st.room}" data-key="${st.key}">${esc(w.l3GoFix)}</button>`
+          : `<span class="vp-missing">${esc(st.needsReview ? w.l3VisitorReview : w.l3VisitorMissing)}</span> <button type="button" class="quiet" style="padding:2px 6px;font-size:11px;margin-left:4px" data-action="jumpQ" data-room="${st.room}" data-key="${st.key}">${esc(w.l3GoFix)}</button>`}
       </div>`).join('')}
     </div>
     <div class="blueprint grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:0;border:0;box-shadow:none;background:none">
       <div class="sheet">
         <h3>${esc(w.l3SummaryWorked)} (${metrics.ready} / ${metrics.total})</h3>
         <ul class="route-list">${roomIds.map(rid => `<li><strong>${esc(w.l3Rooms[rid])}:</strong> ${esc(w.l3RoomStatus[getRoomStatus(rid, state)])}</li>`).join('')}</ul>
+        ${partialItems.length ? `<p class="muted footnote"><strong>${esc(w.l3SummaryPartial)}:</strong> ${partialItems.length}</p>` : ''}
       </div>
       <div class="sheet">
         <h3>${esc(w.l3SummaryHelp)} (${helpItems.length}) · ${esc(w.l3SummaryOpen)} (${openItems.length})</h3>
@@ -2056,6 +2588,7 @@ function progressRoute() {
     {duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:280,easing:'ease-out'});
 }
 function updateSetting(action) {
+  flushDraftBeforeNav();
   const form=app.querySelector('form'), formType=form?.dataset.form;
   const values=form?Object.fromEntries(new FormData(form)):{};
   const expanded=app.querySelector('details')?.open;
@@ -2212,6 +2745,7 @@ document.addEventListener('click', event=>{
       render();
       break;
     case 'blueprint':
+      flushDraftBeforeNav();
       switchPanel('blueprint');
       break;
     case 'interior':
@@ -2220,6 +2754,7 @@ document.addEventListener('click', event=>{
       switchPanel('interior');
       break;
     case 'iView':
+      flushDraftBeforeNav();
       if (interiorViews.includes(id)) {
         state.interior.activeView = id;
         if (roomIds.includes(id)) state.interior.activeRoom = id;
@@ -2231,7 +2766,22 @@ document.addEventListener('click', event=>{
         window.scrollTo({top:0,behavior:'instant'});
       }
       break;
+    case 'saveAndView':
+      flushDraftBeforeNav();
+      if (interiorViews.includes(id)) {
+        state.interior.activeView = id;
+        if (roomIds.includes(id)) state.interior.activeRoom = id;
+        if (id === 'summary') state.interior.completed = true;
+        helpOpenKey = '';
+        exampleOpenKey = '';
+        save();
+        effect();
+        render();
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+      break;
     case 'iViewRoom0':
+      flushDraftBeforeNav();
       state.interior.activeView = 'content';
       state.interior.activeRoom = 'content';
       helpOpenKey = '';
@@ -2262,7 +2812,9 @@ document.addEventListener('click', event=>{
         if (id !== 'other') document.querySelector('#setup-summary')?.scrollIntoView({ behavior:'smooth', block:'nearest' });
       }
       break;
-    case 'qStep': {
+    case 'qStep':
+    case 'saveAndNext': {
+      flushDraftBeforeNav();
       const rm = control.dataset.room;
       const idx = Number(control.dataset.step);
       if (roomIds.includes(rm) && Number.isInteger(idx) && idx >= 0) {
@@ -2270,17 +2822,21 @@ document.addEventListener('click', event=>{
         helpOpenKey = '';
         exampleOpenKey = '';
         save();
+        if (action === 'saveAndNext') effect();
         render();
       }
       break;
     }
     case 'qStepView': {
+      flushDraftBeforeNav();
       const rm = control.dataset.room;
       const idx = Number(control.dataset.step);
       if (roomIds.includes(rm) && Number.isInteger(idx) && idx >= 0) {
         state.interior.activeView = rm;
         state.interior.activeRoom = rm;
         state.interior.activeStep[rm] = idx;
+        helpOpenKey = '';
+        exampleOpenKey = '';
         save();
         render();
         window.scrollTo({top:0,behavior:'instant'});
@@ -2288,6 +2844,7 @@ document.addEventListener('click', event=>{
       break;
     }
     case 'jumpQ': {
+      flushDraftBeforeNav();
       const rm = control.dataset.room;
       const key = control.dataset.key;
       if (roomIds.includes(rm)) {
@@ -2296,6 +2853,8 @@ document.addEventListener('click', event=>{
         state.interior.activeView = rm;
         state.interior.activeRoom = rm;
         state.interior.activeStep[rm] = idx;
+        helpOpenKey = '';
+        exampleOpenKey = '';
         save();
         render();
         window.scrollTo({top:0,behavior:'instant'});
@@ -2303,28 +2862,114 @@ document.addEventListener('click', event=>{
       break;
     }
     case 'toggleHelp':
-      helpOpenKey = helpOpenKey === id ? '' : id;
+      flushDraftBeforeNav();
+      if (helpOpenKey === id) {
+        persistHelperDraft();
+        helpOpenKey = '';
+      } else {
+        helpOpenKey = id;
+        exampleOpenKey = '';
+        loadHelperDraft(id);
+      }
       render();
       break;
+    case 'helperClose':
+      persistHelperDraft();
+      helpOpenKey = '';
+      render();
+      break;
+    case 'helperPick': {
+      const stepId = control.dataset.stepid;
+      const mode = control.dataset.mode;
+      const [rm, key] = helperState.key.split(':');
+      const steps = getHelperSteps(rm, key, state.productType);
+      const st = steps.find(x => x.id === stepId);
+      if (st) {
+        if (mode === 'option') {
+          const val = st.options[Number(control.dataset.oi)] || '';
+          helperState.choices[stepId] = { mode: 'option', value: val };
+        } else if (mode === 'custom') {
+          const prevCustom = helperState.choices[stepId]?.custom || '';
+          helperState.choices[stepId] = { mode: 'custom', custom: prevCustom };
+        } else {
+          helperState.choices[stepId] = { mode: 'dont_know' };
+        }
+        helperState.draftText = null;
+        persistHelperDraft();
+        render();
+        if (mode === 'custom') document.querySelector('#helper-custom-input')?.focus();
+      }
+      break;
+    }
+    case 'helperNav': {
+      persistHelperDraft();
+      const dir = Number(control.dataset.dir);
+      helperState.step = Math.max(0, helperState.step + dir);
+      persistHelperDraft();
+      render();
+      break;
+    }
+    case 'helperApply': {
+      const rm = control.dataset.room, key = control.dataset.key;
+      persistHelperDraft();
+      const draftTa = document.querySelector('#helper-draft-area');
+      const finalText = (draftTa ? draftTa.value : (helperState.draftText || '')).trim();
+      const steps = getHelperSteps(rm, key, state.productType);
+      const built = buildHelperDraft(steps, helperState.choices);
+      const isPartial = built.openLabels.length > 0;
+      const cur = state.interior.rooms[rm]?.answers?.[key] || {};
+      if (finalText) {
+        setRoomAnswer(rm, key, finalText, isPartial ? 'partial' : 'confirmed', 'user', {
+          items: cur.items || [],
+          needsReview: false,
+          openSubQuestions: isPartial ? built.openLabels : []
+        });
+        helpOpenKey = '';
+        notice = w.saved;
+        effect(true);
+        render();
+      }
+      break;
+    }
+    case 'helperDefer': {
+      const rm = control.dataset.room, key = control.dataset.key;
+      const cur = state.interior.rooms[rm]?.answers?.[key] || {};
+      setRoomAnswer(rm, key, cur.value || '', 'need_help', 'user', { items: cur.items || [], needsReview: false });
+      helpOpenKey = '';
+      render();
+      break;
+    }
     case 'toggleExample':
+      flushDraftBeforeNav();
       exampleOpenKey = exampleOpenKey === id ? '' : id;
+      if (exampleOpenKey) helpOpenKey = '';
       render();
       break;
     case 'useExample': {
       const rm = control.dataset.room, key = control.dataset.key;
-      const q = getRoomQuestions(rm, state.productType, state, true).find(x => x.key === key);
-      if (q) {
-        setRoomAnswer(rm, key, local(q.example), 'suggested', 'game', { needsReview: false });
+      const ei = Number(control.dataset.ei) || 0;
+      const exList = getQuestionExamples(rm, key, state.productType);
+      const chosen = exList[ei] || exList[0];
+      if (chosen) {
+        const cur = state.interior.rooms[rm]?.answers?.[key];
+        const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"]')?.value?.trim() || '';
+        const existingText = taVal || cur?.value?.trim() || '';
+        if (existingText && cur?.status !== 'suggested' && !confirm(w.l3OverwriteConfirm)) break;
+        setRoomAnswer(rm, key, chosen, 'suggested', 'game', { needsReview: false, openSubQuestions: [] });
+        exampleOpenKey = '';
         notice = w.l3SuggestedTag;
         render();
       }
       break;
     }
-    case 'confirmSuggested': {
+    case 'confirmSuggested':
+    case 'confirmPartialResolved': {
       const rm = control.dataset.room, key = control.dataset.key;
       const cur = state.interior.rooms[rm]?.answers?.[key];
-      if (cur) {
-        setRoomAnswer(rm, key, cur.value, 'confirmed', 'user', { needsReview: false });
+      const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"]')?.value?.trim();
+      const val = taVal !== undefined ? taVal : (cur?.value || '');
+      if (val) {
+        setRoomAnswer(rm, key, val, 'confirmed', 'user', { needsReview: false, openSubQuestions: [] });
         notice = w.saved;
         render();
       }
@@ -2333,7 +2978,7 @@ document.addEventListener('click', event=>{
     case 'qYesNo': {
       const rm = control.dataset.room, key = control.dataset.key, val = control.dataset.val;
       if (val === 'yes' || val === 'no') {
-        setRoomAnswer(rm, key, val, 'confirmed', 'user', { needsReview: false });
+        setRoomAnswer(rm, key, val, 'confirmed', 'user', { needsReview: false, openSubQuestions: [] });
         notice = w.saved;
         render();
       }
@@ -2342,7 +2987,9 @@ document.addEventListener('click', event=>{
     case 'qStatus': {
       const rm = control.dataset.room, key = control.dataset.key, st = control.dataset.status;
       const cur = state.interior.rooms[rm]?.answers?.[key] || {};
-      setRoomAnswer(rm, key, cur.value || '', st, 'user', { items: cur.items || [], needsReview: false });
+      const taVal = app.querySelector('form[data-form="roomAnswer"] textarea[name="value"]')?.value?.trim();
+      const val = taVal !== undefined ? taVal : (cur.value || '');
+      setRoomAnswer(rm, key, val, st, 'user', { items: cur.items || [], needsReview: false });
       render();
       break;
     }
@@ -2392,6 +3039,7 @@ document.addEventListener('click', event=>{
       break;
     }
     case 'map':
+      flushDraftBeforeNav();
       switchPanel('');
       break;
     case 'share':
@@ -2478,14 +3126,35 @@ document.addEventListener('submit', event=>{
   } else if (type==='roomAnswer') {
     const rm = form.dataset.room, key = form.dataset.key;
     const val = (fields.value || '').trim();
-    const prevVal = state.interior.rooms[rm]?.answers?.[key]?.value || '';
-    setRoomAnswer(rm, key, val, val ? 'user_answer' : 'unanswered', 'user', { needsReview: false });
+    const cur = state.interior.rooms[rm]?.answers?.[key];
+    const prevVal = cur?.value || '';
+    if (cur?.status === 'suggested') {
+      setRoomAnswer(rm, key, val, val ? 'suggested' : 'unanswered', 'game', { needsReview: false, openSubQuestions: [] });
+    } else {
+      const keepPartial = Boolean(val && cur?.status === 'partial' && cur.openSubQuestions?.length);
+      setRoomAnswer(rm, key, val, val ? (keepPartial ? 'partial' : 'user_answer') : 'unanswered', 'user', {
+        needsReview: false,
+        openSubQuestions: keepPartial ? cur.openSubQuestions : []
+      });
+    }
     if (prevVal && prevVal !== val) {
       const refs = getDownstreamRefs(rm, key, state);
       if (refs.length) { markLinkedForReview(refs, 'upstream_changed'); save(); }
     }
     notice = t().saved;
     effect(true);
+    render();
+    return;
+  } else if (type==='itemOverride') {
+    const rm = form.dataset.room, key = form.dataset.key, itemId = form.dataset.itemid;
+    const val = (fields.override || '').trim().slice(0, 240);
+    const cur = state.interior.rooms[rm]?.answers?.[key] || {};
+    const nextOverrides = { ...(cur.itemOverrides || {}) };
+    if (val) nextOverrides[itemId] = val; else delete nextOverrides[itemId];
+    const linkedTo = val && !(cur.linkedTo || []).includes(itemId) ? [...(cur.linkedTo || []), itemId] : (cur.linkedTo || []);
+    setRoomAnswer(rm, key, cur.value || '', cur.status === 'unanswered' && val ? 'user_answer' : (cur.status || 'unanswered'), 'user', { itemOverrides: nextOverrides, linkedTo, needsReview: false });
+    notice = t().saved;
+    effect();
     render();
     return;
   } else if (type==='addListItem') {
@@ -2527,6 +3196,23 @@ document.addEventListener('submit', event=>{
   save();
   effect(true);
   render();
+});
+document.addEventListener('input', event=>{
+  const el = event.target;
+  if (el.id === 'helper-custom-input') {
+    const sid = el.dataset.stepid;
+    if (sid && helperState.choices[sid]?.mode === 'custom') {
+      helperState.choices[sid].custom = el.value;
+      helperState.draftText = null;
+      persistHelperDraft();
+    }
+  } else if (el.id === 'helper-draft-area') {
+    helperState.draftText = el.value;
+    persistHelperDraft();
+  }
+});
+window.addEventListener('beforeunload', () => {
+  flushDraftBeforeNav();
 });
 const directions = {arrowleft:'left',a:'left',ф:'left',arrowright:'right',d:'right',в:'right',arrowup:'up',w:'up',ц:'up',arrowdown:'down',s:'down',ы:'down'};
 document.addEventListener('keydown', event=>{
