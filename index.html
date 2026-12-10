@@ -62,7 +62,7 @@
 .vp-step{background:#edf0df;border-radius:10px;padding:11px 13px;font-size:13px}
 .vp-step strong{display:block;margin-bottom:4px;color:var(--green)}
 .vp-missing{color:#8e3c22;font-style:italic}
-.invite-card{background:#e7eedc;border:1px solid #9bac81;border-radius:12px;padding:14px 16px;margin:16px 0}
+.invite-card{background:#fff6de;border:2px solid #c97a49;border-radius:12px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 12px #b95d371a}
 @media(max-width:720px){.hotspot[data-action=neighbor]{max-width:18%}.hotspot[data-action=home]{max-width:25%}.world-label{max-width:19%;max-height:11%;overflow:hidden}.house-nav{grid-template-columns:repeat(2,1fr)}.metrics-bar,.visitor-preview{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -77,7 +77,7 @@ const words = {
     steps:['Открой','Реши задачу','Пройди маршрут','Повысь уровень'],
     welcome:'Кем ты будешь в этом мире?', intro:'Исследуй квартал, открой своё дело и помоги первому посетителю найти то, за чем он пришёл.',
     choose:'Выбери героя', woman:'Женщина',man:'Мужчина',girl:'Девочка',boy:'Мальчик',
-    effects:'Звуки',music:'Музыка', map:'КВАРТАЛ 01 · КАРТА', portfolio:'Портфолио Аси ↗', footer:'Игра о создании цифровых проектов · Ася Мельникова',
+    effects:'Звуки',music:'Музыка', map:'КВАРТАЛ 01 · КАРТА', portfolio:'Портфолио Аси ↗', footer:'Игра о создании цифровых проектов · Ася Мельникова · v3',
     move:'Стрелки, WASD или нажатие на тропинку', left:'Влево',right:'Вправо',up:'Вверх',down:'Вниз',
     build:'Напиши, что хочешь построить', home:'Твой участок', door:'Открыть задание', idea:'Название или идея', example:'Например, мастерская тортов или игровая площадка',
     raise:'Поставить вывеску', neighbor:'Познакомься с соседями', talk:'Поговорить', demo:'Демонстрационный дом',
@@ -191,7 +191,7 @@ const words = {
     steps:['Unlock','Solve','Walk the route','Level up'],
     welcome:'Who will you be in this world?', intro:'Explore the district, open your own business, and help your first visitor find what they came for.',
     choose:'Choose your character', woman:'Woman',man:'Man',girl:'Girl',boy:'Boy',
-    effects:'Effects',music:'Music', map:'DISTRICT 01 · MAP', portfolio:'Asya’s portfolio ↗', footer:'A game about creating digital projects · Asya Melnikova',
+    effects:'Effects',music:'Music', map:'DISTRICT 01 · MAP', portfolio:'Asya’s portfolio ↗', footer:'A game about creating digital projects · Asya Melnikova · v3',
     move:'Arrow keys, WASD, or tap a path', left:'Left',right:'Right',up:'Up',down:'Down',
     build:'Write what you want to build', home:'Your plot', door:'Open the challenge', idea:'Name or idea', example:'For example, a cake workshop or a playground',
     raise:'Put up the sign', neighbor:'Meet a neighbor', talk:'Talk', demo:'Example building',
@@ -1578,7 +1578,8 @@ function renderBlueprint(record) {
     <label class="field">${w.format}<select name="format"><option value="" ${!formatOptions.includes(record.format)?'selected':''}>${w.undecided}</option>${formatOptions.map(f=>`<option value="${f}" ${f===record.format?'selected':''}>${w[f]}</option>`).join('')}</select></label>
     <label class="field">${w.notes}<textarea name="notes" maxlength="350">${esc(record.notes)}</textarea></label>
     <div class="panel-actions"><button class="primary">${w.save}</button></div></form></details>`}
-    <div class="panel-actions">${!shared?button('share',child?w.adult:w.share,'primary'):''}
+    <div class="panel-actions">${!shared?button('interior',state.interior.started?w.l3Continue:w.l3Start,'primary'):''}
+    ${!shared?button('share',child?w.adult:w.share,'secondary'):''}
     ${button('download',w.download)}${shared?button('own',w.startOwn):button('map',w.returnGame)}</div>
     ${shareVisible&&!shared?`<div class="share"><p>${child?w.adultHint:w.shareDisabled}</p></div>`:''}
     ${!shared?`<div class="invite-card"><div class="kicker">${w.level} 3</div><h3>${esc(w.l3InviteTitle)}</h3><p>${esc(w.l3InviteText)}</p>
