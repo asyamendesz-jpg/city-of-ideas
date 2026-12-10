@@ -302,6 +302,27 @@ const words = {
     l3VaultErrLinksMax:'Достигнут лимит 15 ссылок в Кладовой.',
     l3VaultSpecFilesNote:'Опись файлов из Кладовой (сами файлы в этот документ не вложены — их необходимо передать исполнителю отдельно):',
     l3VaultSpecLinksNote:'Ссылки из Кладовой:',
+    l3BackupTitle:'Резервная копия и восстановление проекта',
+    l3BackupSub:'Полная копия включает прогресс игры, ответы, ссылки, комментарии и сами файлы Кладовой.',
+    l3BackupPlainBtn:'Скачать резервную копию (.json)',
+    l3BackupPlainWarn:'Внимание: обычная резервная копия (.json) не зашифрована — храните её бережно и не выкладывайте в открытый доступ.',
+    l3BackupEncHeading:'Защищённая резервная копия с паролем (.enc.json)',
+    l3BackupEncHint:'Шифрует всё содержимое (проект, файлы, ссылки и комментарии) локально в браузере (PBKDF2-SHA256 + AES-GCM). Пароль не сохраняется и не восстанавливается — запомните его.',
+    l3BackupPassPh:'Придумай пароль (минимум 6 символов)',
+    l3BackupEncBtn:'Скачать защищённую копию (.enc.json)',
+    l3BackupImportHeading:'Восстановить проект из файла (.json или .enc.json)',
+    l3BackupImportBtn:'Выбрать файл резервной копии…',
+    l3BackupImportConfirm:'Текущий проект и его файлы в браузере будут заменены данными из резервной копии. Продолжить восстановление?',
+    l3BackupPassPrompt:'Этот файл зашифрован. Введите пароль для расшифровки резервной копии:',
+    l3BackupOkExport:'Резервная копия проекта сохранена.',
+    l3BackupOkImport:'Проект и файлы Кладовой успешно восстановлены.',
+    l3BackupErrPassShort:'Пароль должен содержать не менее 6 символов.',
+    l3BackupErrCrypto:'Шифрование Web Crypto API недоступно в текущем контексте браузера. Доступен обычный экспорт (.json).',
+    l3BackupErrBadFile:'Файл повреждён или не является корректной резервной копией «Города идей». Исходный проект не изменён.',
+    l3BackupErrDecrypt:'Неверный пароль или повреждённый зашифрованный файл. Исходный проект не изменён.',
+    l3BackupErrSize:'Файл резервной копии превышает допустимый размер. Исходный проект не изменён.',
+    l3BackupErrIdb:'Не удалось записать файлы Кладовой в хранилище браузера. Исходный проект сохранён без изменений.',
+    l3BackupOpenFromBp:'Резервная копия / восстановление',
     l3ConceptDraftTitle:'Черновик обращения к Асе (сформирован локально)',
     l3ConceptDraftHint:'Ничего не отправляется автоматически. Просмотри текст, скопируй его и перейди на Portfo.ru по ссылке ниже, когда будешь готов.',
     l3ConceptCopy:'Скопировать черновик',
@@ -566,6 +587,27 @@ const words = {
     l3VaultErrLinksMax:'Maximum limit of 15 links reached.',
     l3VaultSpecFilesNote:'Inventory of Pantry files (the files themselves are not embedded in this document and must be sent to the developer separately):',
     l3VaultSpecLinksNote:'Reference links from Pantry:',
+    l3BackupTitle:'Project backup & restore',
+    l3BackupSub:'Full backup includes game progress, answers, links, comments, and the Pantry files themselves.',
+    l3BackupPlainBtn:'Download backup (.json)',
+    l3BackupPlainWarn:'Warning: standard backup (.json) is not encrypted — store it safely and do not share it publicly.',
+    l3BackupEncHeading:'Password-protected backup (.enc.json)',
+    l3BackupEncHint:'Encrypts everything (project, files, links, and comments) locally in your browser (PBKDF2-SHA256 + AES-GCM). The password is never saved and cannot be recovered.',
+    l3BackupPassPh:'Enter a password (at least 6 characters)',
+    l3BackupEncBtn:'Download protected backup (.enc.json)',
+    l3BackupImportHeading:'Restore project from file (.json or .enc.json)',
+    l3BackupImportBtn:'Choose backup file…',
+    l3BackupImportConfirm:'Your current project and Pantry files in this browser will be replaced with the backup. Continue?',
+    l3BackupPassPrompt:'This backup is encrypted. Enter the password to decrypt it:',
+    l3BackupOkExport:'Project backup saved.',
+    l3BackupOkImport:'Project and Pantry files successfully restored.',
+    l3BackupErrPassShort:'Password must be at least 6 characters long.',
+    l3BackupErrCrypto:'Web Crypto API is unavailable in this browser context. Standard (.json) export is still available.',
+    l3BackupErrBadFile:'File is corrupted or not a valid City of Ideas backup. Your current project was not changed.',
+    l3BackupErrDecrypt:'Wrong password or corrupted encrypted file. Your current project was not changed.',
+    l3BackupErrSize:'Backup file exceeds the maximum allowed size. Your current project was not changed.',
+    l3BackupErrIdb:'Could not write Pantry files to browser storage. Your current project remains unchanged.',
+    l3BackupOpenFromBp:'Backup / Restore',
     l3ConceptDraftTitle:'Draft message to Asya (created locally)',
     l3ConceptDraftHint:'Nothing is sent automatically. Review the text, copy it, and open Portfo.ru via the link below whenever you are ready.',
     l3ConceptCopy:'Copy draft',
@@ -2039,6 +2081,232 @@ async function handleVaultFiles(fileList) {
   render();
 }
 
+const BACKUP_FORMAT = 'city-of-ideas-backup';
+const BACKUP_ENC_FORMAT = 'city-of-ideas-backup-encrypted';
+const BACKUP_VERSION = 1;
+const PBKDF2_ITERATIONS = 310000;
+const MAX_BACKUP_FILE_BYTES = 105 * 1024 * 1024;
+let backupStatus = '';
+
+function arrayBufferToBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  const chunk = 0x8000;
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+function base64ToUint8Array(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function deriveAesKey(password, saltBytes, iterations = PBKDF2_ITERATIONS) {
+  const enc = new TextEncoder();
+  const keyMat = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+    keyMat,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+async function encryptBackupPayload(payloadObj, password) {
+  if (!globalThis.crypto?.subtle) throw new Error('crypto_unavailable');
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveAesKey(password, salt, PBKDF2_ITERATIONS);
+  const plainBytes = new TextEncoder().encode(JSON.stringify(payloadObj));
+  const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plainBytes);
+  return {
+    format: BACKUP_ENC_FORMAT,
+    version: BACKUP_VERSION,
+    kdf: 'PBKDF2-SHA256',
+    iterations: PBKDF2_ITERATIONS,
+    cipher: 'AES-GCM-256',
+    salt: arrayBufferToBase64(salt),
+    iv: arrayBufferToBase64(iv),
+    ciphertext: arrayBufferToBase64(cipherBuf)
+  };
+}
+async function decryptBackupEnvelope(envelope, password) {
+  if (!globalThis.crypto?.subtle) throw new Error('crypto_unavailable');
+  const salt = base64ToUint8Array(envelope.salt);
+  const iv = base64ToUint8Array(envelope.iv);
+  const ct = base64ToUint8Array(envelope.ciphertext);
+  const iters = Number.isInteger(envelope.iterations) && envelope.iterations >= 100000 && envelope.iterations <= 2000000 ? envelope.iterations : PBKDF2_ITERATIONS;
+  const key = await deriveAesKey(password, salt, iters);
+  const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+  return JSON.parse(new TextDecoder().decode(plainBuf));
+}
+async function buildBackupPayload() {
+  const vaultFiles = [];
+  for (const meta of (state.vault?.files || [])) {
+    try {
+      const rec = await vaultGetFile(meta.id);
+      if (rec && rec.blob) {
+        const ab = typeof rec.blob.arrayBuffer === 'function' ? await rec.blob.arrayBuffer() : new Uint8Array(rec.blob).buffer;
+        vaultFiles.push({
+          id: meta.id,
+          name: meta.name,
+          type: meta.type || '',
+          size: ab.byteLength,
+          dataBase64: arrayBufferToBase64(ab)
+        });
+      }
+    } catch {}
+  }
+  return {
+    format: BACKUP_FORMAT,
+    version: BACKUP_VERSION,
+    exportedAt: new Date().toISOString(),
+    state: JSON.parse(JSON.stringify(state)),
+    vaultFiles
+  };
+}
+async function exportProjectBackup(password = '') {
+  const w = t();
+  vaultError = '';
+  backupStatus = '';
+  try {
+    const payload = await buildBackupPayload();
+    let outObj = payload;
+    let filename = 'city-of-ideas-backup.json';
+    if (password) {
+      if (password.length < 6) { vaultError = w.l3BackupErrPassShort; render(); return false; }
+      outObj = await encryptBackupPayload(payload, password);
+      filename = 'city-of-ideas-backup.enc.json';
+    }
+    const blob = new Blob([JSON.stringify(outObj, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    backupStatus = w.l3BackupOkExport;
+    render();
+    return true;
+  } catch (e) {
+    vaultError = e?.message === 'crypto_unavailable' ? w.l3BackupErrCrypto : w.l3VaultErrSave;
+    render();
+    return false;
+  }
+}
+function validateBackupPayload(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
+  if (payload.format !== BACKUP_FORMAT || payload.version !== BACKUP_VERSION) return null;
+  if (!payload.state || typeof payload.state !== 'object' || Array.isArray(payload.state)) return null;
+  const cleanState = migrateState(payload.state);
+  const rawFiles = Array.isArray(payload.vaultFiles) ? payload.vaultFiles : [];
+  if (rawFiles.length > vaultLimits.maxFiles) return null;
+  const decodedFiles = [];
+  let totalBytes = 0;
+  for (const rf of rawFiles) {
+    if (!rf || typeof rf !== 'object' || typeof rf.id !== 'string' || typeof rf.name !== 'string' || typeof rf.dataBase64 !== 'string') return null;
+    const ext = (rf.name.split('.').pop() || '').toLowerCase();
+    if (!vaultLimits.allowedExtensions.includes(ext)) return null;
+    const bytes = base64ToUint8Array(rf.dataBase64);
+    if (bytes.byteLength > vaultLimits.maxFileBytes) return null;
+    totalBytes += bytes.byteLength;
+    if (totalBytes > vaultLimits.maxTotalBytes) return null;
+    decodedFiles.push({
+      id: rf.id,
+      name: rf.name.slice(0, 180),
+      type: typeof rf.type === 'string' ? rf.type.slice(0, 80) : '',
+      size: bytes.byteLength,
+      blob: new Blob([bytes], { type: 'application/octet-stream' })
+    });
+  }
+  const decodedIds = new Set(decodedFiles.map(f => f.id));
+  cleanState.vault.files.forEach(f => { f.storedLocally = decodedIds.has(f.id); });
+  return { cleanState, decodedFiles };
+}
+async function importProjectBackupFile(file, passwordProvider = null) {
+  const w = t();
+  vaultError = '';
+  backupStatus = '';
+  if (!file) return false;
+  if (file.size > MAX_BACKUP_FILE_BYTES) { vaultError = w.l3BackupErrSize; render(); return false; }
+  let parsed;
+  try {
+    const rawText = typeof file.text === 'function' ? await file.text() : String(file);
+    parsed = JSON.parse(rawText);
+  } catch {
+    vaultError = w.l3BackupErrBadFile;
+    render();
+    return false;
+  }
+  let payload = parsed;
+  if (parsed && parsed.format === BACKUP_ENC_FORMAT) {
+    if (!globalThis.crypto?.subtle) { vaultError = w.l3BackupErrCrypto; render(); return false; }
+    const pwd = typeof passwordProvider === 'function' ? passwordProvider() : prompt(w.l3BackupPassPrompt);
+    if (!pwd) return false;
+    try {
+      payload = await decryptBackupEnvelope(parsed, pwd);
+    } catch {
+      vaultError = w.l3BackupErrDecrypt;
+      render();
+      return false;
+    }
+  }
+  let validated;
+  try {
+    validated = validateBackupPayload(payload);
+  } catch {
+    validated = null;
+  }
+  if (!validated) {
+    vaultError = w.l3BackupErrBadFile;
+    render();
+    return false;
+  }
+  const hasCurrent = Boolean(state.idea || state.difference || countAnsweredInterior(state) > 0 || state.vault.files.length > 0 || state.vault.links.length > 0);
+  if (hasCurrent && !confirm(w.l3BackupImportConfirm)) return false;
+
+  // Atomic restore: snapshot any overlapping IDs before writing, rollback on error, remove old IDs only after full success
+  const oldIds = (state.vault?.files || []).map(f => f.id);
+  const newIds = new Set(validated.decodedFiles.map(f => f.id));
+  const overwrittenBackups = [];
+  const writtenIds = [];
+  if (validated.decodedFiles.length > 0) {
+    try {
+      for (const df of validated.decodedFiles) {
+        if (oldIds.includes(df.id)) {
+          const prev = await vaultGetFile(df.id).catch(() => null);
+          if (prev) overwrittenBackups.push(prev);
+        }
+        await vaultPutFile(df.id, df.blob, { name: df.name, type: df.type, size: df.size });
+        writtenIds.push(df.id);
+      }
+    } catch {
+      for (const wid of writtenIds) {
+        if (!oldIds.includes(wid)) await vaultDeleteFile(wid).catch(() => {});
+      }
+      for (const prev of overwrittenBackups) {
+        await vaultPutFile(prev.id, prev.blob, { name: prev.name, type: prev.type, size: prev.size }).catch(() => {});
+      }
+      vaultError = w.l3BackupErrIdb;
+      render();
+      return false;
+    }
+  }
+  for (const oid of oldIds) {
+    if (!newIds.has(oid)) await vaultDeleteFile(oid).catch(() => {});
+  }
+  corruptedRaw = null;
+  saveError = '';
+  state = validated.cleanState;
+  save();
+  backupStatus = w.l3BackupOkImport;
+  notice = w.l3BackupOkImport;
+  render();
+  return true;
+}
+
 function collectSpecData(record = state) {
   const w = t();
   const concept = buildQuickConcept(record);
@@ -2740,6 +3008,7 @@ function renderBlueprint(record) {
       <div class="panel-actions" style="margin-top:8px">
         <button type="button" class="primary invite-btn" data-action="interior">${esc(continueLabel())}</button>
         ${record.interior?.started ? `<button type="button" class="secondary" data-action="openSpecFromBlueprint">${esc(w.l3SpecOpenFromBp)}</button>` : ''}
+        <button type="button" class="quiet" data-action="openVaultFromBlueprint">${esc(w.l3BackupOpenFromBp)}</button>
       </div>
       <p class="invite-sub">${esc(w.l3InviteSub)}</p></div>`:''}
     <hr style="border:0;border-top:1px solid var(--edge);margin:22px 0">
@@ -3341,6 +3610,33 @@ function renderVaultView(w) {
       </form>
     </div>
 
+    <details class="vault-box" ${backupStatus ? 'open' : ''}>
+      <summary style="cursor:pointer;font-weight:700">${esc(w.l3BackupTitle)}</summary>
+      <p class="muted" style="margin:8px 0">${esc(w.l3BackupSub)}</p>
+      ${backupStatus ? `<div class="feedback" style="margin:8px 0">${esc(backupStatus)}</div>` : ''}
+      <div style="margin:10px 0">
+        <button type="button" class="secondary" data-action="exportPlainBackup">${esc(w.l3BackupPlainBtn)}</button>
+        <p class="muted" style="margin-top:6px;font-size:12.5px">${esc(w.l3BackupPlainWarn)}</p>
+      </div>
+      <div style="margin:14px 0;padding-top:12px;border-top:1px solid var(--line)">
+        <strong>${esc(w.l3BackupEncHeading)}</strong>
+        <p class="muted" style="margin:4px 0 8px;font-size:12.5px">${esc(w.l3BackupEncHint)}</p>
+        <form data-form="exportEncBackup" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <input name="password" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="${esc(w.l3BackupPassPh)}" style="flex:1 1 220px" required>
+          <button class="primary">${esc(w.l3BackupEncBtn)}</button>
+        </form>
+      </div>
+      <div style="margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)">
+        <strong>${esc(w.l3BackupImportHeading)}</strong>
+        <div style="margin-top:8px">
+          <label class="secondary" style="display:inline-block;padding:8px 13px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-weight:700;font-size:13.5px">
+            ${esc(w.l3BackupImportBtn)}
+            <input id="backup-import-input" type="file" accept=".json,application/json" style="display:none">
+          </label>
+        </div>
+      </div>
+    </details>
+
     <div class="panel-actions">
       <button type="button" class="secondary" data-action="iViewQuick">${esc(w.l3QuickTab)}</button>
       <button type="button" class="primary" data-action="iView" data-id="summary">${esc(w.l3ConceptTab)} →</button>
@@ -3893,6 +4189,18 @@ document.addEventListener('click', event=>{
       save();
       switchPanel('interior');
       break;
+    case 'openVaultFromBlueprint':
+      state.interior.started = true;
+      state.interior.activeView = 'vault';
+      vaultError = '';
+      backupStatus = '';
+      reconcileVaultFiles();
+      save();
+      switchPanel('interior');
+      break;
+    case 'exportPlainBackup':
+      exportProjectBackup('');
+      break;
     case 'downloadSpecTxt':
       downloadSpecFile(state, 'txt');
       notice = w.saved;
@@ -4337,6 +4645,12 @@ document.addEventListener('submit', event=>{
     notice = t().saved;
     render();
     return;
+  } else if (type==='exportEncBackup') {
+    const pwd = fields.password || '';
+    const pwdInput = form.querySelector('input[name="password"]');
+    if (pwdInput) pwdInput.value = '';
+    exportProjectBackup(pwd);
+    return;
   } else if (type==='businessGoalCustom') {
     state.interior.businessGoalCustom = (fields.custom || '').trim().slice(0, 240);
     notice = t().saved;
@@ -4453,6 +4767,9 @@ document.addEventListener('change', event=>{
   const el = event.target;
   if (el.id === 'vault-file-input' && el.files?.length) {
     handleVaultFiles(el.files);
+    el.value = '';
+  } else if (el.id === 'backup-import-input' && el.files?.[0]) {
+    importProjectBackupFile(el.files[0]);
     el.value = '';
   }
 });
