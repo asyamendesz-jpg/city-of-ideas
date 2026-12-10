@@ -70,6 +70,25 @@
 .rooms-subnav{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px;padding:8px 10px;border-radius:12px;background:#f7f0df;border:1px solid var(--line)}
 .rooms-subnav .room-tab{padding:7px 10px;font-size:12.5px}
 @media (max-width:720px){.concept-grid{grid-template-columns:1fr}}
+.spec-panel{margin-top:16px;padding:18px;border-radius:16px;border:1px solid var(--line);background:#fffef9;box-shadow:var(--shadow)}
+.spec-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.spec-doc{font-size:14px;line-height:1.58;color:var(--ink)}
+.spec-doc h3{margin:0 0 4px;font-size:18px}
+.spec-doc h4{margin:16px 0 6px;font-size:14.5px;color:var(--accent);border-bottom:1px solid #ece3cf;padding-bottom:3px}
+.spec-doc ul{margin:4px 0 8px 18px;padding:0}
+.spec-doc li{margin:4px 0}
+.spec-meta{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.spec-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:11px;font-weight:700;margin-left:5px}
+.spec-tag.partial{background:#fae9c8;color:#7a4b10}
+.spec-tag.suggested{background:#f3e6e2;color:#8e4329}
+.spec-tag.review{background:#f6e2d5;color:#8e4329}
+@media print{
+  body{background:#fff !important;color:#111 !important}
+  header,footer,.house-nav,.rooms-subnav,.interior-head,.interior-context,.panel-actions,.spec-toolbar,.invite-card,.visitor-preview,.vp-note,.concept-grid,.consistency-box,.notice,.corrupt-banner,.help-box{display:none !important}
+  .interior,.spec-panel{border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;background:#fff !important}
+  .spec-doc{font-size:12pt;line-height:1.5;color:#000}
+  .spec-doc h4{color:#000;border-bottom:1px solid #999;page-break-after:avoid}
+}
 .help-bar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .help-box{background:#eef3e2;border-left:3px solid #557d58;border-radius:6px;padding:10px 12px;font-size:13px;margin:8px 0}
 .status-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--edge)}
@@ -126,6 +145,7 @@ const words = {
     topic:'Дело и его отличие', goal:'Задача посетителя', tested:'Проверенный маршрут', model:'Бизнес-модель',
     format:'Формат проекта', website:'Сайт', app:'Веб-приложение', interactive:'Интерактивный проект', undecided:'Пока не выбран',
     notes:'Что добавить в первую версию?', editIdea:'Название проекта', editDifference:'Чем отличается',
+    ideaTitle:'Идея проекта', diffTitle:'Главное отличие',
     save:'Сохранить чертёж', saved:'Чертёж сохранён в браузере.', share:'Сохранить или поделиться', adult:'Показать взрослому',
     adultHint:'Покажи взрослому эту постройку и откройте чертёж вместе.', shareHint:'Ссылка открывает копию чертежа. Добавляй в него только то, чем хочешь поделиться.',
     shareLabel:'Ссылка на чертёж', copyLink:'Скопировать ссылку', copied:'Скопировано.', selectCopy:'Текст выделен. Скопируй его через меню или Ctrl+C.',
@@ -226,6 +246,25 @@ const words = {
     l3ActionLater:'Продолжить позднее',
     l3ActionDetails:'Проработать детали (4 комнаты)',
     l3ActionContactAsya:'Обсудить реализацию с Асей',
+    l3ActionGetSpec:'Получить проект ТЗ',
+    l3ActionHideSpec:'Скрыть проект ТЗ',
+    l3SpecTitle:'Проект технического задания (предварительный)',
+    l3SpecDate:'Сформировано:',
+    l3SpecNote:'Документ сформирован локально на основе ответов заказчика в игре «Город идей». Неподтверждённые предложения игры не считаются требованиями.',
+    l3SpecSec1:'1. Паспорт проекта',
+    l3SpecSec2:'2. Концепция и сценарий первого посетителя',
+    l3SpecSec3:'3. Дополнительные требования из 4 комнат',
+    l3SpecSec4:'4. Материалы и пожелания заказчика',
+    l3SpecSec5:'5. Вопросы для совместной проработки с исполнителем',
+    l3SpecUnconfirmedTitle:'Неподтверждённые предложения игры (для ознакомления, не являются требованиями)',
+    l3SpecDownloadTxt:'Скачать .txt',
+    l3SpecDownloadMd:'Скачать .md',
+    l3SpecPrintPdf:'Печать / PDF',
+    l3SpecCopy:'Скопировать ТЗ',
+    l3SpecOpenFromBp:'Открыть проект ТЗ',
+    l3SpecOverridesLabel:'Индивидуальные настройки по вопросам:',
+    l3SpecReviewMark:'требует пересмотра',
+    l3SpecOpenSubLabel:'Уточнить:',
     l3ConceptDraftTitle:'Черновик обращения к Асе (сформирован локально)',
     l3ConceptDraftHint:'Ничего не отправляется автоматически. Просмотри текст, скопируй его и перейди на Portfo.ru по ссылке ниже, когда будешь готов.',
     l3ConceptCopy:'Скопировать черновик',
@@ -338,6 +377,7 @@ const words = {
     topic:'Business and what sets it apart', goal:'Visitor’s goal', tested:'Tested route', model:'Business model',
     format:'Project format', website:'Website', app:'Web app', interactive:'Interactive project', undecided:'Not chosen yet',
     notes:'What should the first version include?', editIdea:'Project name', editDifference:'What sets it apart',
+    ideaTitle:'Project idea', diffTitle:'Key differentiator',
     save:'Save blueprint', saved:'Blueprint saved in this browser.', share:'Save or share', adult:'Show an adult',
     adultHint:'Show this building to an adult and look at the blueprint together.', shareHint:'The link opens a copy of your blueprint. Include only details you want to share.',
     shareLabel:'Blueprint link', copyLink:'Copy link', copied:'Copied.', selectCopy:'Text selected. Copy it from the menu or press Ctrl+C.',
@@ -438,6 +478,25 @@ const words = {
     l3ActionLater:'Continue later',
     l3ActionDetails:'Work on details (4 rooms)',
     l3ActionContactAsya:'Discuss implementation with Asya',
+    l3ActionGetSpec:'Get project brief (TZ)',
+    l3ActionHideSpec:'Hide project brief',
+    l3SpecTitle:'Preliminary Project Brief (Technical Specification)',
+    l3SpecDate:'Generated:',
+    l3SpecNote:'Created locally from the client’s answers in City of Ideas. Unconfirmed game suggestions are never treated as client requirements.',
+    l3SpecSec1:'1. Project overview',
+    l3SpecSec2:'2. Concept and first-visitor scenario',
+    l3SpecSec3:'3. Additional details from the 4 rooms',
+    l3SpecSec4:'4. Client materials and wishes',
+    l3SpecSec5:'5. Open questions for joint work with the developer',
+    l3SpecUnconfirmedTitle:'Unconfirmed game suggestions (for reference only, not requirements)',
+    l3SpecDownloadTxt:'Download .txt',
+    l3SpecDownloadMd:'Download .md',
+    l3SpecPrintPdf:'Print / PDF',
+    l3SpecCopy:'Copy brief',
+    l3SpecOpenFromBp:'Open project brief',
+    l3SpecOverridesLabel:'Question-specific rules:',
+    l3SpecReviewMark:'needs review',
+    l3SpecOpenSubLabel:'Clarify:',
     l3ConceptDraftTitle:'Draft message to Asya (created locally)',
     l3ConceptDraftHint:'Nothing is sent automatically. Review the text, copy it, and open Portfo.ru via the link below whenever you are ready.',
     l3ConceptCopy:'Copy draft',
@@ -1777,6 +1836,178 @@ function buildQuickConcept(record = state) {
   return { pillars, goalsList, confirmedPillars };
 }
 
+function collectSpecData(record = state) {
+  const w = t();
+  const concept = buildQuickConcept(record);
+  const ptObj = productCatalog.find(p => p.id === record.productType);
+  const ptLabel = ptObj ? local(ptObj.label) + (record.productType === 'other' && record.productTypeCustom ? `: ${record.productTypeCustom}` : '') : w.undecided;
+  const implObj = implCatalog.find(f => f.id === record.implementationFormat);
+  const implLabel = implObj ? local(implObj.label) + (record.implementationFormat === 'other' && record.implementationFormatCustom ? `: ${record.implementationFormatCustom}` : '') : w.undecided;
+  const dateStr = new Date().toLocaleDateString(record.lang === 'en' ? 'en-GB' : 'ru-RU');
+
+  const passport = [
+    { label: w.ideaTitle, value: record.idea || '—' },
+    { label: w.diffTitle, value: record.difference || '—' },
+    { label: w.l3SetupReadyType, value: ptLabel },
+    { label: w.l3SetupReadyImpl, value: implLabel }
+  ];
+  if (concept.goalsList.length) passport.push({ label: w.l3GoalsPicked.replace(/:$/, ''), value: concept.goalsList.join('; ') });
+
+  // Concept section (pillars 0..4 — without duplicating materials in section 2)
+  const conceptItems = [];
+  const unconfirmedSuggestions = [];
+  const openQuestions = [];
+  const usedRoomKeys = new Set();
+
+  concept.pillars.slice(0, 5).forEach((p, idx) => {
+    const qTitle = w.l3QuickQuestions[idx]?.title || p.id;
+    if (p.room && p.key) usedRoomKeys.add(`${p.room}:${p.key}`);
+    if (p.text && p.status === 'confirmed') {
+      conceptItems.push({ title: qTitle, value: p.text, status: 'confirmed', openSub: [] });
+    } else if (p.text && p.status === 'partial') {
+      const openSub = (p.room && p.key && record.interior?.rooms?.[p.room]?.answers?.[p.key]?.openSubQuestions) || [];
+      conceptItems.push({ title: qTitle, value: p.text, status: 'partial', openSub });
+      openQuestions.push(openSub.length ? `${qTitle} (${w.l3SpecOpenSubLabel} ${openSub.join(', ')})` : `${qTitle} (${w.l3ConceptStatusPartial})`);
+    } else if (p.text && p.status === 'suggested') {
+      unconfirmedSuggestions.push({ title: qTitle, value: p.text });
+      openQuestions.push(qTitle);
+    } else {
+      openQuestions.push(qTitle);
+    }
+  });
+
+  // Detailed requirements from the 4 rooms — ONLY items not already shown in Concept section (no duplicates)
+  const roomSections = [];
+  const qListKey = record.productType === 'checklist' ? 'checklist_questions' : record.productType === 'quiz' ? 'quiz_questions' : '';
+  const qItemsMap = qListKey ? Object.fromEntries((record.interior?.rooms?.content?.answers?.[qListKey]?.items || []).map(x => [x.id, x.text])) : {};
+  const gListKey = record.productType === 'checklist' ? 'checklist_groups' : record.productType === 'quiz' ? 'quiz_topics' : '';
+  const gItemsMap = gListKey ? Object.fromEntries((record.interior?.rooms?.content?.answers?.[gListKey]?.items || []).map(x => [x.id, x.text])) : {};
+
+  for (const rid of roomIds) {
+    const qs = getRoomQuestions(rid, record.productType, record);
+    const answers = record.interior?.rooms?.[rid]?.answers || {};
+    const entries = [];
+    for (const q of qs) {
+      const rk = `${rid}:${q.key}`;
+      const a = answers[q.key];
+      if (!a) continue;
+      if (a.status === 'not_applicable') continue;
+      const qTitle = local(q.title);
+      if (a.status === 'need_help' || a.status === 'unsure') {
+        if (!usedRoomKeys.has(rk)) openQuestions.push(`${w.l3Rooms[rid]}: ${qTitle}`);
+        continue;
+      }
+      if (usedRoomKeys.has(rk)) {
+        if (a.needsReview) openQuestions.push(`${qTitle} (${w.l3SpecReviewMark})`);
+        continue;
+      }
+      const valText = (a.value || '').trim();
+      const listItems = (a.items || []).map(it => it.groupId && gItemsMap[it.groupId] ? `${it.text} [${gItemsMap[it.groupId]}]` : it.text);
+      const ovEntries = Object.entries(a.itemOverrides || {}).filter(([, v]) => v && v.trim()).map(([id, v]) => `${qItemsMap[id] || id} → ${v}`);
+      if (!valText && !listItems.length && !ovEntries.length) continue;
+
+      if (a.status === 'suggested') {
+        unconfirmedSuggestions.push({ title: `${w.l3Rooms[rid]} — ${qTitle}`, value: valText });
+        openQuestions.push(`${w.l3Rooms[rid]}: ${qTitle}`);
+        continue;
+      }
+      const displayVal = q.kind === 'yesno' ? (valText === 'yes' ? w.l3Yes : valText === 'no' ? w.l3No : valText) : valText;
+      entries.push({
+        title: qTitle,
+        value: displayVal,
+        items: listItems,
+        overrides: ovEntries,
+        status: a.status,
+        needsReview: Boolean(a.needsReview),
+        openSub: a.openSubQuestions || []
+      });
+      if (a.status === 'partial') {
+        openQuestions.push(a.openSubQuestions?.length ? `${qTitle} (${w.l3SpecOpenSubLabel} ${a.openSubQuestions.join(', ')})` : `${qTitle} (${w.l3ConceptStatusPartial})`);
+      }
+      if (a.needsReview) openQuestions.push(`${qTitle} (${w.l3SpecReviewMark})`);
+    }
+    if (entries.length) roomSections.push({ roomTitle: w.l3Rooms[rid], entries });
+  }
+
+  // Materials & notes (deduplicated)
+  const materials = [];
+  const matNote = (record.interior?.existingMaterialsNote || '').trim();
+  const bpNote = (record.notes || '').trim();
+  if (matNote) materials.push(matNote);
+  if (bpNote && bpNote !== matNote) materials.push(bpNote);
+
+  const uniqueOpen = [...new Set([...openQuestions, ...w.l3ConceptOpenDefault])];
+  return { w, dateStr, passport, conceptItems, roomSections, materials, unconfirmedSuggestions, uniqueOpen };
+}
+
+function buildProjectSpec(record = state, format = 'text') {
+  const d = collectSpecData(record);
+  const { w } = d;
+  if (format === 'html') {
+    return `<div id="spec-print-doc" class="spec-doc">
+      <h3>${esc(w.l3SpecTitle)}</h3>
+      <div class="spec-meta">${esc(w.l3SpecDate)} ${esc(d.dateStr)} · ${esc(w.l3SpecNote)}</div>
+      <h4>${esc(w.l3SpecSec1)}</h4>
+      <ul>${d.passport.map(p => `<li><strong>${esc(p.label)}:</strong> ${esc(p.value)}</li>`).join('')}</ul>
+      <h4>${esc(w.l3SpecSec2)}</h4>
+      ${d.conceptItems.length ? `<ul>${d.conceptItems.map(it => `<li><strong>${esc(it.title)}</strong>${it.status==='partial'?`<span class="spec-tag partial">${esc(w.l3ConceptStatusPartial)}</span>`:''}<br>${esc(it.value)}${it.openSub.length?`<br><span class="muted">${esc(w.l3SpecOpenSubLabel)} ${esc(it.openSub.join(', '))}</span>`:''}</li>`).join('')}</ul>`
+        : `<p class="muted">${esc(w.l3QuickLiveEmpty)}</p>`}
+      ${d.roomSections.length ? `<h4>${esc(w.l3SpecSec3)}</h4>${d.roomSections.map(rs => `<p style="margin:8px 0 4px"><strong>${esc(rs.roomTitle)}</strong></p><ul>${rs.entries.map(e => `<li><strong>${esc(e.title)}</strong>${e.status==='partial'?`<span class="spec-tag partial">${esc(w.l3ConceptStatusPartial)}</span>`:''}${e.needsReview?`<span class="spec-tag review">${esc(w.l3SpecReviewMark)}</span>`:''}${e.value?`<br>${esc(e.value)}`:''}${e.items.length?`<ul>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.overrides.length?`<br><span class="muted"><strong>${esc(w.l3SpecOverridesLabel)}</strong> ${esc(e.overrides.join('; '))}</span>`:''}</li>`).join('')}</ul>`).join('')}` : ''}
+      ${d.materials.length ? `<h4>${esc(w.l3SpecSec4)}</h4><ul>${d.materials.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+      ${d.unconfirmedSuggestions.length ? `<h4>${esc(w.l3SpecUnconfirmedTitle)}</h4><ul>${d.unconfirmedSuggestions.map(u => `<li><strong>${esc(u.title)}</strong><span class="spec-tag suggested">${esc(w.l3ConceptStatusSuggested)}</span><br>${esc(u.value)}</li>`).join('')}</ul>` : ''}
+      <h4>${esc(w.l3SpecSec5)}</h4>
+      <ul>${d.uniqueOpen.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+    </div>`;
+  }
+
+  const isMd = format === 'markdown';
+  const h1 = s => isMd ? `# ${s}` : s.toUpperCase();
+  const h2 = s => isMd ? `\n## ${s}` : `\n${s}\n${'-'.repeat(Math.min(50, s.length))}`;
+  const lines = [h1(w.l3SpecTitle), `${w.l3SpecDate} ${d.dateStr}`, w.l3SpecNote];
+
+  lines.push(h2(w.l3SpecSec1));
+  d.passport.forEach(p => lines.push(isMd ? `- **${p.label}:** ${p.value}` : `- ${p.label}: ${p.value}`));
+
+  lines.push(h2(w.l3SpecSec2));
+  if (d.conceptItems.length) {
+    d.conceptItems.forEach(it => {
+      const tag = it.status === 'partial' ? ` [${w.l3ConceptStatusPartial}]` : '';
+      lines.push(isMd ? `- **${it.title}**${tag}: ${it.value}` : `- ${it.title}${tag}: ${it.value}`);
+      if (it.openSub.length) lines.push(`  ${w.l3SpecOpenSubLabel} ${it.openSub.join(', ')}`);
+    });
+  } else {
+    lines.push(`- ${w.l3QuickLiveEmpty}`);
+  }
+
+  if (d.roomSections.length) {
+    lines.push(h2(w.l3SpecSec3));
+    d.roomSections.forEach(rs => {
+      lines.push(isMd ? `\n### ${rs.roomTitle}` : `\n[${rs.roomTitle}]`);
+      rs.entries.forEach(e => {
+        const tags = [e.status === 'partial' ? w.l3ConceptStatusPartial : '', e.needsReview ? w.l3SpecReviewMark : ''].filter(Boolean);
+        const tagStr = tags.length ? ` [${tags.join(', ')}]` : '';
+        lines.push(isMd ? `- **${e.title}**${tagStr}${e.value ? `: ${e.value}` : ''}` : `- ${e.title}${tagStr}${e.value ? `: ${e.value}` : ''}`);
+        e.items.forEach(x => lines.push(`  * ${x}`));
+        if (e.overrides.length) lines.push(`  ${w.l3SpecOverridesLabel} ${e.overrides.join('; ')}`);
+      });
+    });
+  }
+
+  if (d.materials.length) {
+    lines.push(h2(w.l3SpecSec4));
+    d.materials.forEach(m => lines.push(`- ${m}`));
+  }
+
+  if (d.unconfirmedSuggestions.length) {
+    lines.push(h2(w.l3SpecUnconfirmedTitle));
+    d.unconfirmedSuggestions.forEach(u => lines.push(`- ${u.title} [${w.l3ConceptStatusSuggested}]: ${u.value}`));
+  }
+
+  lines.push(h2(w.l3SpecSec5));
+  d.uniqueOpen.forEach(o => lines.push(`- ${o}`));
+  return lines.join('\n');
+}
+
 function buildConceptDraftText(record = state) {
   const w = t();
   const concept = buildQuickConcept(record);
@@ -2279,7 +2510,10 @@ function renderBlueprint(record) {
     ${button('download',w.download)}${shared?button('own',w.startOwn):button('map',w.returnGame)}</div>
     ${shareVisible&&!shared?`<div class="share"><p>${child?w.adultHint:w.shareDisabled}</p></div>`:''}
     ${!shared?`<div class="invite-card"><div class="invite-card-top"><span aria-hidden="true">⌂</span><span>${w.level} 3</span></div><h3>${esc(w.l3InviteTitle)}</h3><p>${esc(w.l3InviteText)}</p><p>${esc(w.l3InviteText2)}</p>
-      <button type="button" class="primary invite-btn" data-action="interior">${esc(continueLabel())}</button>
+      <div class="panel-actions" style="margin-top:8px">
+        <button type="button" class="primary invite-btn" data-action="interior">${esc(continueLabel())}</button>
+        ${record.interior?.started ? `<button type="button" class="secondary" data-action="openSpecFromBlueprint">${esc(w.l3SpecOpenFromBp)}</button>` : ''}
+      </div>
       <p class="invite-sub">${esc(w.l3InviteSub)}</p></div>`:''}
     <hr style="border:0;border-top:1px solid var(--edge);margin:22px 0">
     ${child?`<p>${w.adultHint}</p>`:`<p>${w.invitation}</p><p><strong>${w.written}</strong></p>
@@ -2441,6 +2675,7 @@ function renderHelperWizard(roomId, q, w) {
 }
 
 let summaryDraftVisible = false;
+let specViewVisible = false;
 
 function renderInterior() {
   const w = t();
@@ -2883,11 +3118,26 @@ function renderSummaryView(w, metrics, concept = buildQuickConcept(state)) {
       <h3>${esc(w.l3ConceptNextTitle)}</h3>
       <p class="muted">${esc(w.l3ConceptNextSub)}</p>
       <div class="panel-actions">
-        <button type="button" class="primary" data-action="summaryInquiry">${esc(w.l3ActionContactAsya)}</button>
-        <button type="button" class="secondary" data-action="iViewRoom0">${esc(w.l3ActionDetails)}</button>
-        <button type="button" class="secondary" data-action="saveAndMap">${esc(w.l3ActionSaveMap)}</button>
+        <button type="button" class="primary" data-action="toggleSpecView">${esc(specViewVisible ? w.l3ActionHideSpec : w.l3ActionGetSpec)}</button>
+        <button type="button" class="secondary" data-action="summaryInquiry">${esc(w.l3ActionContactAsya)}</button>
+      </div>
+      <div class="panel-actions" style="margin-top:8px">
+        <button type="button" class="quiet" data-action="iViewRoom0">${esc(w.l3ActionDetails)}</button>
+        <button type="button" class="quiet" data-action="saveAndMap">${esc(w.l3ActionSaveMap)}</button>
         <button type="button" class="quiet" data-action="blueprint">${esc(w.l3ActionLater)}</button>
       </div>
+      ${specViewVisible ? `<div class="spec-panel">
+        <div class="spec-toolbar">
+          <strong>${esc(w.l3SpecTitle)}</strong>
+          <div class="panel-actions" style="margin-top:0">
+            <button type="button" class="primary" style="padding:7px 11px;font-size:13px" data-action="downloadSpecTxt">${esc(w.l3SpecDownloadTxt)}</button>
+            <button type="button" class="secondary" style="padding:7px 11px;font-size:13px" data-action="downloadSpecMd">${esc(w.l3SpecDownloadMd)}</button>
+            <button type="button" class="secondary" style="padding:7px 11px;font-size:13px" data-action="printSpec">${esc(w.l3SpecPrintPdf)}</button>
+            <button type="button" class="quiet" style="padding:7px 11px;font-size:13px" data-action="copySpec">${esc(w.l3SpecCopy)}</button>
+          </div>
+        </div>
+        ${buildProjectSpec(state, 'html')}
+      </div>` : ''}
       ${summaryDraftVisible ? `<div class="share" style="margin-top:12px">
         <label class="field"><strong>${esc(w.l3ConceptDraftTitle)}</strong>
           <textarea id="concept-draft-value" rows="9" readonly>${esc(buildConceptDraftText(state))}</textarea>
@@ -3064,7 +3314,22 @@ async function copyField(id) {
   const status=document.querySelector('#notice');
   if (status) status.textContent=notice;
 }
+function downloadSpecFile(record, ext = 'txt') {
+  const isMd = ext === 'md';
+  const content = buildProjectSpec(record, isMd ? 'markdown' : 'text');
+  const mime = isMd ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
+  const url = URL.createObjectURL(new Blob([content], { type: mime }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = isMd ? 'city-of-ideas-tz.md' : 'city-of-ideas-tz.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 function download(record) {
+  if (record?.interior?.started) {
+    downloadSpecFile(record, 'txt');
+    return;
+  }
   const url=URL.createObjectURL(new Blob([brief(record)],{type:'text/plain;charset=utf-8'}));
   const a=document.createElement('a');
   a.href=url;
@@ -3306,7 +3571,45 @@ document.addEventListener('click', event=>{
       break;
     case 'summaryInquiry':
       summaryDraftVisible = !summaryDraftVisible;
+      if (summaryDraftVisible) specViewVisible = false;
       render();
+      break;
+    case 'toggleSpecView':
+      specViewVisible = !specViewVisible;
+      if (specViewVisible) summaryDraftVisible = false;
+      render();
+      break;
+    case 'openSpecFromBlueprint':
+      state.interior.started = true;
+      state.interior.activeView = 'summary';
+      specViewVisible = true;
+      summaryDraftVisible = false;
+      save();
+      switchPanel('interior');
+      break;
+    case 'downloadSpecTxt':
+      downloadSpecFile(state, 'txt');
+      notice = w.saved;
+      render();
+      break;
+    case 'downloadSpecMd':
+      downloadSpecFile(state, 'md');
+      notice = w.saved;
+      render();
+      break;
+    case 'copySpec': {
+      const text = buildProjectSpec(state, 'text');
+      navigator.clipboard?.writeText(text).then(() => {
+        notice = w.copied;
+        render();
+      }).catch(() => {
+        notice = w.copied;
+        render();
+      });
+      break;
+    }
+    case 'printSpec':
+      window.print();
       break;
     case 'copyConceptDraft': {
       const text = buildConceptDraftText(state);
