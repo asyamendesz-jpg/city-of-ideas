@@ -323,6 +323,7 @@ const words = {
     l3BackupErrSize:'Файл резервной копии превышает допустимый размер. Исходный проект не изменён.',
     l3BackupErrIdb:'Не удалось записать файлы Кладовой в хранилище браузера. Исходный проект сохранён без изменений.',
     l3BackupOpenFromBp:'Резервная копия / восстановление',
+    l3MaxLenWarn:'Текст достиг или превысил предел длины — проверь окончание ответа, чтобы не потерять часть текста.',
     l3ConceptDraftTitle:'Черновик обращения к Асе (сформирован локально)',
     l3ConceptDraftHint:'Ничего не отправляется автоматически. Просмотри текст, скопируй его и перейди на Portfo.ru по ссылке ниже, когда будешь готов.',
     l3ConceptCopy:'Скопировать черновик',
@@ -608,6 +609,7 @@ const words = {
     l3BackupErrSize:'Backup file exceeds the maximum allowed size. Your current project was not changed.',
     l3BackupErrIdb:'Could not write Pantry files to browser storage. Your current project remains unchanged.',
     l3BackupOpenFromBp:'Backup / Restore',
+    l3MaxLenWarn:'Text reached or exceeded the length limit — please check the end of your answer so nothing is cut off.',
     l3ConceptDraftTitle:'Draft message to Asya (created locally)',
     l3ConceptDraftHint:'Nothing is sent automatically. Review the text, copy it, and open Portfo.ru via the link below whenever you are ready.',
     l3ConceptCopy:'Copy draft',
@@ -942,7 +944,7 @@ const sanitizeAnswer = raw => {
   const itemOverrides = {};
   if (raw.itemOverrides && typeof raw.itemOverrides === 'object' && !Array.isArray(raw.itemOverrides)) {
     for (const [k, v] of Object.entries(raw.itemOverrides)) {
-      if (typeof k === 'string' && typeof v === 'string' && v.trim()) itemOverrides[k] = v.trim().slice(0, 240);
+      if (typeof k === 'string' && typeof v === 'string' && v.trim()) itemOverrides[k] = v.trim().slice(0, 1000);
     }
   }
   return {
@@ -967,15 +969,15 @@ const sanitizeHelperDrafts = rawDrafts => {
     if (v.choices && typeof v.choices === 'object' && !Array.isArray(v.choices)) {
       for (const [sid, c] of Object.entries(v.choices)) {
         if (!c || typeof c !== 'object') continue;
-        if (c.mode === 'option' && typeof c.value === 'string') choices[sid] = { mode: 'option', value: c.value.slice(0, 240) };
-        else if (c.mode === 'custom') choices[sid] = { mode: 'custom', custom: typeof c.custom === 'string' ? c.custom.slice(0, 240) : '' };
+        if (c.mode === 'option' && typeof c.value === 'string') choices[sid] = { mode: 'option', value: c.value.slice(0, 1000) };
+        else if (c.mode === 'custom') choices[sid] = { mode: 'custom', custom: typeof c.custom === 'string' ? c.custom.slice(0, 1000) : '' };
         else if (c.mode === 'dont_know') choices[sid] = { mode: 'dont_know' };
       }
     }
     out[k] = {
       step: Number.isInteger(v.step) && v.step >= 0 ? v.step : 0,
       choices,
-      draftText: typeof v.draftText === 'string' ? v.draftText.slice(0, 1000) : null
+      draftText: typeof v.draftText === 'string' ? v.draftText.slice(0, 10000) : null
     };
   }
   return out;
@@ -1073,7 +1075,7 @@ const migrateState = raw => {
     detailedOpen: typeof rawInt.detailedOpen === 'boolean' ? rawInt.detailedOpen : hasExistingRoomAnswers,
     quickStep: Number.isInteger(rawInt.quickStep) && rawInt.quickStep >= 0 && rawInt.quickStep <= 5 ? rawInt.quickStep : 0,
     businessGoals: rawGoals,
-    businessGoalCustom: typeof rawInt.businessGoalCustom === 'string' ? rawInt.businessGoalCustom.slice(0, 240) : '',
+    businessGoalCustom: typeof rawInt.businessGoalCustom === 'string' ? rawInt.businessGoalCustom.slice(0, 1000) : '',
     activeRoom: roomIds.includes(rawInt.activeRoom) ? rawInt.activeRoom : 'content',
     activeView: interiorViews.includes(rawInt.activeView) ? rawInt.activeView : 'setup',
     activeStep: {
@@ -2316,12 +2318,14 @@ function collectSpecData(record = state) {
   const implLabel = implObj ? local(implObj.label) + (record.implementationFormat === 'other' && record.implementationFormatCustom ? `: ${record.implementationFormatCustom}` : '') : w.undecided;
   const dateStr = new Date().toLocaleDateString(record.lang === 'en' ? 'en-GB' : 'ru-RU');
 
+  const scenarioModel = scenarios[record.scene]?.model ? local(scenarios[record.scene].model) : '';
   const passport = [
     { label: w.ideaTitle, value: record.idea || '—' },
     { label: w.diffTitle, value: record.difference || '—' },
     { label: w.l3SetupReadyType, value: ptLabel },
     { label: w.l3SetupReadyImpl, value: implLabel }
   ];
+  if (scenarioModel) passport.push({ label: w.model, value: scenarioModel });
   if (concept.goalsList.length) passport.push({ label: w.l3GoalsPicked.replace(/:$/, ''), value: concept.goalsList.join('; ') });
 
   // Concept section (pillars 0..4 — without duplicating materials in section 2)
@@ -2341,6 +2345,9 @@ function collectSpecData(record = state) {
       openQuestions.push(openSub.length ? `${qTitle} (${w.l3SpecOpenSubLabel} ${openSub.join(', ')})` : `${qTitle} (${w.l3ConceptStatusPartial})`);
     } else if (p.text && p.status === 'suggested') {
       unconfirmedSuggestions.push({ title: qTitle, value: p.text });
+      openQuestions.push(qTitle);
+    } else if (p.text) {
+      conceptItems.push({ title: qTitle, value: p.text, status: 'partial', openSub: [] });
       openQuestions.push(qTitle);
     } else {
       openQuestions.push(qTitle);
@@ -2364,10 +2371,6 @@ function collectSpecData(record = state) {
       if (!a) continue;
       if (a.status === 'not_applicable') continue;
       const qTitle = local(q.title);
-      if (a.status === 'need_help' || a.status === 'unsure') {
-        if (!usedRoomKeys.has(rk)) openQuestions.push(`${w.l3Rooms[rid]}: ${qTitle}`);
-        continue;
-      }
       if (usedRoomKeys.has(rk)) {
         if (a.needsReview) openQuestions.push(`${qTitle} (${w.l3SpecReviewMark})`);
         continue;
@@ -2375,6 +2378,10 @@ function collectSpecData(record = state) {
       const valText = (a.value || '').trim();
       const listItems = (a.items || []).map(it => it.groupId && gItemsMap[it.groupId] ? `${it.text} [${gItemsMap[it.groupId]}]` : it.text);
       const ovEntries = Object.entries(a.itemOverrides || {}).filter(([, v]) => v && v.trim()).map(([id, v]) => `${qItemsMap[id] || id} → ${v}`);
+      if (a.status === 'need_help' || a.status === 'unsure') {
+        openQuestions.push(`${w.l3Rooms[rid]}: ${qTitle}`);
+        if (!valText && !listItems.length && !ovEntries.length) continue;
+      }
       if (!valText && !listItems.length && !ovEntries.length) continue;
 
       if (a.status === 'suggested') {
@@ -2999,7 +3006,7 @@ function renderBlueprint(record) {
     `<details><summary>${w.edit}</summary><form data-form="blueprint">
     ${label('idea',w.editIdea,record.idea,90)}${label('difference',w.editDifference,record.difference,160)}
     <label class="field">${w.format}<select name="format"><option value="" ${!formatOptions.includes(record.format)?'selected':''}>${w.undecided}</option>${formatOptions.map(f=>`<option value="${f}" ${f===record.format?'selected':''}>${w[f]}</option>`).join('')}</select></label>
-    <label class="field">${w.notes}<textarea name="notes" maxlength="350">${esc(record.notes)}</textarea></label>
+    <label class="field">${w.notes}<textarea name="notes" maxlength="2000">${esc(record.notes)}</textarea></label>
     <div class="panel-actions"><button class="primary">${w.save}</button></div></form></details>`}
     <div class="panel-actions">${!shared?button('share',child?w.adult:w.share,'secondary'):''}
     ${button('download',w.download)}${shared?button('own',w.startOwn):button('map',w.returnGame)}</div>
@@ -3068,7 +3075,7 @@ function flushDraftBeforeNav() {
       const field = getQuickField(stepId, state.productType);
       if (field && field.room === null) {
         if (val !== (state.interior.existingMaterialsNote || '').trim()) {
-          state.interior.existingMaterialsNote = val.slice(0, 600);
+          state.interior.existingMaterialsNote = val.slice(0, 3000);
           save();
         }
       } else if (field && field.room) {
@@ -3144,7 +3151,7 @@ function renderHelperWizard(roomId, q, w) {
         <button type="button" class="helper-opt ${picked?.mode==='custom'?'picked':''}" data-action="helperPick" data-stepid="${esc(st.id)}" data-mode="custom">${esc(w.l3HelperOwn)}</button>
         <button type="button" class="helper-opt ${picked?.mode==='dont_know'?'picked':''}" data-action="helperPick" data-stepid="${esc(st.id)}" data-mode="dont_know">${esc(w.l3HelperDontKnow)}</button>
       </div>
-      ${picked?.mode==='custom' ? `<input id="helper-custom-input" data-stepid="${esc(st.id)}" value="${esc(picked.custom || '')}" placeholder="${esc(w.l3HelperOwnPlaceholder)}" maxlength="240">` : ''}
+      ${picked?.mode==='custom' ? `<input id="helper-custom-input" data-stepid="${esc(st.id)}" value="${esc(picked.custom || '')}" placeholder="${esc(w.l3HelperOwnPlaceholder)}" maxlength="1000">` : ''}
       <div class="panel-actions">
         ${stIdx > 0 ? `<button type="button" class="secondary" data-action="helperNav" data-dir="-1">${esc(w.l3HelperBack)}</button>` : ''}
         <button type="button" class="primary" data-action="helperNav" data-dir="1">${esc(w.l3HelperNext)}</button>
@@ -3161,7 +3168,7 @@ function renderHelperWizard(roomId, q, w) {
       <button type="button" class="quiet" style="padding:3px 8px;font-size:12px" data-action="helperClose">${esc(w.l3HelperClose)}</button>
     </div>
     ${hasOpen ? `<p class="muted" style="margin-bottom:8px"><strong>${esc(w.l3HelperOpenNote)}</strong> ${esc(built.openLabels.join(', '))}</p>` : ''}
-    <textarea id="helper-draft-area" maxlength="1000" placeholder="${esc(w.l3WriteOwn)}">${esc(draftVal)}</textarea>
+    <textarea id="helper-draft-area" maxlength="10000" autocomplete="off" placeholder="${esc(w.l3WriteOwn)}">${esc(draftVal)}</textarea>
     <div class="panel-actions">
       <button type="button" class="secondary" data-action="helperNav" data-dir="-1">${esc(w.l3HelperBack)}</button>
       ${draftVal.trim() ? `<button type="button" class="primary" data-action="helperApply" data-room="${roomId}" data-key="${q.key}" data-partial="${hasOpen?'1':'0'}">${esc(hasOpen ? w.l3HelperApplyPartial : w.l3HelperApply)}</button>` : ''}
@@ -3310,7 +3317,7 @@ function renderSetupView(w) {
       ${businessGoalCatalog.map(g => `<button type="button" class="goal-chip ${goals.includes(g.id)?'selected':''}" data-action="toggleBusinessGoal" data-id="${g.id}">${esc(local(g.label))}</button>`).join('')}
     </div>
     ${goals.includes('other') ? `<form data-form="businessGoalCustom" class="inline-form">
-      <label class="field">${esc(w.l3GoalsCustom)}<input name="custom" value="${esc(state.interior.businessGoalCustom || '')}" maxlength="240"></label>
+      <label class="field">${esc(w.l3GoalsCustom)}<input name="custom" value="${esc(state.interior.businessGoalCustom || '')}" maxlength="1000"></label>
       <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>` : ''}
 
     <h2 style="margin-top:22px">${esc(w.l3TypeHeading)}</h2>
@@ -3396,7 +3403,8 @@ function renderQuickView(w, concept) {
         <button type="button" class="quiet" data-action="quickUseDiff">${esc(w.l3QuickUseDiff)}</button>
       </div>` : ''}
       <form data-form="quickAnswer" data-stepid="${qDef.id}">
-        <textarea name="value" maxlength="1000" placeholder="${esc(w.l3WriteOwn)}">${esc(ans.value)}</textarea>
+        <textarea id="quick-ans-${esc(qDef.id)}" name="value" maxlength="10000" autocomplete="off" placeholder="${esc(w.l3WriteOwn)}">${esc(ans.value)}</textarea>
+        <div class="muted" style="font-size:11.5px;text-align:right;margin-top:3px" data-char-counter="quick-ans-${esc(qDef.id)}">${(ans.value || '').length} / 10000</div>
         ${ans.status==='suggested' && field?.room ? `<div class="panel-actions"><button type="button" class="secondary" data-action="confirmSuggested" data-room="${field.room}" data-key="${field.key}">${esc(w.l3ConfirmSuggested)}</button></div>`:''}
         ${ans.status==='partial' && ans.openSubQuestions?.length && field?.room ? `<div class="panel-actions"><button type="button" class="secondary" data-action="confirmPartialResolved" data-room="${field.room}" data-key="${field.key}">${esc(w.l3ConfirmPartial)}</button></div>`:''}
       </form>
@@ -3468,7 +3476,7 @@ function renderRoomView(roomId, w) {
       </div>`).join('')}
       <form class="list-add" data-form="addListItem" data-room="${roomId}" data-key="${q.key}">
         ${groups.length ? `<select name="groupId"><option value="">${esc(w.l3GroupNone)}</option>${groups.map(g=>`<option value="${esc(g.id)}">${esc(g.text)}</option>`).join('')}</select>` : ''}
-        <input name="text" placeholder="${esc(w.l3ItemPlaceholder)}" maxlength="180" required>
+        <input name="text" placeholder="${esc(w.l3ItemPlaceholder)}" maxlength="1000" autocomplete="off" required>
         <button class="primary">${esc(w.l3AddItem)}</button>
       </form>
     </div>`;
@@ -3481,7 +3489,8 @@ function renderRoomView(roomId, w) {
     const ovHint = isRuleKey ? w.l3RuleOverrideHint : w.l3OverrideHint;
     const ovPh = isRuleKey ? w.l3RuleOverridePlaceholder : w.l3OverridePlaceholder;
     inputHtml = `<form data-form="roomAnswer" data-room="${roomId}" data-key="${q.key}">
-      <textarea name="value" maxlength="1000" placeholder="${esc(w.l3WriteOwn)}">${esc(ans.value)}</textarea>
+      <textarea id="room-ans-${esc(roomId)}-${esc(q.key)}" name="value" maxlength="10000" autocomplete="off" placeholder="${esc(w.l3WriteOwn)}">${esc(ans.value)}</textarea>
+      <div class="muted" style="font-size:11.5px;text-align:right;margin-top:3px" data-char-counter="room-ans-${esc(roomId)}-${esc(q.key)}">${(ans.value || '').length} / 10000</div>
       ${ans.status==='suggested'?`<div class="panel-actions"><button type="button" class="secondary" data-action="confirmSuggested" data-room="${roomId}" data-key="${q.key}">${esc(w.l3ConfirmSuggested)}</button></div>`:''}
       ${ans.status==='partial' && ans.openSubQuestions?.length ? `<div class="panel-actions"><button type="button" class="secondary" data-action="confirmPartialResolved" data-room="${roomId}" data-key="${q.key}">${esc(w.l3ConfirmPartial)}</button></div>`:''}
     </form>
@@ -3490,7 +3499,7 @@ function renderRoomView(roomId, w) {
       <p class="muted" style="margin:4px 0 8px;font-size:12px">${esc(ovHint)}</p>
       ${linkedQs.map((lq, li) => `<form class="override-row" data-form="itemOverride" data-room="${roomId}" data-key="${q.key}" data-itemid="${esc(lq.id)}">
         <span style="flex:1 1 180px;font-size:12px">${li+1}. ${esc(lq.text)}</span>
-        <input name="override" value="${esc(ans.itemOverrides?.[lq.id] || '')}" placeholder="${esc(ovPh)}" maxlength="240">
+        <input name="override" value="${esc(ans.itemOverrides?.[lq.id] || '')}" placeholder="${esc(ovPh)}" maxlength="1000" autocomplete="off">
         <button class="quiet">${esc(w.l3SaveAnswer)}</button>
       </form>`).join('')}
     </div>` : ''}`;
@@ -3605,7 +3614,7 @@ function renderVaultView(w) {
     <div class="vault-box">
       <h3>${esc(w.l3VaultGeneralHeading)}</h3>
       <form data-form="vaultGeneralComment">
-        <textarea name="generalComment" maxlength="600" placeholder="${esc(w.l3VaultGeneralPh)}">${esc(state.vault?.generalComment || '')}</textarea>
+        <textarea name="generalComment" maxlength="3000" placeholder="${esc(w.l3VaultGeneralPh)}">${esc(state.vault?.generalComment || '')}</textarea>
         <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div>
       </form>
     </div>
@@ -4471,7 +4480,7 @@ document.addEventListener('click', event=>{
         if (refs.length && !confirm(w.l3LinkWarn)) break;
         const nextText = prompt(w.l3EditItem, item.text);
         if (nextText !== null && nextText.trim()) {
-          const copy = ans.items.map(x => x.id === itemId ? { ...x, text: nextText.trim().slice(0, 180) } : x);
+          const copy = ans.items.map(x => x.id === itemId ? { ...x, text: nextText.trim().slice(0, 1000) } : x);
           setRoomAnswer(rm, key, ans.value || '', 'user_answer', 'user', { items: copy, needsReview: false });
           if (refs.length) { markLinkedForReview(refs, 'linked_edited'); save(); }
           render();
@@ -4640,7 +4649,7 @@ document.addEventListener('submit', event=>{
     render();
     return;
   } else if (type==='vaultGeneralComment') {
-    state.vault.generalComment = (fields.generalComment || '').trim().slice(0, 600);
+    state.vault.generalComment = (fields.generalComment || '').trim().slice(0, 3000);
     save();
     notice = t().saved;
     render();
@@ -4652,7 +4661,7 @@ document.addEventListener('submit', event=>{
     exportProjectBackup(pwd);
     return;
   } else if (type==='businessGoalCustom') {
-    state.interior.businessGoalCustom = (fields.custom || '').trim().slice(0, 240);
+    state.interior.businessGoalCustom = (fields.custom || '').trim().slice(0, 1000);
     notice = t().saved;
     save();
     render();
@@ -4670,7 +4679,7 @@ document.addEventListener('submit', event=>{
     render();
     return;
   } else if (type==='existingMaterials') {
-    state.interior.existingMaterialsNote = (fields.existing || '').trim().slice(0, 600);
+    state.interior.existingMaterialsNote = (fields.existing || '').trim().slice(0, 3000);
     notice = t().saved;
     save();
     render();
@@ -4699,7 +4708,7 @@ document.addEventListener('submit', event=>{
     return;
   } else if (type==='itemOverride') {
     const rm = form.dataset.room, key = form.dataset.key, itemId = form.dataset.itemid;
-    const val = (fields.override || '').trim().slice(0, 240);
+    const val = (fields.override || '').trim().slice(0, 1000);
     const cur = state.interior.rooms[rm]?.answers?.[key] || {};
     const nextOverrides = { ...(cur.itemOverrides || {}) };
     if (val) nextOverrides[itemId] = val; else delete nextOverrides[itemId];
@@ -4711,7 +4720,7 @@ document.addEventListener('submit', event=>{
     return;
   } else if (type==='addListItem') {
     const rm = form.dataset.room, key = form.dataset.key;
-    const text = (fields.text || '').trim().slice(0, 180);
+    const text = (fields.text || '').trim().slice(0, 1000);
     if (!text) return;
     const groupId = (fields.groupId || '').trim();
     const prev = state.interior.rooms[rm]?.answers?.[key] || {};
@@ -4771,6 +4780,29 @@ document.addEventListener('change', event=>{
   } else if (el.id === 'backup-import-input' && el.files?.[0]) {
     importProjectBackupFile(el.files[0]);
     el.value = '';
+  }
+});
+function updateCharCounter(el, exceeded = false) {
+  if (!el || !el.id || !(el.maxLength > 0)) return;
+  const counter = document.querySelector(`[data-char-counter="${el.id}"]`);
+  if (!counter) return;
+  const atLimit = exceeded || el.value.length >= el.maxLength;
+  counter.style.color = atLimit ? '#b42318' : '';
+  counter.style.fontWeight = atLimit ? '700' : '';
+  counter.textContent = atLimit
+    ? `${el.value.length} / ${el.maxLength} — ${t().l3MaxLenWarn}`
+    : `${el.value.length} / ${el.maxLength}`;
+}
+document.addEventListener('input', event=>{
+  updateCharCounter(event.target, false);
+});
+document.addEventListener('paste', event=>{
+  const el = event.target;
+  if (!el || !el.id || !(el.maxLength > 0)) return;
+  const pasted = event.clipboardData?.getData('text') || '';
+  const selLen = Math.max(0, (el.selectionEnd || 0) - (el.selectionStart || 0));
+  if (el.value.length - selLen + pasted.length > el.maxLength) {
+    setTimeout(() => updateCharCounter(el, true), 0);
   }
 });
 window.addEventListener('beforeunload', () => {
