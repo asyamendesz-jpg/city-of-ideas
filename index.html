@@ -89,6 +89,11 @@
   .spec-doc{display:block !important;font-size:12pt;line-height:1.5;color:#000}
   .spec-doc h4{color:#000;border-bottom:1px solid #999;page-break-after:avoid}
 }
+.vault-warn{margin:10px 0 14px;padding:11px 14px;border-radius:12px;border:1px solid #d7be8f;background:#fdf6e4;font-size:13px;line-height:1.45;color:var(--ink)}
+.vault-box{margin:14px 0;padding:14px;border-radius:14px;border:1px solid var(--line);background:#fffdf6}
+.vault-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#fbf6ea;margin-top:8px}
+.vault-meta{font-size:12px;color:var(--muted)}
+.vault-err{margin:8px 0;padding:8px 11px;border-radius:10px;background:#fbe9e4;border:1px solid #e2b5a8;color:#8a3520;font-size:13px}
 .help-bar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .help-box{background:#eef3e2;border-left:3px solid #557d58;border-radius:6px;padding:10px 12px;font-size:13px;margin:8px 0}
 .status-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--edge)}
@@ -265,6 +270,38 @@ const words = {
     l3SpecOverridesLabel:'Индивидуальные настройки по вопросам:',
     l3SpecReviewMark:'требует пересмотра',
     l3SpecOpenSubLabel:'Уточнить:',
+    l3VaultTab:'Кладовая',
+    l3VaultTitle:'Кладовая проекта (необязательно)',
+    l3VaultSub:'Сюда можно сложить файлы, таблицы, наброски и ссылки, которые относятся к идее. Опись этих материалов попадёт в проект ТЗ.',
+    l3VaultWarn:'Важно о безопасности: файлы и ссылки хранятся только локально в вашем браузере и никуда не отправляются автоматически. Локальное хранение не является шифрованием и не гарантирует абсолютной конфиденциальности. Не храните здесь документы с паролями, персональными данными или коммерческой тайной без соответствующей защиты. При очистке данных браузера или смене устройства файлы не переносятся — сохраняйте оригиналы у себя.',
+    l3VaultFilesHeading:'Файлы проекта',
+    l3VaultFilesHint:'Можно выбрать сразу несколько файлов. Разрешены PDF, DOCX, XLSX, TXT, CSV, JPG, PNG. До 10 файлов, до 10 МБ каждый, всего до 50 МБ.',
+    l3VaultPickFiles:'Выбрать файлы…',
+    l3VaultNoFiles:'Файлы пока не добавлены.',
+    l3VaultFileMissing:'Файл отсутствует в хранилище браузера (возможно, данные браузера были очищены)',
+    l3VaultCommentPh:'Короткий комментарий: что это за файл?',
+    l3VaultDownload:'Скачать',
+    l3VaultDelete:'Удалить',
+    l3VaultLinksHeading:'Полезные ссылки',
+    l3VaultLinksHint:'До 15 ссылок (например, примеры, таблицы или сайты-ориентиры). Разрешены только ссылки http:// и https://.',
+    l3VaultLinkUrlPh:'https://example.com/...',
+    l3VaultLinkTitlePh:'Название ссылки (необязательно)',
+    l3VaultLinkCommentPh:'Комментарий (необязательно)',
+    l3VaultAddLink:'Добавить ссылку',
+    l3VaultNoLinks:'Ссылки пока не добавлены.',
+    l3VaultGeneralHeading:'Общая заметка по материалам',
+    l3VaultGeneralPh:'Что важно знать исполнителю об этих материалах?',
+    l3VaultOpenLink:'Открыть Кладовую проекта (файлы и ссылки)',
+    l3VaultErrIdb:'Локальное хранилище файлов (IndexedDB) недоступно в этом режиме браузера. Файл не сохранён — вы можете добавлять ссылки и текстовые заметки.',
+    l3VaultErrType:'Недопустимый формат файла. Разрешены: PDF, DOCX, XLSX, TXT, CSV, JPG, PNG.',
+    l3VaultErrSize:'Файл превышает лимит 10 МБ и не был сохранён.',
+    l3VaultErrTotal:'Превышен общий лимит 50 МБ для Кладовой. Файл не сохранён.',
+    l3VaultErrCount:'Достигнут лимит 10 файлов в Кладовой.',
+    l3VaultErrSave:'Не удалось сохранить файл в локальное хранилище браузера.',
+    l3VaultErrUrl:'Укажите корректную ссылку, начинающуюся с http:// или https://.',
+    l3VaultErrLinksMax:'Достигнут лимит 15 ссылок в Кладовой.',
+    l3VaultSpecFilesNote:'Опись файлов из Кладовой (сами файлы в этот документ не вложены — их необходимо передать исполнителю отдельно):',
+    l3VaultSpecLinksNote:'Ссылки из Кладовой:',
     l3ConceptDraftTitle:'Черновик обращения к Асе (сформирован локально)',
     l3ConceptDraftHint:'Ничего не отправляется автоматически. Просмотри текст, скопируй его и перейди на Portfo.ru по ссылке ниже, когда будешь готов.',
     l3ConceptCopy:'Скопировать черновик',
@@ -497,6 +534,38 @@ const words = {
     l3SpecOverridesLabel:'Question-specific rules:',
     l3SpecReviewMark:'needs review',
     l3SpecOpenSubLabel:'Clarify:',
+    l3VaultTab:'Pantry',
+    l3VaultTitle:'Project Pantry (optional)',
+    l3VaultSub:'Store files, tables, sketches, and reference links related to your idea. Their inventory will be included in the project brief.',
+    l3VaultWarn:'Security note: files and links are stored locally in your browser only and are never uploaded automatically. Local storage is not encrypted and does not guarantee absolute confidentiality. Do not store passwords, personal data, or trade secrets without proper protection. Clearing browser data or switching devices removes local files — keep your originals safe.',
+    l3VaultFilesHeading:'Project files',
+    l3VaultFilesHint:'You can select multiple files at once. Allowed: PDF, DOCX, XLSX, TXT, CSV, JPG, PNG. Up to 10 files, 10 MB each, 50 MB total.',
+    l3VaultPickFiles:'Choose files…',
+    l3VaultNoFiles:'No files added yet.',
+    l3VaultFileMissing:'File is missing from browser storage (browser data may have been cleared)',
+    l3VaultCommentPh:'Short note: what is this file?',
+    l3VaultDownload:'Download',
+    l3VaultDelete:'Delete',
+    l3VaultLinksHeading:'Reference links',
+    l3VaultLinksHint:'Up to 15 links (examples, spreadsheets, reference sites). Only http:// and https:// URLs are allowed.',
+    l3VaultLinkUrlPh:'https://example.com/...',
+    l3VaultLinkTitlePh:'Link title (optional)',
+    l3VaultLinkCommentPh:'Comment (optional)',
+    l3VaultAddLink:'Add link',
+    l3VaultNoLinks:'No links added yet.',
+    l3VaultGeneralHeading:'General note on materials',
+    l3VaultGeneralPh:'What should the developer know about these materials?',
+    l3VaultOpenLink:'Open Project Pantry (files & links)',
+    l3VaultErrIdb:'Local file storage (IndexedDB) is unavailable in this browser mode. The file was not saved — you can still add links and notes.',
+    l3VaultErrType:'Unsupported file type. Allowed: PDF, DOCX, XLSX, TXT, CSV, JPG, PNG.',
+    l3VaultErrSize:'File exceeds the 10 MB limit and was not saved.',
+    l3VaultErrTotal:'Total Pantry limit (50 MB) exceeded. File was not saved.',
+    l3VaultErrCount:'Maximum limit of 10 files reached.',
+    l3VaultErrSave:'Could not save file to local browser storage.',
+    l3VaultErrUrl:'Please enter a valid http:// or https:// URL.',
+    l3VaultErrLinksMax:'Maximum limit of 15 links reached.',
+    l3VaultSpecFilesNote:'Inventory of Pantry files (the files themselves are not embedded in this document and must be sent to the developer separately):',
+    l3VaultSpecLinksNote:'Reference links from Pantry:',
     l3ConceptDraftTitle:'Draft message to Asya (created locally)',
     l3ConceptDraftHint:'Nothing is sent automatically. Review the text, copy it, and open Portfo.ru via the link below whenever you are ready.',
     l3ConceptCopy:'Copy draft',
@@ -763,7 +832,7 @@ const blankRooms = () => ({
   result: { answers: {}, updatedAt: null },
   functionality: { answers: {}, updatedAt: null }
 });
-const interiorViews = ['setup','quick','content','mechanics','result','functionality','summary'];
+const interiorViews = ['setup','quick','content','mechanics','result','functionality','summary','vault'];
 const businessGoalCatalog = [
   { id:'free_to_paid_custom', label:['Дать бесплатную базовую версию, а затем предлагать платную настройку под клиента','Offer a free basic version, then paid customization for the client'] },
   { id:'attract_clients', label:['Привлечь новых клиентов и получить обращения','Attract new clients and receive inquiries'] },
@@ -1836,6 +1905,140 @@ function buildQuickConcept(record = state) {
   return { pillars, goalsList, confirmedPillars };
 }
 
+const VAULT_DB_NAME = 'portfo-city-vault-v1';
+const VAULT_STORE_NAME = 'files';
+let vaultError = '';
+
+function vaultOpenDB() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') { reject(new Error('idb_unavailable')); return; }
+    try {
+      const req = indexedDB.open(VAULT_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(VAULT_STORE_NAME)) db.createObjectStore(VAULT_STORE_NAME, { keyPath: 'id' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('idb_open_failed'));
+    } catch (e) { reject(e); }
+  });
+}
+async function vaultPutFile(id, blob, meta = {}) {
+  const db = await vaultOpenDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(VAULT_STORE_NAME, 'readwrite');
+    tx.objectStore(VAULT_STORE_NAME).put({ id, blob, name: meta.name || '', type: meta.type || '', size: meta.size || 0, savedAt: new Date().toISOString() });
+    tx.oncomplete = () => { db.close(); resolve(true); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('idb_write_failed')); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('idb_write_aborted')); };
+  });
+}
+async function vaultGetFile(id) {
+  const db = await vaultOpenDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(VAULT_STORE_NAME, 'readonly');
+    const req = tx.objectStore(VAULT_STORE_NAME).get(id);
+    req.onsuccess = () => { db.close(); resolve(req.result || null); };
+    req.onerror = () => { db.close(); reject(req.error || new Error('idb_read_failed')); };
+  });
+}
+async function vaultDeleteFile(id) {
+  const db = await vaultOpenDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(VAULT_STORE_NAME, 'readwrite');
+    tx.objectStore(VAULT_STORE_NAME).delete(id);
+    tx.oncomplete = () => { db.close(); resolve(true); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('idb_delete_failed')); };
+  });
+}
+async function vaultListIds() {
+  const db = await vaultOpenDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(VAULT_STORE_NAME, 'readonly');
+    const req = tx.objectStore(VAULT_STORE_NAME).getAllKeys();
+    req.onsuccess = () => { db.close(); resolve(new Set(req.result || [])); };
+    req.onerror = () => { db.close(); reject(req.error || new Error('idb_keys_failed')); };
+  });
+}
+async function vaultClearAll() {
+  try {
+    const db = await vaultOpenDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE_NAME, 'readwrite');
+      tx.objectStore(VAULT_STORE_NAME).clear();
+      tx.oncomplete = () => { db.close(); resolve(true); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error('idb_clear_failed')); };
+    });
+  } catch {}
+}
+async function reconcileVaultFiles() {
+  if (!state.vault?.files?.length) return;
+  try {
+    const ids = await vaultListIds();
+    let changed = false;
+    for (const f of state.vault.files) {
+      const exists = ids.has(f.id);
+      if (f.storedLocally !== exists) { f.storedLocally = exists; changed = true; }
+    }
+    if (changed) { save(); render(); }
+  } catch {
+    // IndexedDB unavailable: mark files as not verified locally without deleting metadata
+  }
+}
+function isSafeHttpUrl(raw) {
+  try {
+    const u = new URL(String(raw || '').trim());
+    return u.protocol === 'http:' || u.protocol === 'https:';
+  } catch { return false; }
+}
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+async function handleVaultFiles(fileList) {
+  const w = t();
+  vaultError = '';
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  const errors = [];
+  let added = 0;
+  for (const file of files) {
+    if (state.vault.files.length >= vaultLimits.maxFiles) { errors.push(`${file.name}: ${w.l3VaultErrCount}`); continue; }
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!vaultLimits.allowedExtensions.includes(ext)) { errors.push(`${file.name}: ${w.l3VaultErrType}`); continue; }
+    if (file.size > vaultLimits.maxFileBytes) { errors.push(`${file.name}: ${w.l3VaultErrSize}`); continue; }
+    const currentTotal = state.vault.files.reduce((sum, f) => sum + (f.size || 0), 0);
+    if (currentTotal + file.size > vaultLimits.maxTotalBytes) { errors.push(`${file.name}: ${w.l3VaultErrTotal}`); continue; }
+    const id = 'vf_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    try {
+      await vaultPutFile(id, file, { name: file.name, type: file.type, size: file.size });
+      state.vault.files.push({
+        id,
+        name: file.name.slice(0, 180),
+        type: (file.type || ext).slice(0, 80),
+        size: file.size,
+        comment: '',
+        storedLocally: true,
+        addedAt: new Date().toISOString()
+      });
+      if (!save()) {
+        await vaultDeleteFile(id).catch(() => {});
+        state.vault.files.pop();
+        errors.push(`${file.name}: ${w.l3VaultErrSave}`);
+      } else {
+        added++;
+      }
+    } catch (e) {
+      errors.push(`${file.name}: ${e?.message === 'idb_unavailable' ? w.l3VaultErrIdb : w.l3VaultErrSave}`);
+    }
+  }
+  vaultError = errors.join(' ');
+  if (added > 0) notice = w.saved;
+  render();
+}
+
 function collectSpecData(record = state) {
   const w = t();
   const concept = buildQuickConcept(record);
@@ -1929,15 +2132,28 @@ function collectSpecData(record = state) {
     if (entries.length) roomSections.push({ roomTitle: w.l3Rooms[rid], entries });
   }
 
-  // Materials & notes (deduplicated)
+  // Materials & notes (deduplicated) + Pantry inventory
   const materials = [];
   const matNote = (record.interior?.existingMaterialsNote || '').trim();
   const bpNote = (record.notes || '').trim();
+  const vaultNote = (record.vault?.generalComment || '').trim();
   if (matNote) materials.push(matNote);
   if (bpNote && bpNote !== matNote) materials.push(bpNote);
+  if (vaultNote && vaultNote !== matNote && vaultNote !== bpNote) materials.push(vaultNote);
+  const vaultFiles = (record.vault?.files || []).map(f => ({
+    name: f.name,
+    size: formatBytes(f.size),
+    comment: (f.comment || '').trim(),
+    storedLocally: Boolean(f.storedLocally)
+  }));
+  const vaultLinks = (record.vault?.links || []).filter(l => isSafeHttpUrl(l.url)).map(l => ({
+    title: (l.title || l.url).trim(),
+    url: l.url.trim(),
+    comment: (l.comment || '').trim()
+  }));
 
   const uniqueOpen = [...new Set([...openQuestions, ...w.l3ConceptOpenDefault])];
-  return { w, dateStr, passport, conceptItems, roomSections, materials, unconfirmedSuggestions, uniqueOpen };
+  return { w, dateStr, passport, conceptItems, roomSections, materials, vaultFiles, vaultLinks, unconfirmedSuggestions, uniqueOpen };
 }
 
 function buildProjectSpec(record = state, format = 'text') {
@@ -1953,7 +2169,10 @@ function buildProjectSpec(record = state, format = 'text') {
       ${d.conceptItems.length ? `<ul>${d.conceptItems.map(it => `<li><strong>${esc(it.title)}</strong>${it.status==='partial'?`<span class="spec-tag partial">${esc(w.l3ConceptStatusPartial)}</span>`:''}<br>${esc(it.value)}${it.openSub.length?`<br><span class="muted">${esc(w.l3SpecOpenSubLabel)} ${esc(it.openSub.join(', '))}</span>`:''}</li>`).join('')}</ul>`
         : `<p class="muted">${esc(w.l3QuickLiveEmpty)}</p>`}
       ${d.roomSections.length ? `<h4>${esc(w.l3SpecSec3)}</h4>${d.roomSections.map(rs => `<p style="margin:8px 0 4px"><strong>${esc(rs.roomTitle)}</strong></p><ul>${rs.entries.map(e => `<li><strong>${esc(e.title)}</strong>${e.status==='partial'?`<span class="spec-tag partial">${esc(w.l3ConceptStatusPartial)}</span>`:''}${e.needsReview?`<span class="spec-tag review">${esc(w.l3SpecReviewMark)}</span>`:''}${e.value?`<br>${esc(e.value)}`:''}${e.items.length?`<ul>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.overrides.length?`<br><span class="muted"><strong>${esc(w.l3SpecOverridesLabel)}</strong> ${esc(e.overrides.join('; '))}</span>`:''}</li>`).join('')}</ul>`).join('')}` : ''}
-      ${d.materials.length ? `<h4>${esc(w.l3SpecSec4)}</h4><ul>${d.materials.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+      ${(d.materials.length || d.vaultFiles.length || d.vaultLinks.length) ? `<h4>${esc(w.l3SpecSec4)}</h4>
+        ${d.materials.length ? `<ul>${d.materials.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+        ${d.vaultFiles.length ? `<p style="margin:6px 0 4px"><strong>${esc(w.l3VaultSpecFilesNote)}</strong></p><ul>${d.vaultFiles.map(f => `<li>${esc(f.name)} (${esc(f.size)})${f.comment ? ` — ${esc(f.comment)}` : ''}</li>`).join('')}</ul>` : ''}
+        ${d.vaultLinks.length ? `<p style="margin:6px 0 4px"><strong>${esc(w.l3VaultSpecLinksNote)}</strong></p><ul>${d.vaultLinks.map(l => `<li>${esc(l.title)}: ${esc(l.url)}${l.comment ? ` — ${esc(l.comment)}` : ''}</li>`).join('')}</ul>` : ''}` : ''}
       ${d.unconfirmedSuggestions.length ? `<h4>${esc(w.l3SpecUnconfirmedTitle)}</h4><ul>${d.unconfirmedSuggestions.map(u => `<li><strong>${esc(u.title)}</strong><span class="spec-tag suggested">${esc(w.l3ConceptStatusSuggested)}</span><br>${esc(u.value)}</li>`).join('')}</ul>` : ''}
       <h4>${esc(w.l3SpecSec5)}</h4>
       <ul>${d.uniqueOpen.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
@@ -1993,9 +2212,17 @@ function buildProjectSpec(record = state, format = 'text') {
     });
   }
 
-  if (d.materials.length) {
+  if (d.materials.length || d.vaultFiles.length || d.vaultLinks.length) {
     lines.push(h2(w.l3SpecSec4));
     d.materials.forEach(m => lines.push(`- ${m}`));
+    if (d.vaultFiles.length) {
+      lines.push(`\n${w.l3VaultSpecFilesNote}`);
+      d.vaultFiles.forEach(f => lines.push(`- ${f.name} (${f.size})${f.comment ? ` — ${f.comment}` : ''}`));
+    }
+    if (d.vaultLinks.length) {
+      lines.push(`\n${w.l3VaultSpecLinksNote}`);
+      d.vaultLinks.forEach(l => lines.push(`- ${l.title}: ${l.url}${l.comment ? ` — ${l.comment}` : ''}`));
+    }
   }
 
   if (d.unconfirmedSuggestions.length) {
@@ -2690,8 +2917,10 @@ function renderInterior() {
   let bodyHtml = '';
   if (view === 'setup') bodyHtml = renderSetupView(w);
   else if (view === 'quick') bodyHtml = renderQuickView(w, concept);
+  else if (view === 'vault') bodyHtml = renderVaultView(w);
   else if (roomIds.includes(view)) bodyHtml = renderRoomView(view, w);
   else bodyHtml = renderSummaryView(w, metrics, concept);
+  const vaultCount = (state.vault?.files?.length || 0) + (state.vault?.links?.length || 0);
 
   app.innerHTML = `${corruptedBanner()}<section class="interior">
     <div class="interior-head">
@@ -2722,6 +2951,10 @@ function renderInterior() {
       <button type="button" class="room-tab ${roomIds.includes(view)?'active':''}" data-action="toggleDetailedNav">
         <strong>⊞ ${esc(w.l3DetailedToggle)}</strong>
         <span class="room-badge ${metrics.ready>0?'progress':''}">${metrics.ready}/${metrics.total}</span>
+      </button>
+      <button type="button" class="room-tab ${view==='vault'?'active':''}" data-action="iView" data-id="vault">
+        <strong>▤ ${esc(w.l3VaultTab)}</strong>
+        <span class="room-badge ${vaultCount>0?'done':''}">${vaultCount}</span>
       </button>
     </nav>
     ${showRoomsNav ? `<div class="rooms-subnav">
@@ -2898,6 +3131,9 @@ function renderQuickView(w, concept) {
         ${ans.status==='suggested' && field?.room ? `<div class="panel-actions"><button type="button" class="secondary" data-action="confirmSuggested" data-room="${field.room}" data-key="${field.key}">${esc(w.l3ConfirmSuggested)}</button></div>`:''}
         ${ans.status==='partial' && ans.openSubQuestions?.length && field?.room ? `<div class="panel-actions"><button type="button" class="secondary" data-action="confirmPartialResolved" data-room="${field.room}" data-key="${field.key}">${esc(w.l3ConfirmPartial)}</button></div>`:''}
       </form>
+      ${qDef.id === 'materials' ? `<div class="panel-actions" style="margin-top:8px">
+        <button type="button" class="quiet" data-action="iView" data-id="vault">▤ ${esc(w.l3VaultOpenLink)}</button>
+      </div>` : ''}
       ${field?.room ? `<div class="status-pills">
         <button type="button" class="status-pill ${ans.status==='need_help'?'active':''}" data-action="qStatus" data-room="${field.room}" data-key="${field.key}" data-status="need_help">${esc(w.l3QuickDefer)}</button>
       </div>` : ''}
@@ -3039,6 +3275,75 @@ function renderRoomView(roomId, w) {
       ${stepIdx < qs.length - 1 ? `<button type="button" class="primary" data-action="saveAndNext" data-room="${roomId}" data-step="${stepIdx+1}">${esc(nextActionLabel)}</button>` :
         nextRoom ? `<button type="button" class="primary" data-action="saveAndView" data-id="${nextRoom}">${esc(nextActionLabel)}</button>` :
         `<button type="button" class="primary" data-action="saveAndView" data-id="summary">${esc(nextActionLabel)}</button>`}
+    </div>
+  </div>`;
+}
+
+function renderVaultView(w) {
+  const files = state.vault?.files || [];
+  const links = state.vault?.links || [];
+  const totalBytes = files.reduce((s, f) => s + (f.size || 0), 0);
+  const acceptAttr = vaultLimits.allowedExtensions.map(e => '.' + e).join(',');
+  return `<div>
+    <h2>▤ ${esc(w.l3VaultTitle)}</h2>
+    <p class="muted">${esc(w.l3VaultSub)}</p>
+    <div class="vault-warn">${esc(w.l3VaultWarn)}</div>
+    ${vaultError ? `<div class="vault-err" role="alert">${esc(vaultError)}</div>` : ''}
+
+    <div class="vault-box">
+      <h3>${esc(w.l3VaultFilesHeading)} (${files.length}/${vaultLimits.maxFiles} · ${esc(formatBytes(totalBytes))} / 50 MB)</h3>
+      <p class="muted" style="margin-bottom:8px">${esc(w.l3VaultFilesHint)}</p>
+      <label class="secondary" style="display:inline-block;padding:8px 13px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-weight:700;font-size:13.5px">
+        ${esc(w.l3VaultPickFiles)}
+        <input id="vault-file-input" type="file" multiple accept="${acceptAttr}" style="display:none">
+      </label>
+      ${files.length ? files.map(f => `<div class="vault-row">
+        <div style="flex:1 1 220px">
+          <strong>${esc(f.name)}</strong>
+          <div class="vault-meta">${esc(formatBytes(f.size))}${!f.storedLocally ? ` · <span style="color:#8a3520">${esc(w.l3VaultFileMissing)}</span>` : ''}</div>
+          <form class="override-row" data-form="vaultFileComment" data-id="${esc(f.id)}">
+            <input name="comment" value="${esc(f.comment || '')}" placeholder="${esc(w.l3VaultCommentPh)}" maxlength="200">
+            <button class="quiet">${esc(w.l3SaveAnswer)}</button>
+          </form>
+        </div>
+        <div class="panel-actions" style="margin-top:0">
+          ${f.storedLocally ? `<button type="button" class="secondary" style="padding:5px 10px;font-size:12.5px" data-action="vaultDownload" data-id="${esc(f.id)}">${esc(w.l3VaultDownload)}</button>` : ''}
+          <button type="button" class="quiet" style="padding:5px 10px;font-size:12.5px" data-action="vaultDeleteFile" data-id="${esc(f.id)}">${esc(w.l3VaultDelete)}</button>
+        </div>
+      </div>`).join('') : `<p class="muted" style="margin-top:10px">${esc(w.l3VaultNoFiles)}</p>`}
+    </div>
+
+    <div class="vault-box">
+      <h3>${esc(w.l3VaultLinksHeading)} (${links.length}/${vaultLimits.maxLinks})</h3>
+      <p class="muted" style="margin-bottom:8px">${esc(w.l3VaultLinksHint)}</p>
+      <form data-form="vaultAddLink" style="display:grid;gap:8px;margin-bottom:10px">
+        <input name="url" type="url" placeholder="${esc(w.l3VaultLinkUrlPh)}" maxlength="500" required>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <input name="title" placeholder="${esc(w.l3VaultLinkTitlePh)}" maxlength="120" style="flex:1 1 180px">
+          <input name="comment" placeholder="${esc(w.l3VaultLinkCommentPh)}" maxlength="200" style="flex:1 1 180px">
+          <button class="secondary">${esc(w.l3VaultAddLink)}</button>
+        </div>
+      </form>
+      ${links.length ? links.map(l => `<div class="vault-row">
+        <div style="flex:1 1 220px">
+          <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--accent)">${esc(l.title || l.url)} ↗</a>
+          ${l.comment ? `<div class="vault-meta">${esc(l.comment)}</div>` : ''}
+        </div>
+        <button type="button" class="quiet" style="padding:5px 10px;font-size:12.5px" data-action="vaultDeleteLink" data-id="${esc(l.id)}">${esc(w.l3VaultDelete)}</button>
+      </div>`).join('') : `<p class="muted">${esc(w.l3VaultNoLinks)}</p>`}
+    </div>
+
+    <div class="vault-box">
+      <h3>${esc(w.l3VaultGeneralHeading)}</h3>
+      <form data-form="vaultGeneralComment">
+        <textarea name="generalComment" maxlength="600" placeholder="${esc(w.l3VaultGeneralPh)}">${esc(state.vault?.generalComment || '')}</textarea>
+        <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div>
+      </form>
+    </div>
+
+    <div class="panel-actions">
+      <button type="button" class="secondary" data-action="iViewQuick">${esc(w.l3QuickTab)}</button>
+      <button type="button" class="primary" data-action="iView" data-id="summary">${esc(w.l3ConceptTab)} →</button>
     </div>
   </div>`;
 }
@@ -3462,6 +3767,7 @@ document.addEventListener('click', event=>{
         state.interior.activeView = id;
         if (roomIds.includes(id)) state.interior.activeRoom = id;
         if (id === 'summary') state.interior.completed = true;
+        if (id === 'vault') { vaultError = ''; reconcileVaultFiles(); }
         helpOpenKey = '';
         exampleOpenKey = '';
         save();
@@ -3905,10 +4211,55 @@ document.addEventListener('click', event=>{
         setTimeout(()=>URL.revokeObjectURL(url), 1000);
       }
       break;
+    case 'vaultDownload': {
+      vaultError = '';
+      const meta = state.vault.files.find(f => f.id === id);
+      if (meta) {
+        vaultGetFile(id).then(rec => {
+          if (!rec || !rec.blob) {
+            meta.storedLocally = false;
+            save();
+            vaultError = w.l3VaultFileMissing;
+            render();
+            return;
+          }
+          const safeBlob = new Blob([rec.blob], { type: 'application/octet-stream' });
+          const url = URL.createObjectURL(safeBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = meta.name || 'file';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }).catch(() => {
+          vaultError = w.l3VaultErrIdb;
+          render();
+        });
+      }
+      break;
+    }
+    case 'vaultDeleteFile': {
+      vaultError = '';
+      vaultDeleteFile(id).catch(() => {}).finally(() => {
+        state.vault.files = state.vault.files.filter(f => f.id !== id);
+        save();
+        notice = w.saved;
+        render();
+      });
+      break;
+    }
+    case 'vaultDeleteLink': {
+      vaultError = '';
+      state.vault.links = state.vault.links.filter(l => l.id !== id);
+      save();
+      notice = w.saved;
+      render();
+      break;
+    }
     case 'clearCorrupted':
       if (corruptedRaw !== null && confirm(w.clearCorruptedPrompt)) {
         corruptedRaw = null;
         saveError = '';
+        vaultClearAll();
         state = {...blank(), lang:state.lang, effects:state.effects, music:state.music};
         save();
         render();
@@ -3931,6 +4282,8 @@ document.addEventListener('click', event=>{
         notice='';
         shareVisible=false;
         inquiryVisible=false;
+        vaultError='';
+        vaultClearAll();
         save();
         render();
         window.scrollTo(0,0);
@@ -3945,7 +4298,46 @@ document.addEventListener('submit', event=>{
   if (!type) return;
   event.preventDefault();
   const fields=Object.fromEntries(new FormData(form));
-  if (type==='businessGoalCustom') {
+  if (type==='vaultFileComment') {
+    const f = state.vault.files.find(x => x.id === form.dataset.id);
+    if (f) {
+      f.comment = (fields.comment || '').trim().slice(0, 200);
+      save();
+      notice = t().saved;
+      render();
+    }
+    return;
+  } else if (type==='vaultAddLink') {
+    vaultError = '';
+    const rawUrl = (fields.url || '').trim();
+    if (state.vault.links.length >= vaultLimits.maxLinks) {
+      vaultError = t().l3VaultErrLinksMax;
+      render();
+      return;
+    }
+    if (!isSafeHttpUrl(rawUrl)) {
+      vaultError = t().l3VaultErrUrl;
+      render();
+      return;
+    }
+    state.vault.links.push({
+      id: 'vl_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      url: rawUrl.slice(0, 500),
+      title: (fields.title || '').trim().slice(0, 120),
+      comment: (fields.comment || '').trim().slice(0, 200),
+      addedAt: new Date().toISOString()
+    });
+    save();
+    notice = t().saved;
+    render();
+    return;
+  } else if (type==='vaultGeneralComment') {
+    state.vault.generalComment = (fields.generalComment || '').trim().slice(0, 600);
+    save();
+    notice = t().saved;
+    render();
+    return;
+  } else if (type==='businessGoalCustom') {
     state.interior.businessGoalCustom = (fields.custom || '').trim().slice(0, 240);
     notice = t().saved;
     save();
@@ -4055,6 +4447,13 @@ document.addEventListener('input', event=>{
   } else if (el.id === 'helper-draft-area') {
     helperState.draftText = el.value;
     persistHelperDraft();
+  }
+});
+document.addEventListener('change', event=>{
+  const el = event.target;
+  if (el.id === 'vault-file-input' && el.files?.length) {
+    handleVaultFiles(el.files);
+    el.value = '';
   }
 });
 window.addEventListener('beforeunload', () => {
