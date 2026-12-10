@@ -9,7 +9,61 @@
 <style>
 :root{--paper:#f6f2e7;--cream:#fffcf3;--ink:#293e33;--muted:#586b58;--green:#245645;--mint:#dde8ce;--orange:#db7047;--edge:#d8d9c8;--shadow:0 8px 24px #334a3520}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--green)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #aa472a;outline-offset:3px}button:disabled{opacity:.55;cursor:default}.top,footer,main{width:min(1340px,100%);margin:auto;padding-inline:clamp(16px,4vw,56px)}.top,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}.top{border-bottom:1px solid var(--edge)}footer{border-top:1px solid var(--edge);margin-top:32px;font-size:12px;color:var(--muted)}.brand{font-weight:850;letter-spacing:-1px;font-size:26px;text-decoration:none;white-space:nowrap}.brand span{color:var(--orange)}.brand small{font-size:10px;font-weight:750;letter-spacing:1.4px;margin-left:10px}.settings{display:flex;align-items:center;gap:8px}.settings button,.quiet{background:var(--cream);border:1px solid var(--edge);border-radius:8px;padding:8px 11px;font-size:13px}.settings button[aria-pressed=true]{background:var(--mint);border-color:#819777}.sound-group{display:flex;gap:5px}.title-row{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:25px 0 16px}.kicker{font-size:10px;font-weight:850;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}h1,h2,h3,p{margin-top:0}h1{font:normal clamp(38px,5.5vw,76px)/1 Georgia,serif;letter-spacing:-.055em;margin:6px 0 0}h2{font:normal clamp(25px,3vw,38px)/1.12 Georgia,serif;letter-spacing:-.035em;margin-bottom:10px}h3{font-size:16px;margin-bottom:8px}p{margin-bottom:12px}.muted{color:var(--muted);font-size:14px}.level{flex:none;border:1px solid #8b9d77;border-radius:40px;background:#e5ebd6;padding:7px 13px;font-size:12px;font-weight:800}.steps{list-style:none;margin:0 0 13px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.steps li{border:1px solid var(--edge);border-radius:10px;padding:7px 10px;font-size:12px;color:var(--muted);background:#ffffff40}.steps b{display:inline-grid;place-items:center;margin-right:5px;width:23px;height:23px;border-radius:50%;background:#e4e9d7;color:var(--green)}.steps .current{background:#e2ebd4;border-color:#9bac81;color:var(--ink);font-weight:780}.steps .done b{background:var(--green);color:white}.world{position:relative;overflow:hidden;isolation:isolate;background:#b4c99b;border:1px solid #a4b58c;border-radius:17px;box-shadow:var(--shadow);aspect-ratio:1000/470}.world>svg{display:block;width:100%;height:100%}.world-caption{position:absolute;top:14px;left:14px;padding:5px 10px;border-radius:6px;background:#fff9e9e9;font-size:10px;letter-spacing:1.4px;font-weight:850;pointer-events:none}.hotspot{position:absolute;z-index:3;transform:translate(-50%,-100%);background:var(--cream);border:1px solid #8a9d77;border-radius:9px;box-shadow:0 4px 10px #26453134;padding:6px 9px;font-size:clamp(10px,1.1vw,14px);font-weight:780;max-width:25%;text-align:center}.hotspot.target{background:#fff4cf;border:2px solid #b95d37;animation:cue 2s infinite}.hotspot.target::after{content:"";position:absolute;left:calc(50% - 6px);bottom:-7px;width:10px;height:10px;transform:rotate(45deg);border-right:2px solid #b95d37;border-bottom:2px solid #b95d37;background:#fff4cf}.world-label{position:absolute;transform:translateX(-50%);padding:3px 7px;border-radius:5px;background:#345341ee;color:#fff8e6;font-size:clamp(9px,1vw,13px);font-weight:750;text-align:center;max-width:24%;pointer-events:none;overflow-wrap:anywhere}.portrait{position:absolute;left:var(--x);top:var(--y);width:7.5%;max-width:78px;transform:translate(-50%,-85%);transition:left .27s ease,top .27s ease;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 2px #2a412f33)}.portrait svg{display:block;width:100%}.portrait.walk svg{animation:step .19s alternate 2}.visitor{filter:hue-rotate(40deg)}.world [data-home-state=open] .door{animation:open .45s ease-out;transform-origin:left;transform-box:fill-box}.world [data-home-state=open] .glow{animation:cue 2s ease 1}@keyframes cue{50%{box-shadow:0 0 0 7px #ffce7b66}}@keyframes step{to{transform:translateY(-6%) rotate(4deg)}}@keyframes open{from{transform:scaleX(.14)}}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 15px}.directions{display:flex;gap:5px;flex:none}.directions button{width:38px;height:35px;padding:0}.dialog,.blueprint{border:1px solid var(--edge);background:var(--cream);border-radius:15px;padding:clamp(14px,2.3vw,24px);box-shadow:0 4px 14px #334a350a}.dialog:empty{display:none}.dialog .kicker{color:#925033}.panel-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:14px}.primary,.secondary{display:inline-block;text-decoration:none;font-weight:760;border-radius:9px;padding:10px 15px}.primary{background:var(--green);color:#fff;border:1px solid var(--green)}.primary:hover{background:#32715a}.secondary{border:1px solid #9aaa8f;background:#f2f4e8;color:var(--green)}label.field{display:block;font-size:14px;font-weight:740;margin-top:12px}input,textarea,select{width:100%;padding:10px 12px;border:1px solid #9baa94;border-radius:8px;background:white;margin-top:5px;font-weight:400}textarea{min-height:84px;resize:vertical}.inline-form{max-width:700px}.opening{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,60px);align-items:center;margin:45px 0 15px}.opening h1{margin-bottom:16px}.opening .world{aspect-ratio:1.25}.opening .world svg{width:100%;height:100%;object-fit:cover}.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.avatar{border:1px solid #b7c2a6;background:#fffaf0;border-radius:13px;padding:8px 4px 10px;font-weight:750;font-size:12px;min-width:0}.avatar:hover{background:#e5edda;border-color:#7c9472}.avatar svg{display:block;width:100%;height:72px;margin:auto}.board-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:16px;margin:12px 0}.cards,.slots{display:grid;grid-template-columns:1fr 1fr;gap:7px}.card,.slot{border:1px solid #bdc7ad;border-radius:9px;background:#f3f5e8;padding:8px;text-align:left;font-size:13px;min-height:50px;overflow-wrap:anywhere}.card.selected{border:2px solid #27634a;background:#dbeacb;padding:7px}.slot{background:#f9f5e9;border-style:dashed}.slot.filled{background:#e7edda;border-style:solid}.slot.active{outline:2px solid #318365}.slot.blocked{outline:2px solid #b95134}.slot.passed{background:#d8edc7}.slot b{margin-right:5px;color:#5a7252}.visitor-line{background:#e8eedb;border-radius:9px;padding:9px 12px;font-size:14px}.feedback{padding:9px 12px;border-left:3px solid #557d58;background:#e8eedb;font-size:14px;margin-top:12px}.feedback.error{border-color:#ad5236;background:#f6e4d5}.blueprint{max-width:940px;margin:20px auto}.blueprint h1{margin-bottom:16px;overflow-wrap:anywhere}.blueprint .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.sheet{background:#edf0df;border-radius:10px;padding:13px;overflow-wrap:anywhere}.sheet p:last-child{margin-bottom:0}.route-list{padding-left:22px;margin-bottom:0}.share{margin-top:12px;padding:10px;border-radius:9px;background:#f2f4e8}.share input{font-size:13px}.notice{min-height:20px;font-size:13px;margin:8px 0 0}.blueprint .footnote{margin-top:12px}.art-label{font:700 15px system-ui,sans-serif}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:720px){.brand small{display:none}.top{padding-block:11px}.settings button{font-size:11px;padding:6px}.title-row{margin-top:15px}.steps li{padding:5px;font-size:10px}.steps b{display:block;margin:0 0 3px;width:18px;height:18px}.opening{grid-template-columns:1fr;margin:18px 0 8px;gap:15px}.opening .world{aspect-ratio:2.15;order:2}.world{aspect-ratio:1000/590}.hotspot{font-size:9px;padding:4px;max-width:32%}.world-caption{top:6px;left:6px;font-size:8px}.board-grid,.blueprint .grid{grid-template-columns:1fr}.controls .muted{font-size:11px}.directions button{width:32px;height:32px}.avatar svg{height:60px}footer{align-items:start}.level{font-size:10px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .window-sign{position:absolute;transform:translateX(-50%);max-width:18%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fbefcc;color:#594b36;border:1px solid #a68d60;border-radius:4px;padding:1px 5px;font-size:clamp(8px,1vw,12px);pointer-events:none}
-@media(max-width:720px){.hotspot[data-action=neighbor]{max-width:18%}.hotspot[data-action=home]{max-width:25%}.world-label{max-width:19%;max-height:11%;overflow:hidden}}
+.interior{max-width:980px;margin:20px auto;border:1px solid var(--edge);background:var(--cream);border-radius:15px;padding:clamp(14px,2.3vw,26px);box-shadow:0 4px 14px #334a350a}
+.interior-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.interior-context{background:#edf0df;border-radius:10px;padding:10px 13px;font-size:13px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.house-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.room-tab{border:1px solid #bdc7ad;background:#f4f6ea;border-radius:11px;padding:9px 8px;text-align:left;font-size:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.room-tab:hover{background:#e7eedc;border-color:#7f9674}
+.room-tab.active{background:#dce9cf;border:2px solid var(--green);padding:8px 7px}
+.room-tab strong{font-size:13px;line-height:1.2}
+.room-badge{display:inline-block;font-size:10px;font-weight:750;padding:2px 6px;border-radius:20px;background:#e4e9d7;color:var(--muted);width:fit-content}
+.room-badge.done{background:#cfe5c3;color:#1e4a38}
+.room-badge.progress{background:#f7e9c2;color:#6c5019}
+.room-badge.open{background:#f6dfd2;color:#8e3c22}
+.metrics-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.metric{background:#f2f4e8;border:1px solid var(--edge);border-radius:10px;padding:9px 12px;font-size:13px}
+.metric-track{height:7px;background:#dde2cf;border-radius:99px;overflow:hidden;margin-top:6px}
+.metric-fill{height:100%;background:var(--green);border-radius:99px;transition:width .2s}
+.metric-fill.ready{background:#528258}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:9px;margin:10px 0 14px}
+.choice-card{border:1px solid #bdc7ad;background:#f9f8f0;border-radius:11px;padding:10px 11px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.choice-card:hover{background:#edf2e2;border-color:#7f9674}
+.choice-card.selected{border:2px solid var(--green);background:#dfecd4;padding:9px 10px}
+.choice-card strong{font-size:14px}
+.choice-card span{font-size:12px;color:var(--muted);line-height:1.35}
+.q-dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.q-dot{border:1px solid #bdc7ad;background:#f4f6ea;border-radius:8px;padding:5px 9px;font-size:12px}
+.q-dot.active{background:var(--green);color:#fff;border-color:var(--green)}
+.q-dot.answered{background:#d7eac8;border-color:#7e9f76}
+.q-dot.unresolved{background:#f7e4d6;border-color:#c68567}
+.q-dot.na{opacity:.65;text-decoration:line-through}
+.q-card{background:#f9f7ee;border:1px solid #cfd6be;border-radius:12px;padding:16px;margin-bottom:14px}
+.q-card h3{font-size:18px;margin-bottom:6px}
+.review-tag{display:inline-block;background:#f6dfd2;color:#8e3c22;border:1px solid #d79c82;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+.suggested-tag{display:inline-block;background:#f7e9c2;color:#6c5019;border:1px solid #cfb26d;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+.help-bar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.help-box{background:#eef3e2;border-left:3px solid #557d58;border-radius:6px;padding:10px 12px;font-size:13px;margin:8px 0}
+.status-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--edge)}
+.status-pill{border:1px solid #b8c2a8;background:#fffcf3;border-radius:20px;padding:5px 10px;font-size:12px}
+.status-pill.active{background:#dce9cf;border-color:var(--green);font-weight:750}
+.list-editor{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.list-item{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border:1px solid #c9d1bc;border-radius:9px;padding:8px 10px}
+.list-item-main{flex:1 1 220px;min-width:0}
+.list-item-tag{font-size:11px;color:var(--muted);display:block}
+.list-item-actions{display:flex;gap:4px;flex:none}
+.list-item-actions button{padding:4px 8px;font-size:12px}
+.list-add{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;align-items:end}
+.list-add input,.list-add select{margin-top:0;flex:1 1 200px}
+.pantry-preview{border:1px dashed #9baa94;background:#f4f5e9;border-radius:12px;padding:13px;margin-top:14px}
+.consistency-box{background:#f9ece2;border:1px solid #d5a38b;border-radius:11px;padding:13px;margin:14px 0}
+.consistency-box ul{margin:6px 0 0;padding-left:20px}
+.visitor-preview{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.vp-step{background:#edf0df;border-radius:10px;padding:11px 13px;font-size:13px}
+.vp-step strong{display:block;margin-bottom:4px;color:var(--green)}
+.vp-missing{color:#8e3c22;font-style:italic}
+.invite-card{background:#e7eedc;border:1px solid #9bac81;border-radius:12px;padding:14px 16px;margin:16px 0}
+@media(max-width:720px){.hotspot[data-action=neighbor]{max-width:18%}.hotspot[data-action=home]{max-width:25%}.world-label{max-width:19%;max-height:11%;overflow:hidden}.house-nav{grid-template-columns:repeat(2,1fr)}.metrics-bar,.visitor-preview{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -62,7 +116,75 @@ const words = {
     corruptedWarning:'Обнаружено повреждённое сохранение проекта. Исходные данные не удалены и не перезаписаны. Сначала скачай резервную копию данных для восстановления.',
     downloadCorrupted:'Скачать исходные данные',
     clearCorrupted:'Очистить повреждённые данные',
-    clearCorruptedPrompt:'Удалить повреждённые данные из браузера? Убедись, что ты уже скачал(а) резервную копию.'
+    clearCorruptedPrompt:'Удалить повреждённые данные из браузера? Убедись, что ты уже скачал(а) резервную копию.',
+    l3InviteTitle:'Обустрой дом изнутри',
+    l3InviteText:'У твоего проекта уже есть дом, своё отличие и маршрут посетителя. Теперь давай решим, что будет внутри, как всё будет работать и какую пользу получит посетитель.',
+    l3Start:'Обустрой дом изнутри',
+    l3Continue:'Продолжить обустройство дома',
+    l3Title:'Обустройство дома изнутри',
+    l3BackBlueprint:'К чертежу',
+    l3Setup:'Основа дома',
+    l3Summary:'Сводка дома',
+    l3Rooms:{ content:'Содержание', mechanics:'Механика', result:'Результат', functionality:'Функциональность' },
+    l3RoomSub:{
+      content:'Что будет находиться внутри твоего продукта',
+      mechanics:'Как посетитель будет действовать и что ответит продукт',
+      result:'Какую пользу и итог получит посетитель',
+      functionality:'Что продукт должен уметь в первой версии и позже'
+    },
+    l3RoomStatus:{ empty:'Ещё не обустроена', progress:'В процессе', done:'Проработана', open:'Остались вопросы' },
+    l3ProgressPass:'Прогресс прохождения',
+    l3ProgressReady:'Проработанность требований',
+    l3TypeHeading:'1. Какой цифровой продукт ты хочешь создать?',
+    l3TypeHint:'Выбор необязателен — он просто подстроит вопросы в комнатах под твою идею. Если сомневаешься, выбери «Пока не определился».',
+    l3TypeCustom:'Опиши свой тип продукта',
+    l3ImplHeading:'2. В каком виде продукт может существовать?',
+    l3ImplHint:'Не нужно знать технические термины. Если не уверен(а), выбери «Пока не знаю, нужна помощь исполнителя» — мы вернёмся к этому позже.',
+    l3ImplCustom:'Опиши свой формат реализации',
+    l3ToRooms:'Перейти в комнату 1 · Содержание →',
+    l3SwitchTypeConfirm:'В комнатах уже есть сохранённые ответы. При смене типа продукта старые ответы НЕ удалятся, но часть из них будет отмечена как «требует пересмотра». Сменить тип продукта?',
+    l3ReviewTag:'Требует пересмотра',
+    l3SuggestedTag:'Предложенный пример — подтверди, чтобы он стал твоим требованием',
+    l3ConfirmSuggested:'Подтвердить как своё требование',
+    l3SaveAnswer:'Сохранить ответ',
+    l3ShowExample:'Покажи пример',
+    l3HelpExplain:'Помоги разобраться',
+    l3UseExample:'Взять за основу',
+    l3StatusUnsure:'Пока не знаю',
+    l3StatusHelp:'Нужна помощь исполнителя',
+    l3StatusNA:'Не относится к моему проекту',
+    l3StatusLater:'Вернуться позже',
+    l3RestoreNA:'Вернуть вопрос в работу',
+    l3PrevQ:'← Предыдущий вопрос',
+    l3NextQ:'Следующий вопрос →',
+    l3NextRoom:'Перейти в следующую комнату →',
+    l3ToSummary:'Открыть сводку дома →',
+    l3AddItem:'Добавить',
+    l3ItemPlaceholder:'Введите название элемента...',
+    l3GroupNone:'Без группы',
+    l3EditItem:'Изменить',
+    l3DeleteItem:'Удалить',
+    l3LinkWarn:'На этот элемент ссылаются ответы в других вопросах. Связанные записи НЕ удалятся, но будут помечены «Требует пересмотра». Продолжить?',
+    l3PantryTitle:'Кладовая проекта',
+    l3PantryNote:'Кладовая проекта — скоро здесь можно будет хранить документы, изображения и другие материалы твоего проекта. Сейчас ты можешь описать, какие материалы у тебя уже есть.',
+    l3ExistingLabel:'Что у тебя уже есть? (тексты, таблицы, интервью, примеры, ссылки)',
+    l3ExistingPlaceholder:'Например: таблица этапов работы, список частых вопросов клиентов, 3 интервью',
+    l3ConsistencyTitle:'На что стоит обратить внимание (проверка целостности)',
+    l3ConsistencyOk:'Очевидных пробелов и противоречий между комнатами не обнаружено.',
+    l3VisitorTitle:'Пригласи первого посетителя (текстовая проверка сценария)',
+    l3VisitorSub:'Это не работающий прототип, а проверка сценария на основе твоих подтверждённых ответов. Недостающие или требующие пересмотра шаги честно отмечены — мы ничего не придумываем за тебя.',
+    l3VisitorMissing:'Требуется уточнить — вернись в комнату, чтобы описать этот шаг.',
+    l3VisitorReview:'Требуется пересмотреть после недавних изменений — вернись в комнату для подтверждения.',
+    l3VisitorSteps:['1. С чего начинает','2. Что видит','3. Какие действия выполняет','4. Как продукт реагирует','5. Что получает в результате','6. Следующий шаг'],
+    l3SummaryWorked:'Проработано и подтверждено',
+    l3SummaryOpen:'Остались открытые вопросы',
+    l3SummaryHelp:'Требуется помощь исполнителя',
+    l3StageNote:'Игровой этап обустройства можно завершить с открытыми вопросами — они не считаются решёнными и попадут в будущий проект технического задания.',
+    l3FinalText:'Твой проект обрёл форму! Теперь ты можешь сохранить его для себя или передать Асе, чтобы обсудить, как воплотить твою идею в жизнь.',
+    l3FinalSub:'Сейчас ты можешь скачать текущий чертёж и написать Асе. Функция подготовки полного технического задания с ответами всех комнат сейчас находится в разработке.',
+    l3Yes:'Да', l3No:'Нет',
+    l3KnownContext:'Уже известно с уровней 1–2',
+    l3GoFix:'Уточнить'
   },
   en: {
     city:'City of Ideas', edition:'PORTFO · PLAYABLE DISTRICT 01', level:'Level',
@@ -108,7 +230,75 @@ const words = {
     corruptedWarning:'Corrupted saved project data was detected. The original data has not been deleted or overwritten. Download a backup copy first for recovery.',
     downloadCorrupted:'Download raw data',
     clearCorrupted:'Clear corrupted data',
-    clearCorruptedPrompt:'Delete the corrupted data from this browser? Make sure you have already downloaded a backup copy.'
+    clearCorruptedPrompt:'Delete the corrupted data from this browser? Make sure you have already downloaded a backup copy.',
+    l3InviteTitle:'Furnish the house inside',
+    l3InviteText:'Your project already has a house, its difference, and a visitor route. Now let’s decide what goes inside, how it works, and what value the visitor gets.',
+    l3Start:'Furnish the house inside',
+    l3Continue:'Continue furnishing the house',
+    l3Title:'Furnishing the house inside',
+    l3BackBlueprint:'To blueprint',
+    l3Setup:'House foundation',
+    l3Summary:'House summary',
+    l3Rooms:{ content:'Content', mechanics:'Mechanics', result:'Result', functionality:'Functionality' },
+    l3RoomSub:{
+      content:'What will be inside your digital product',
+      mechanics:'How the visitor interacts and how the product responds',
+      result:'What value and outcome the visitor receives',
+      functionality:'What the product should do in v1 and later'
+    },
+    l3RoomStatus:{ empty:'Not started', progress:'In progress', done:'Worked through', open:'Open questions' },
+    l3ProgressPass:'Walkthrough progress',
+    l3ProgressReady:'Requirements readiness',
+    l3TypeHeading:'1. What kind of digital product do you want to create?',
+    l3TypeHint:'Optional — it simply adapts room questions to your idea. If unsure, pick “Not sure yet”.',
+    l3TypeCustom:'Describe your product type',
+    l3ImplHeading:'2. How could this product be delivered?',
+    l3ImplHint:'No technical jargon required. If unsure, pick “Not sure yet, need developer’s help”.',
+    l3ImplCustom:'Describe your delivery format',
+    l3ToRooms:'Go to Room 1 · Content →',
+    l3SwitchTypeConfirm:'You already have saved answers in the rooms. Switching product type will NOT delete them, but some answers will be marked “Needs review”. Switch product type?',
+    l3ReviewTag:'Needs review',
+    l3SuggestedTag:'Suggested example — confirm to make it your requirement',
+    l3ConfirmSuggested:'Confirm as my requirement',
+    l3SaveAnswer:'Save answer',
+    l3ShowExample:'Show example',
+    l3HelpExplain:'Help me understand',
+    l3UseExample:'Use as starting point',
+    l3StatusUnsure:'Not sure yet',
+    l3StatusHelp:'Need developer’s help',
+    l3StatusNA:'Not applicable to my project',
+    l3StatusLater:'Return later',
+    l3RestoreNA:'Restore question',
+    l3PrevQ:'← Previous question',
+    l3NextQ:'Next question →',
+    l3NextRoom:'Go to next room →',
+    l3ToSummary:'Open house summary →',
+    l3AddItem:'Add',
+    l3ItemPlaceholder:'Enter item title...',
+    l3GroupNone:'No group',
+    l3EditItem:'Edit',
+    l3DeleteItem:'Delete',
+    l3LinkWarn:'Other answers reference this item. Linked records will NOT be deleted, but will be marked “Needs review”. Continue?',
+    l3PantryTitle:'Project Pantry',
+    l3PantryNote:'Project Pantry — soon you will be able to store documents, images, and other project materials here. For now you can note what materials you already have.',
+    l3ExistingLabel:'What do you already have? (texts, tables, interviews, examples, links)',
+    l3ExistingPlaceholder:'For example: process steps table, list of common delays, 3 user interviews',
+    l3ConsistencyTitle:'Points to double-check (consistency check)',
+    l3ConsistencyOk:'No obvious gaps or contradictions found between rooms.',
+    l3VisitorTitle:'Invite the first visitor (text scenario check)',
+    l3VisitorSub:'This is a text scenario check rather than a working prototype, based only on your confirmed answers. Missing steps or items needing review are honestly marked.',
+    l3VisitorMissing:'Needs clarification — return to the room to describe this step.',
+    l3VisitorReview:'Needs review after recent changes — return to the room to confirm.',
+    l3VisitorSteps:['1. Starting point','2. What they see','3. Actions they take','4. How the product responds','5. Result they get','6. Next step'],
+    l3SummaryWorked:'Confirmed requirements',
+    l3SummaryOpen:'Open questions',
+    l3SummaryHelp:'Needs developer’s help',
+    l3StageNote:'You can finish this game stage with open questions — they stay marked as unresolved and will be included in the upcoming draft specification.',
+    l3FinalText:'Your project has taken shape! Now you can keep it for yourself or share it with Asya to discuss bringing your idea to life.',
+    l3FinalSub:'Right now you can download your current blueprint or write to Asya. Full technical specification export with all room answers is currently in development.',
+    l3Yes:'Yes', l3No:'No',
+    l3KnownContext:'Already known from Levels 1–2',
+    l3GoFix:'Clarify'
   }
 };
 
@@ -286,10 +476,13 @@ const blankRooms = () => ({
   result: { answers: {}, updatedAt: null },
   functionality: { answers: {}, updatedAt: null }
 });
+const interiorViews = ['setup','content','mechanics','result','functionality','summary'];
 const blankInterior = () => ({
   started: false,
   completed: false,
   activeRoom: 'content',
+  activeView: 'setup',
+  activeStep: { content: 0, mechanics: 0, result: 0, functionality: 0 },
   existingMaterialsNote: '',
   rooms: blankRooms()
 });
@@ -317,14 +510,29 @@ const blank = () => ({
   vault: blankVault(),
   publicProfile: blankPublicProfile()
 });
+const sanitizeItem = raw => {
+  if (!raw || typeof raw !== 'object' || typeof raw.text !== 'string') return null;
+  return {
+    id: typeof raw.id === 'string' && raw.id ? raw.id : 'el_' + Math.random().toString(36).slice(2, 9),
+    text: raw.text,
+    groupId: typeof raw.groupId === 'string' ? raw.groupId : '',
+    meta: typeof raw.meta === 'string' ? raw.meta : ''
+  };
+};
 const sanitizeAnswer = raw => {
   if (!raw || typeof raw !== 'object') return null;
   const status = answerStatuses.includes(raw.status) ? raw.status : 'unanswered';
   const source = raw.source === 'game' ? 'game' : 'user';
+  const items = Array.isArray(raw.items) ? raw.items.map(sanitizeItem).filter(Boolean) : [];
+  const linkedTo = Array.isArray(raw.linkedTo) ? raw.linkedTo.filter(x => typeof x === 'string' && x) : [];
   return {
     value: typeof raw.value === 'string' ? raw.value : '',
+    items,
     status,
     source,
+    needsReview: Boolean(raw.needsReview),
+    reviewReason: typeof raw.reviewReason === 'string' ? raw.reviewReason : '',
+    linkedTo,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null
   };
 };
@@ -410,10 +618,18 @@ const migrateState = raw => {
   saved.implementationFormat = implementationFormats.includes(saved.implementationFormat) ? saved.implementationFormat : '';
   saved.implementationFormatCustom = typeof saved.implementationFormatCustom === 'string' ? saved.implementationFormatCustom : '';
   const rawInt = raw.interior && typeof raw.interior === 'object' ? raw.interior : {};
+  const rawSteps = rawInt.activeStep && typeof rawInt.activeStep === 'object' ? rawInt.activeStep : {};
   saved.interior = {
     started: Boolean(rawInt.started),
     completed: Boolean(rawInt.completed),
     activeRoom: roomIds.includes(rawInt.activeRoom) ? rawInt.activeRoom : 'content',
+    activeView: interiorViews.includes(rawInt.activeView) ? rawInt.activeView : 'setup',
+    activeStep: {
+      content: Number.isInteger(rawSteps.content) && rawSteps.content >= 0 ? rawSteps.content : 0,
+      mechanics: Number.isInteger(rawSteps.mechanics) && rawSteps.mechanics >= 0 ? rawSteps.mechanics : 0,
+      result: Number.isInteger(rawSteps.result) && rawSteps.result >= 0 ? rawSteps.result : 0,
+      functionality: Number.isInteger(rawSteps.functionality) && rawSteps.functionality >= 0 ? rawSteps.functionality : 0
+    },
     existingMaterialsNote: typeof rawInt.existingMaterialsNote === 'string' ? rawInt.existingMaterialsNote : '',
     rooms: sanitizeRooms(rawInt.rooms)
   };
@@ -503,21 +719,26 @@ const countAnsweredInterior = (record = state) => {
   for (const id of roomIds) {
     const answers = record.interior?.rooms?.[id]?.answers || {};
     for (const a of Object.values(answers)) {
-      if (a && (a.value?.trim() || ['user_answer','confirmed','unsure','need_help','not_applicable'].includes(a.status))) count++;
+      if (a && (a.value?.trim() || (a.items && a.items.length > 0) || ['user_answer','confirmed','unsure','need_help','not_applicable'].includes(a.status))) count++;
     }
   }
   return count;
 };
-const setRoomAnswer = (roomId, questionKey, value = '', status = 'user_answer', source = 'user') => {
+const setRoomAnswer = (roomId, questionKey, value = '', status = 'user_answer', source = 'user', extra = {}) => {
   if (!roomIds.includes(roomId) || typeof questionKey !== 'string' || !questionKey) return false;
   const safeStatus = answerStatuses.includes(status) ? status : 'unanswered';
   const safeSource = source === 'game' ? 'game' : 'user';
+  const prev = state.interior.rooms[roomId].answers[questionKey] || {};
   const now = new Date().toISOString();
   state.interior.started = true;
   state.interior.rooms[roomId].answers[questionKey] = {
-    value: typeof value === 'string' ? value.trim() : '',
+    value: typeof value === 'string' ? value.trim() : (prev.value || ''),
+    items: Array.isArray(extra.items) ? extra.items : (Array.isArray(prev.items) ? prev.items : []),
     status: safeStatus,
     source: safeSource,
+    needsReview: extra.needsReview !== undefined ? Boolean(extra.needsReview) : false,
+    reviewReason: extra.reviewReason !== undefined ? String(extra.reviewReason) : '',
+    linkedTo: Array.isArray(extra.linkedTo) ? extra.linkedTo : (Array.isArray(prev.linkedTo) ? prev.linkedTo : []),
     updatedAt: now
   };
   state.interior.rooms[roomId].updatedAt = now;
@@ -529,19 +750,35 @@ const changeProductType = (nextType, { confirmed = false, customValue = '' } = {
   if (state.productType && state.productType !== nextType && answeredCount > 0 && !confirmed) {
     return { changed: false, requiresConfirmation: true, answeredCount };
   }
+  const prevType = state.productType;
   state.productType = nextType;
   state.productTypeCustom = nextType === 'other' && typeof customValue === 'string' ? customValue.trim() : '';
+  if (prevType && prevType !== nextType && answeredCount > 0) {
+    for (const rid of roomIds) {
+      const validKeys = new Set(getRoomQuestions(rid, nextType, state, true).map(q => q.key));
+      const answers = state.interior.rooms[rid].answers;
+      for (const [k, ans] of Object.entries(answers)) {
+        if (!ans) continue;
+        if (!validKeys.has(k) || !['audience','problem','existing_materials','missing_materials','entry_point','v1_must','nice_to_have','future_ideas','mobile_a11y','privacy_limits','special_wishes'].includes(k)) {
+          ans.needsReview = true;
+          ans.reviewReason = 'type_changed';
+        }
+      }
+    }
+    state.interior.activeStep = { content: 0, mechanics: 0, result: 0, functionality: 0 };
+  }
   save();
   return { changed: true, requiresConfirmation: false, answeredCount };
 };
 const getUnresolvedQuestions = (record = state) => {
   const unresolved = [];
   for (const id of roomIds) {
+    const activeKeys = new Set(getRoomQuestions(id, record.productType, record).map(q => q.key));
     const answers = record.interior?.rooms?.[id]?.answers || {};
     for (const [key, item] of Object.entries(answers)) {
-      if (!item) continue;
-      if (['unanswered','unsure','need_help'].includes(item.status) || (item.status === 'suggested' && item.source === 'game')) {
-        unresolved.push({ room: id, key, status: item.status, value: item.value || '' });
+      if (!item || !activeKeys.has(key)) continue;
+      if (['unanswered','unsure','need_help'].includes(item.status) || (item.status === 'suggested' && item.source === 'game') || item.needsReview) {
+        unresolved.push({ room: id, key, status: item.status, needsReview: Boolean(item.needsReview), value: item.value || '' });
       }
     }
   }
@@ -574,6 +811,614 @@ const buildProjectExportSchema = (record = state) => ({
   },
   publicProfile: record.publicProfile
 });
+
+const productCatalog = [
+  { id:'site', label:['Сайт','Website'], desc:['Несколько страниц о проекте, услугах или компании','Several pages about a project, services, or company'] },
+  { id:'landing', label:['Лендинг','Landing page'], desc:['Одна страница, чтобы понятно представить предложение и позвать к действию','One focused page to present an offer and invite action'] },
+  { id:'checklist', label:['Интерактивный чек-лист','Interactive checklist'], desc:['Пошаговая проверка по пунктам с выводами и подсказками','Step-by-step check with findings and guidance'] },
+  { id:'quiz', label:['Тест или опрос','Quiz or survey'], desc:['Серия вопросов с подсчётом результата или подбором варианта','A set of questions with scoring or matching'] },
+  { id:'calculator', label:['Калькулятор','Calculator'], desc:['Посетитель вводит параметры и сразу получает расчёт','Visitor enters inputs and gets a calculation'] },
+  { id:'catalog', label:['Каталог','Catalog'], desc:['Список товаров, услуг или материалов с поиском и карточками','List of items or services with search and cards'] },
+  { id:'game', label:['Игра','Game'], desc:['Интерактивный сценарий с правилами, задачами и прохождением','Interactive scenario with rules, goals, and play'] },
+  { id:'app', label:['Приложение','Web application'], desc:['Рабочий инструмент для регулярных задач посетителя','A working tool for recurring tasks'] },
+  { id:'other', label:['Другой продукт','Other product'], desc:['Свой формат, который не подходит под варианты выше','Your own format outside the options above'] },
+  { id:'undecided', label:['Пока не определился','Not sure yet'], desc:['Ничего страшного — зададим нейтральные вопросы, чтобы разобраться','No problem — we will ask neutral questions to help clarify'] }
+];
+const implCatalog = [
+  { id:'standalone_page', label:['Самостоятельная веб-страница','Standalone web page'], desc:['Открывается по своей ссылке как отдельный инструмент','Opens at its own link as a standalone tool'] },
+  { id:'site_section', label:['Раздел существующего сайта','Section of an existing site'], desc:['Встраивается в сайт, который у вас уже есть','Embedded into a website you already have'] },
+  { id:'multipage_site', label:['Многостраничный сайт','Multi-page website'], desc:['Несколько связанных разделов с меню','Several linked sections with navigation'] },
+  { id:'web_app', label:['Веб-приложение','Web app'], desc:['Работает в браузере как программа на телефоне и компьютере','Works in a browser like an app on phone and desktop'] },
+  { id:'other', label:['Другой формат','Other format'], desc:['Свой вариант реализации','Your own delivery format'] },
+  { id:'undecided', label:['Пока не знаю, нужна помощь исполнителя','Not sure yet, need developer’s help'], desc:['Обсудим подходящий вариант вместе с Асей','We will choose the best option together with Asya'] }
+];
+
+const qDef = (key, title, explain, example, opts = {}) => ({ key, title, explain, example, kind: opts.kind || 'text', ...opts });
+
+function getRoomQuestions(roomId, type, record = state, includeConditional = false) {
+  const pt = productTypes.includes(type) ? type : 'undecided';
+  const commonContentStart = [
+    qDef('audience',
+      ['Для кого создаётся продукт и в какой ситуации человек его открывает?', 'Who is this product for and when do they open it?'],
+      ['Опиши простыми словами, кто твой главный посетитель и что у него происходит в момент обращения.', 'Describe your main visitor in plain words and what situation brings them here.'],
+      ['Руководитель небольшой компании или специалист, которому нужно быстро разобраться в текущей задаче.', 'A small business owner or specialist who needs quick clarity on a task.']
+    )
+  ];
+  const commonContentEnd = [
+    qDef('missing_materials',
+      ['Какие материалы ещё предстоит подготовить?', 'What materials still need to be prepared?'],
+      ['Отметь, чего пока не хватает: текстов, примеров, списков, фотографий или формулировок.', 'Note what is still missing: texts, examples, lists, photos, or wording.'],
+      ['Нужно дописать короткие пояснения к 5 пунктам и собрать 2–3 живых примера.', 'Need short explanations for 5 items and 2–3 real examples.']
+    )
+  ];
+  const commonFunc = [
+    qDef('v1_must',
+      ['Что обязательно должно работать уже в первой версии?', 'What must work in the very first version?'],
+      ['Перечисли только самое главное, без чего продукт не принесёт пользы. Необязательно сразу включать сложные функции.', 'List only the essentials without which the product cannot help. Avoid adding heavy features unless needed.'],
+      ['Понятный стартовый экран, удобное прохождение и наглядный итоговый результат.', 'Clear start screen, smooth flow, and a clear final result.'],
+      { kind:'list' }
+    ),
+    qDef('nice_to_have',
+      ['Что было бы приятно добавить, но не критично для запуска?', 'What would be nice to have, though not critical for launch?'],
+      ['Полезные улучшения, которые можно сделать, если позволит бюджет и время.', 'Useful improvements that can be added if time and budget allow.'],
+      ['Возможность сохранить промежуточный результат или переключить язык.', 'Option to save progress or switch language.']
+    ),
+    qDef('future_ideas',
+      ['Идеи на будущее (после первой версии)', 'Ideas for the future (after v1)'],
+      ['То, что пригодится позже, когда продукт уже заработает на реальных посетителях.', 'Things to consider later once real visitors use the product.'],
+      ['История прохождений, расширенная аналитика для владельца или новые сценарии.', 'History of sessions, owner analytics, or extra scenarios.']
+    ),
+    qDef('mobile_a11y',
+      ['Удобство на телефоне и требования к доступности', 'Mobile experience and accessibility needs'],
+      ['Будут ли люди чаще заходить с телефона или с компьютера? Нужен ли крупный шрифт или особый контраст?', 'Will people mostly visit on phones or desktops? Are large text or high contrast important?'],
+      ['Основная часть посетителей откроет страницу с телефона — кнопки и текст должны легко читаться без масштабирования.', 'Most visitors will use a phone — buttons and text should be easy to read without zooming.']
+    ),
+    qDef('privacy_limits',
+      ['Конфиденциальность, безопасность и ограничения', 'Privacy, security, and constraints'],
+      ['Будут ли вводиться чувствительные данные? Нужно ли хранить всё только в браузере пользователя? Есть ли ограничения?', 'Will sensitive data be entered? Should everything stay in the user’s browser? Any constraints?'],
+      ['Посетитель не должен вводить персональные данные без необходимости; результаты не отправляются третьим лицам.', 'Visitors should not enter personal data unless needed; results are not sent to third parties.']
+    ),
+    qDef('special_wishes',
+      ['Особые пожелания к внешнему виду или работе продукта', 'Special wishes for look, feel, or behavior'],
+      ['Любые важные детали, которые не вошли в предыдущие вопросы.', 'Any important details not covered above.'],
+      ['Спокойные цвета, минимум лишних отвлекающих элементов, понятный дружелюбный тон.', 'Calm colors, minimal distractions, clear friendly tone.']
+    )
+  ];
+
+  let list = [];
+  if (roomId === 'content') {
+    if (pt === 'checklist') {
+      list = [
+        ...commonContentStart,
+        qDef('checklist_groups',
+          ['Этапы или группы вопросов чек-листа', 'Checklist stages or question groups'],
+          ['Разбей проверку на понятные этапы или смысловые блоки. Порядок можно менять стрелками.', 'Split the check into clear stages or topic groups. You can reorder them anytime.'],
+          ['Этап 1: Подготовка и приём данных; Этап 2: Проверка и согласование; Этап 3: Передача в итоговый отдел.', 'Stage 1: Intake; Stage 2: Review and approval; Stage 3: Final handoff.'],
+          { kind:'list' }
+        ),
+        qDef('checklist_questions',
+          ['Конкретные вопросы чек-листа', 'Specific checklist questions'],
+          ['Добавь вопросы, на которые ответит посетитель. Каждый вопрос можно привязать к группе из предыдущего шага.', 'Add the questions visitors will answer. Each question can be linked to a group from the previous step.'],
+          ['Есть ли единый ответственный за проверку комплектности на этом этапе?', 'Is there one clear owner checking completeness at this stage?'],
+          { kind:'list', linkSource:{ room:'content', key:'checklist_groups' } }
+        ),
+        qDef('question_hints',
+          ['Какие пояснения или подсказки нужны рядом с вопросами?', 'What hints or clarifications are needed next to questions?'],
+          ['Короткие примеры или расшифровки, чтобы человек не сомневался, что именно имеется в виду.', 'Short examples so visitors know exactly what a question means.'],
+          ['Короткая подсказка под сложными пунктами: «Учитываются и бумажные, и электронные копии».', 'Short hint under tricky items explaining what counts.']
+        ),
+        ...commonContentEnd
+      ];
+    } else if (pt === 'landing') {
+      list = [
+        ...commonContentStart,
+        qDef('hero_promise',
+          ['Главное обещание первого экрана', 'Main first-screen promise'],
+          ['Что человек должен понять за первые 5 секунд? С учётом отличия, которое ты уже указал(а) на 1-м уровне.', 'What should a visitor grasp in the first 5 seconds, building on the difference from Level 1?'],
+          ['Заголовок с главной пользой, 1–2 строки пояснения и понятная кнопка действия.', 'Headline with core value, 1–2 lines of context, and a clear action button.']
+        ),
+        qDef('landing_blocks',
+          ['Последовательность информационных блоков страницы', 'Order of page sections'],
+          ['Собери структуру страницы сверху вниз. Блоки можно добавлять, менять и переставлять.', 'Build the page structure top to bottom. You can add, edit, and reorder sections.'],
+          ['Первый экран → Проблема → Как мы решаем → Примеры работ → Частые вопросы → Как связаться.', 'Hero → Problem → Solution → Examples → FAQ → Contact.'],
+          { kind:'list' }
+        ),
+        qDef('proof_examples',
+          ['Примеры работ, доказательства и факты', 'Examples, proof, and facts'],
+          ['Что поможет посетителю убедиться, что предложению можно доверять (кейсы, фото, отзывы, этапы работы)?', 'What helps visitors trust the offer (cases, photos, testimonials, process steps)?'],
+          ['3 коротких примера решённых задач с описанием «было / стало».', '3 short before/after examples of completed work.']
+        ),
+        ...commonContentEnd
+      ];
+    } else if (pt === 'calculator') {
+      list = [
+        ...commonContentStart,
+        qDef('calc_inputs',
+          ['Какие исходные данные вводит посетитель?', 'What inputs does the visitor enter?'],
+          ['Добавь параметры, которые влияют на расчёт (с единицами измерения).', 'Add parameters that affect the calculation (with units).'],
+          ['Количество заказов в месяц, среднее время выполнения, число сотрудников.', 'Monthly volume, average processing time, team size.'],
+          { kind:'list' }
+        ),
+        qDef('calc_outputs',
+          ['Какие итоговые показатели нужно рассчитать?', 'What output metrics should be calculated?'],
+          ['Что именно должен увидеть человек после расчёта?', 'What exact figures should appear after calculation?'],
+          ['Ориентировочная экономия часов в месяц и доля проблемных случаев.', 'Estimated hours saved per month and share of delayed cases.'],
+          { kind:'list' }
+        ),
+        ...commonContentEnd
+      ];
+    } else if (pt === 'catalog') {
+      list = [
+        ...commonContentStart,
+        qDef('catalog_categories',
+          ['Категории или разделы каталога', 'Catalog categories or sections'],
+          ['На какие группы удобно разделить позиции, чтобы человек быстро нашёл нужное?', 'How should items be grouped so visitors find what they need quickly?'],
+          ['Основные услуги, готовые наборы, индивидуальные решения.', 'Core services, ready bundles, custom solutions.'],
+          { kind:'list' }
+        ),
+        qDef('catalog_card_fields',
+          ['Что должно быть в карточке каждого элемента?', 'What fields belong on each item card?'],
+          ['Перечисли название, фото, характеристики, ориентир по условиям — только то, что реально нужно.', 'List title, photo, specs, terms — only what is truly needed.'],
+          ['Название, короткое описание, 3 главные характеристики, фото, кнопка «Уточнить детали».', 'Title, short description, 3 key specs, photo, “Ask details” button.'],
+          { kind:'list' }
+        ),
+        ...commonContentEnd
+      ];
+    } else if (pt === 'quiz') {
+      list = [
+        ...commonContentStart,
+        qDef('quiz_topics',
+          ['Темы или блоки вопросов теста/опроса', 'Quiz/survey topics or blocks'],
+          ['Какие темы охватывают вопросы? Можно менять порядок.', 'Which topics do questions cover? Order can be changed.'],
+          ['Текущая ситуация, главные трудности, предпочтительный формат.', 'Current situation, main pain points, preferred format.'],
+          { kind:'list' }
+        ),
+        qDef('quiz_questions',
+          ['Основные вопросы теста или опроса', 'Main quiz or survey questions'],
+          ['Сформулируй вопросы или набросай их черновик. Можно привязать к темам.', 'Write questions or drafts. You can link them to topics.'],
+          ['Как часто вы сталкиваетесь с этой задачей в течение недели?', 'How often do you face this task during a week?'],
+          { kind:'list', linkSource:{ room:'content', key:'quiz_topics' } }
+        ),
+        ...commonContentEnd
+      ];
+    } else if (pt === 'game') {
+      list = [
+        ...commonContentStart,
+        qDef('game_world',
+          ['Идея, сюжет или атмосфера игры', 'Game idea, story, or atmosphere'],
+          ['Где происходит действие и какую роль получает игрок?', 'Where does it take place and what role does the player take?'],
+          ['Уютный квартал мастеров, где игрок развивает свою мастерскую.', 'A cozy craft district where the player grows their workshop.']
+        ),
+        qDef('game_elements',
+          ['Уровни, задания или игровые элементы', 'Levels, challenges, or game elements'],
+          ['Перечисли основные шаги, уровни или испытания, которые проходит игрок.', 'List the main stages, levels, or challenges the player goes through.'],
+          ['Выбор героя → Знакомство с задачей → Сборка решения → Итоговая награда.', 'Pick character → Learn challenge → Build solution → Final reward.'],
+          { kind:'list' }
+        ),
+        ...commonContentEnd
+      ];
+    } else if (pt === 'site') {
+      list = [
+        ...commonContentStart,
+        qDef('site_sections',
+          ['Основные разделы и страницы сайта', 'Main website sections and pages'],
+          ['Перечисли страницы, которые действительно нужны посетителю.', 'List pages the visitor genuinely needs.'],
+          ['Главная, О проекте, Услуги, Примеры работ, Контакты.', 'Home, About, Services, Case studies, Contacts.'],
+          { kind:'list' }
+        ),
+        qDef('site_key_info',
+          ['Ключевая информация, которую посетитель должен быстро найти', 'Key information visitors must find quickly'],
+          ['На какие главные вопросы должен отвечать сайт?', 'What main questions must the website answer?'],
+          ['Чем вы полезны, кому это подходит, как вы работаете и как связаться.', 'How you help, who it is for, how you work, and how to reach you.']
+        ),
+        ...commonContentEnd
+      ];
+    } else if (pt === 'app') {
+      list = [
+        ...commonContentStart,
+        qDef('app_screens',
+          ['Основные экраны или рабочие разделы приложения', 'Main app screens or workspaces'],
+          ['Из каких главных экранов состоит работа пользователя?', 'What main screens make up the user’s workflow?'],
+          ['Список задач, карточка одной задачи, экран итогового отчёта.', 'Task list, single task card, summary report screen.'],
+          { kind:'list' }
+        ),
+        qDef('app_data',
+          ['С какими данными работает пользователь внутри?', 'What data does the user work with inside?'],
+          ['Опиши простыми словами: записи, карточки, расписания, заметки.', 'Describe in plain words: entries, cards, schedules, notes.'],
+          ['Записи по проектам: название, дата, статус и короткий комментарий.', 'Project entries: title, date, status, and short note.']
+        ),
+        ...commonContentEnd
+      ];
+    } else {
+      list = [
+        ...commonContentStart,
+        qDef('problem',
+          ['Какую конкретную проблему решает продукт?', 'What specific problem does the product solve?'],
+          ['Что сейчас неудобно, долго или непонятно человеку — и как продукт это упростит?', 'What is currently slow, unclear, or frustrating — and how will this help?'],
+          ['Помогает быстро сориентироваться без долгих поисков и звонков.', 'Helps get oriented quickly without long searches or calls.']
+        ),
+        qDef('core_blocks',
+          ['Что посетитель должен увидеть или узнать внутри?', 'What should the visitor see or learn inside?'],
+          ['Перечисли ключевые разделы, темы или элементы содержания.', 'List key sections, topics, or content elements.'],
+          ['Краткое объяснение сути, пошаговый разбор и полезные примеры.', 'Brief overview, step-by-step walkthrough, and helpful examples.'],
+          { kind:'list' }
+        ),
+        ...commonContentEnd
+      ];
+    }
+  } else if (roomId === 'mechanics') {
+    const startQ = qDef('entry_point',
+      ['С чего начинается взаимодействие посетителя с продуктом?', 'How does the visitor’s interaction begin?'],
+      ['Что человек видит и нажимает в самый первый момент?', 'What does the visitor see and click first?'],
+      ['Короткий вводный экран с объяснением пользы и одной понятной кнопкой «Начать».', 'Short intro screen explaining value and one clear “Start” button.']
+    );
+    if (pt === 'checklist') {
+      list = [
+        startQ,
+        qDef('answer_options',
+          ['Какие варианты ответов есть на вопросы чек-листа?', 'What answer options do checklist questions have?'],
+          ['Например: «Да / Нет / Не знаю», шкала частоты («Всегда / Иногда / Никогда») или выбор причины. Связано с вопросами из комнаты «Содержание».', 'For example: “Yes / No / Not sure”, frequency scale, or choosing a reason. Linked to questions from Content.'],
+          ['Да, всё работает чётко / Бывают задержки / Часто теряется / Не знаю.', 'Yes, works smoothly / Occasional delays / Often gets stuck / Not sure.']
+        ),
+        qDef('processing_rules',
+          ['Как обрабатываются ответы (простыми словами)?', 'How are answers processed (in plain words)?'],
+          ['Не нужно писать формулы — опиши логику своими словами или отметь «Нужна помощь исполнителя».', 'No need for formulas — describe the logic in plain words or mark “Need developer’s help”.'],
+          ['Ответы «Бывают задержки» и «Часто теряется» подсвечивают соответствующий этап как проблемный.', '“Occasional delays” and “Often gets stuck” highlight that stage as a bottleneck.']
+        ),
+        qDef('branching_rules',
+          ['Все идут по одному списку или есть переходы в зависимости от ответов?', 'Does everyone follow one list, or do answers change the next questions?'],
+          ['Например, если на каком-то этапе нет бумажных документов — часть вопросов можно пропускать.', 'For example, skipping questions that do not apply based on an earlier answer.'],
+          ['Основной список общий, но если выбран ответ «Не используем этот этап», его подвопросы пропускаются.', 'Main list is shared, but selecting “We do not use this stage” skips its sub-questions.']
+        ),
+        qDef('problem_detection',
+          ['Как определяются проблемные участки?', 'How are problem areas identified?'],
+          ['По какому признаку продукт поймёт, где именно возникает сбой или задержка?', 'What signal tells the product where the bottleneck or issue is?'],
+          ['Если в группе отмечено 2 и более проблемных пункта, группа попадает в верх итогового списка.', 'If a group has 2+ flagged items, it appears at the top of the summary.']
+        )
+      ];
+    } else if (pt === 'landing') {
+      list = [
+        startQ,
+        qDef('target_actions',
+          ['Какие целевые действия может сделать посетитель на странице?', 'What target actions can visitors take on the page?'],
+          ['Например: перейти к примерам, открыть контакты, скопировать или отправить обращение. Не добавляй лишнего.', 'For example: view examples, open contacts, or send an inquiry. Keep only what fits.'],
+          ['Изучить примеры работ и нажать «Написать автору» для письменного обсуждения.', 'Review examples and click “Write to author” for a written discussion.']
+        ),
+        qDef('need_form',
+          ['Нужна ли на странице форма обращения или заявки?', 'Does the page need a contact or inquiry form?'],
+          ['Если достаточно прямой ссылки на почту или мессенджер — смело выбирай «Нет».', 'If a direct email or messenger link is enough, feel free to choose “No”.'],
+          ['Да / Нет', 'Yes / No'],
+          { kind:'yesno' }
+        ),
+        qDef('form_fields_destination',
+          ['Какие поля нужны в форме и куда должны приходить данные?', 'Which fields are needed in the form and where should submissions go?'],
+          ['Укажи только реально нужные поля и способ получения (почта, мессенджер, уведомление).', 'List only necessary fields and where submissions should be delivered.'],
+          ['Имя, удобный способ связи и короткое описание задачи; отправка на рабочую почту.', 'Name, preferred contact, short task note; delivered to work email.'],
+          { conditionalOn:{ room:'mechanics', key:'need_form', equals:'yes' } }
+        ),
+        qDef('after_action',
+          ['Что происходит сразу после действия посетителя?', 'What happens right after the visitor acts?'],
+          ['Например, появляется подтверждение на экране и ориентир, когда ждать ответ.', 'For example, an on-screen confirmation and when to expect a reply.'],
+          ['Показывается понятное сообщение «Заявка принята, отвечу письменно в течение рабочего дня».', 'Shows a clear confirmation message with expected reply window.']
+        )
+      ];
+    } else if (pt === 'calculator') {
+      list = [
+        startQ,
+        qDef('calc_logic',
+          ['Как вычисляется результат (формула или описание простыми словами)?', 'How is the result calculated (formula or plain description)?'],
+          ['Можно описать логику словами или приложить пример расчёта позже.', 'You can describe the logic in words or add a sample calculation later.'],
+          ['Количество случаев умножается на среднюю задержку в часах; дополнительно показывается итог за месяц.', 'Cases multiplied by average delay hours, plus monthly total.']
+        ),
+        qDef('calc_recalc',
+          ['Когда обновляется расчёт и нужны ли ограничения значений?', 'When does it recalculate and are input limits needed?'],
+          ['Сразу при вводе чисел или по кнопке «Рассчитать»? Есть ли минимальные/максимальные значения?', 'Instantly as numbers change or on a “Calculate” button? Any min/max limits?'],
+          ['Пересчёт по кнопке или сразу при изменении, запрет отрицательных чисел.', 'Recalculate live or on click, disallow negative numbers.']
+        )
+      ];
+    } else if (pt === 'game') {
+      list = [
+        startQ,
+        qDef('game_rules',
+          ['Какие действия выполняет игрок и по каким правилам?', 'What actions does the player take and by what rules?'],
+          ['Что игрок нажимает, выбирает или перемещает, и как игра реагирует?', 'What does the player click, choose, or move, and how does the game react?'],
+          ['Игрок выбирает карточки действий и проверяет, дойдёт ли персонаж до цели.', 'Player picks action cards and tests whether the character reaches the goal.']
+        ),
+        qDef('game_finish',
+          ['Условия прохождения и завершения игры', 'Win, progress, and completion conditions'],
+          ['Когда раунд считается пройденным и что происходит при ошибке?', 'When is a round completed and what happens on a mistake?'],
+          ['При ошибке игра даёт мягкую подсказку без штрафа; при успехе открывается следующий этап.', 'On a mistake, a gentle hint appears with no penalty; on success, the next stage unlocks.']
+        )
+      ];
+    } else if (pt === 'quiz') {
+      list = [
+        startQ,
+        qDef('answer_options',
+          ['Как посетитель отвечает на вопросы?', 'How does the visitor answer questions?'],
+          ['Один вариант, несколько вариантов, шкала или короткий текст?', 'Single choice, multiple choice, scale, or short text?'],
+          ['Один из 4 вариантов на каждом экране + кнопка «Назад».', 'Single choice of 4 options per screen plus a “Back” button.']
+        ),
+        qDef('processing_rules',
+          ['Как ответы превращаются в итог теста?', 'How do answers turn into the quiz result?'],
+          ['Подсчёт баллов, определение типа или подбор рекомендаций — опиши простыми словами.', 'Score sum, profile matching, or tailored advice — describe in plain words.'],
+          ['Каждому варианту присваивается группа; в итоге показывается преобладающая группа.', 'Each option maps to a category; the leading category is shown at the end.']
+        )
+      ];
+    } else if (pt === 'catalog') {
+      list = [
+        startQ,
+        qDef('catalog_search',
+          ['Как посетитель ищет и отбирает нужные позиции?', 'How do visitors search and filter items?'],
+          ['Нужен ли поиск по названию, фильтры по характеристикам, сортировка?', 'Do they need keyword search, attribute filters, or sorting?'],
+          ['Фильтр по категории и простой поиск по названию.', 'Category filter and simple title search.']
+        ),
+        qDef('catalog_action',
+          ['Что посетитель делает с выбранной карточкой?', 'What does the visitor do with a chosen item?'],
+          ['Просто изучает, сравнивает, сохраняет в список или отправляет вопрос?', 'Just reads, compares, bookmarks, or asks about it?'],
+          ['Открывает подробности и при желании копирует название в обращение.', 'Opens details and optionally copies the item title into an inquiry.']
+        )
+      ];
+    } else {
+      list = [
+        startQ,
+        qDef('visitor_actions',
+          ['Какие действия выполняет посетитель шаг за шагом?', 'What actions does the visitor take step by step?'],
+          ['Опиши 2–4 главных действия простыми словами.', 'Describe 2–4 main actions in plain words.'],
+          ['Выбирает свою ситуацию, заполняет пару полей и нажимает «Показать результат».', 'Picks their situation, fills a few fields, and clicks “Show result”.']
+        ),
+        qDef('processing_rules',
+          ['Как продукт реагирует на действия и обрабатывает данные?', 'How does the product react and process inputs?'],
+          ['Что меняется на экране после каждого действия? Если не уверен(а), отметь «Нужна помощь исполнителя».', 'What changes after each action? If unsure, mark “Need developer’s help”.'],
+          ['Сразу показывает подходящий блок информации и подсказывает следующий шаг.', 'Immediately shows the matching info block and suggests the next step.']
+        )
+      ];
+    }
+  } else if (roomId === 'result') {
+    list = [
+      qDef('result_view',
+        [pt === 'landing' ? 'Что посетитель должен понять или решить после просмотра?' : 'Какой итоговый результат получает посетитель?',
+         pt === 'landing' ? 'What should the visitor understand or decide after viewing?' : 'What final result does the visitor receive?'],
+        ['Опиши конкретный итог: список проблемных мест, расчёт, подобранный вариант или ясное понимание услуги.', 'Describe the concrete outcome: bottleneck list, calculation, matched option, or clear understanding.'],
+        [pt === 'checklist' ? 'Наглядный список этапов с пометкой, где чаще всего задерживаются документы.' : 'Понятный итог на одном экране без лишней воды.',
+         pt === 'checklist' ? 'Clear list of stages highlighting where delays happen most often.' : 'Clear one-screen summary without fluff.']
+      ),
+      qDef('visitor_benefit',
+        ['Какую практическую пользу получает посетитель?', 'What practical value does the visitor get?'],
+        ['Что станет проще, понятнее или быстрее для человека после использования продукта?', 'What becomes clearer, easier, or faster for the visitor afterward?'],
+        ['Понимает, с какой конкретной проблемы начать наводить порядок.', 'Knows which specific issue to address first.']
+      ),
+      qDef('need_recommendations',
+        ['Нужны ли персональные рекомендации или выводы по итогам?', 'Are personalized recommendations or takeaways needed?'],
+        ['Если рекомендации не нужны — выбери «Нет», и лишний вопрос не появится.', 'If not needed, choose “No” and the follow-up question stays hidden.'],
+        ['Да / Нет', 'Yes / No'],
+        { kind:'yesno' }
+      ),
+      qDef('recommendations_logic',
+        ['На основе чего подбираются рекомендации?', 'How are recommendations selected?'],
+        ['Опиши простыми словами, к каким ответам или результатам привязаны конкретные советы.', 'Describe in plain words which answers or outcomes trigger which advice.'],
+        ['Для каждого проблемного этапа показывается 1–2 конкретных совета, что проверить в первую очередь.', 'Each flagged stage displays 1–2 concrete tips on what to check first.'],
+        { conditionalOn:{ room:'result', key:'need_recommendations', equals:'yes' } }
+      ),
+      qDef('result_export',
+        ['Нужно ли сохранять, скачивать или распечатывать результат?', 'Should visitors be able to save, download, or print the result?'],
+        ['Необязательно — если достаточно просмотра на экране, так и укажи.', 'Optional — if viewing on screen is enough, just say so.'],
+        ['Достаточно просмотра на экране, но удобно иметь кнопку «Скачать краткий итог».', 'On-screen view is enough, with an optional “Download brief summary” button.']
+      ),
+      qDef('next_step',
+        ['Какой следующий шаг предлагается посетителю?', 'What next step is offered to the visitor?'],
+        ['Что человек может сделать дальше (пройти снова, обсудить с командой, написать автору или просто закрыть страницу)?', 'What can they do next (try again, share with team, contact author, or simply finish)?'],
+        ['Пройти проверку повторно или написать автору для разбора ситуации.', 'Run the check again or write to the author to discuss the findings.']
+      )
+    ];
+  } else if (roomId === 'functionality') {
+    list = commonFunc;
+  }
+
+  if (includeConditional) return list;
+  return list.filter(q => {
+    if (!q.conditionalOn) return true;
+    const ref = record.interior?.rooms?.[q.conditionalOn.room]?.answers?.[q.conditionalOn.key];
+    return ref && ref.value === q.conditionalOn.equals && ['user_answer','confirmed'].includes(ref.status);
+  });
+}
+
+function isConfirmedAnswer(ans) {
+  if (!ans) return false;
+  if (ans.status === 'not_applicable') return true;
+  if (!['user_answer','confirmed'].includes(ans.status)) return false;
+  return Boolean(ans.value?.trim() || (ans.items && ans.items.length > 0));
+}
+function isTouchedAnswer(ans) {
+  if (!ans) return false;
+  if (ans.status === 'unanswered') return Boolean(ans.value?.trim() || (ans.items && ans.items.length > 0));
+  return true;
+}
+function getRoomStatus(roomId, record = state) {
+  const qs = getRoomQuestions(roomId, record.productType, record);
+  const answers = record.interior?.rooms?.[roomId]?.answers || {};
+  let touched = 0, confirmed = 0, openCount = 0;
+  for (const q of qs) {
+    const a = answers[q.key];
+    if (isTouchedAnswer(a)) touched++;
+    if (isConfirmedAnswer(a)) confirmed++;
+    if (a && (['unsure','need_help'].includes(a.status) || a.status === 'suggested' || a.needsReview)) openCount++;
+  }
+  if (touched === 0) return 'empty';
+  if (openCount > 0) return 'open';
+  if (confirmed === qs.length && qs.length > 0) return 'done';
+  return 'progress';
+}
+function getInteriorMetrics(record = state) {
+  let total = 0, passed = 0, ready = 0, openCount = 0, helpCount = 0;
+  for (const rid of roomIds) {
+    const qs = getRoomQuestions(rid, record.productType, record);
+    const answers = record.interior?.rooms?.[rid]?.answers || {};
+    for (const q of qs) {
+      total++;
+      const a = answers[q.key];
+      if (isTouchedAnswer(a)) passed++;
+      if (isConfirmedAnswer(a) && !a.needsReview) ready++;
+      if (!a || ['unanswered','unsure','need_help','suggested'].includes(a.status) || a.needsReview) openCount++;
+      if (a && a.status === 'need_help') helpCount++;
+    }
+  }
+  return {
+    total, passed, ready, openCount, helpCount,
+    passPct: total ? Math.round((passed / total) * 100) : 0,
+    readyPct: total ? Math.round((ready / total) * 100) : 0
+  };
+}
+const dependencyMap = {
+  'content:checklist_groups': ['content:checklist_questions','mechanics:answer_options','mechanics:processing_rules','mechanics:problem_detection','result:result_view','result:recommendations_logic'],
+  'content:checklist_questions': ['mechanics:answer_options','mechanics:processing_rules','mechanics:problem_detection','result:result_view','result:recommendations_logic'],
+  'mechanics:answer_options': ['mechanics:processing_rules','mechanics:problem_detection','result:result_view','result:recommendations_logic'],
+  'mechanics:processing_rules': ['result:result_view','result:recommendations_logic'],
+  'mechanics:problem_detection': ['result:result_view','result:recommendations_logic'],
+  'result:result_view': ['result:recommendations_logic'],
+  'content:quiz_topics': ['content:quiz_questions','mechanics:answer_options','mechanics:processing_rules','result:result_view','result:recommendations_logic'],
+  'content:quiz_questions': ['mechanics:answer_options','mechanics:processing_rules','result:result_view','result:recommendations_logic'],
+  'content:calc_inputs': ['mechanics:calc_logic','result:result_view','result:recommendations_logic'],
+  'mechanics:calc_logic': ['result:result_view','result:recommendations_logic'],
+  'content:landing_blocks': ['mechanics:target_actions','mechanics:after_action']
+};
+function getDownstreamRefs(sourceRoom, sourceKey, record = state) {
+  const targets = dependencyMap[`${sourceRoom}:${sourceKey}`] || [];
+  const refs = [];
+  for (const tKey of targets) {
+    const [rid, k] = tKey.split(':');
+    const ans = record.interior?.rooms?.[rid]?.answers?.[k];
+    if (ans && isTouchedAnswer(ans) && ans.status !== 'not_applicable') refs.push({ room: rid, key: k });
+  }
+  return refs;
+}
+function hasLinkedReferences(sourceRoom, sourceKey, itemId, record = state) {
+  const refs = [];
+  const seen = new Set();
+  for (const rid of roomIds) {
+    const answers = record.interior?.rooms?.[rid]?.answers || {};
+    for (const [k, ans] of Object.entries(answers)) {
+      if (!ans || (rid === sourceRoom && k === sourceKey)) continue;
+      const itemHit = itemId && (ans.items || []).some(it => it.groupId === itemId);
+      const linkHit = itemId && (ans.linkedTo || []).includes(itemId);
+      if (itemHit || linkHit) {
+        const sig = `${rid}:${k}`;
+        if (!seen.has(sig)) { seen.add(sig); refs.push({ room: rid, key: k }); }
+      }
+    }
+  }
+  for (const dRef of getDownstreamRefs(sourceRoom, sourceKey, record)) {
+    const sig = `${dRef.room}:${dRef.key}`;
+    if (!seen.has(sig)) { seen.add(sig); refs.push(dRef); }
+  }
+  return refs;
+}
+function markLinkedForReview(refs, reason = 'linked_changed') {
+  for (const ref of refs) {
+    const ans = state.interior.rooms[ref.room]?.answers?.[ref.key];
+    if (ans) {
+      ans.needsReview = true;
+      ans.reviewReason = reason;
+    }
+  }
+}
+function checkConsistency(record = state) {
+  const issues = [];
+  const r = record.interior.rooms;
+  const pt = record.productType;
+  const isRu = state.lang !== 'en';
+  const hasConf = (rm, k) => isConfirmedAnswer(r[rm]?.answers?.[k]) && r[rm]?.answers?.[k]?.status !== 'not_applicable';
+
+  if (pt === 'checklist' || pt === 'quiz') {
+    const qKey = pt === 'checklist' ? 'checklist_questions' : 'quiz_questions';
+    if (hasConf('content', qKey) && !hasConf('mechanics', 'answer_options')) {
+      issues.push({
+        room:'mechanics', key:'answer_options',
+        text: isRu ? 'Вопросы уже добавлены, но варианты ответов на них пока не определены.' : 'Questions are listed, but answer options are not defined yet.'
+      });
+    }
+    if (hasConf('mechanics', 'answer_options') && !hasConf('mechanics', 'processing_rules')) {
+      issues.push({
+        room:'mechanics', key:'processing_rules',
+        text: isRu ? 'Варианты ответов указаны, но пока не описано, как они обрабатываются.' : 'Answer options are set, but how they are processed is not described yet.'
+      });
+    }
+    if (pt === 'checklist' && hasConf('result', 'result_view') && !hasConf('mechanics', 'problem_detection')) {
+      issues.push({
+        room:'mechanics', key:'problem_detection',
+        text: isRu ? 'Итоговый результат описан, но не указано, по какому правилу определяются проблемные участки.' : 'The result is described, but how problem areas are detected is still open.'
+      });
+    }
+  }
+  if (r.result?.answers?.need_recommendations?.value === 'yes' && !hasConf('result', 'recommendations_logic')) {
+    issues.push({
+      room:'result', key:'recommendations_logic',
+      text: isRu ? 'Отмечено, что нужны персональные рекомендации, но пока не описано, как они подбираются.' : 'Personalized recommendations are enabled, but selection logic is not described yet.'
+    });
+  }
+  if (pt === 'landing' && r.mechanics?.answers?.need_form?.value === 'yes' && !hasConf('mechanics', 'form_fields_destination')) {
+    issues.push({
+      room:'mechanics', key:'form_fields_destination',
+      text: isRu ? 'Предусмотрена форма обращения, но не указано, какие поля нужны и куда приходят данные.' : 'An inquiry form is planned, but fields and delivery destination are not defined.'
+    });
+  }
+  if (pt === 'calculator' && hasConf('content', 'calc_inputs') && !hasConf('mechanics', 'calc_logic')) {
+    issues.push({
+      room:'mechanics', key:'calc_logic',
+      text: isRu ? 'Исходные параметры калькулятора заданы, но правила расчёта пока не описаны.' : 'Calculator inputs are listed, but calculation rules are not described yet.'
+    });
+  }
+  const v1 = r.functionality?.answers?.v1_must;
+  if (v1 && v1.items && v1.items.some(it => it.text.trim().length < 4)) {
+    issues.push({
+      room:'functionality', key:'v1_must',
+      text: isRu ? 'Среди обязательных функций есть слишком короткие формулировки — лучше уточнить их назначение.' : 'Some required v1 features are too brief — clarify their purpose.'
+    });
+  }
+  for (const rid of roomIds) {
+    for (const [k, ans] of Object.entries(r[rid]?.answers || {})) {
+      if (ans?.needsReview) {
+        issues.push({
+          room: rid, key: k,
+          text: isRu
+            ? `В комнате «${words.ru.l3Rooms[rid]}» есть ответ, требующий пересмотра после изменений.`
+            : `Room “${words.en.l3Rooms[rid]}” has an answer marked for review after recent changes.`
+        });
+        break;
+      }
+    }
+  }
+  return issues;
+}
+function answerPreviewText(ans) {
+  if (!ans || ans.needsReview || !isConfirmedAnswer(ans) || ans.status === 'not_applicable') return '';
+  if (ans.items && ans.items.length > 0) return ans.items.map(i => i.text).join('; ');
+  return ans.value || '';
+}
+function buildVisitorScenario(record = state) {
+  const r = record.interior.rooms;
+  const activeByRoom = Object.fromEntries(roomIds.map(rid => [rid, new Set(getRoomQuestions(rid, record.productType, record).map(q => q.key))]));
+  const pick = (rm, keys) => {
+    let reviewHit = null;
+    for (const k of keys) {
+      if (!activeByRoom[rm].has(k)) continue;
+      const ans = r[rm]?.answers?.[k];
+      if (ans?.needsReview && isTouchedAnswer(ans)) { reviewHit ||= { text: '', needsReview: true, room: rm, key: k }; continue; }
+      const txt = answerPreviewText(ans);
+      if (txt) return { text: txt, needsReview: false, room: rm, key: k };
+    }
+    if (reviewHit) return reviewHit;
+    const firstActive = keys.find(k => activeByRoom[rm].has(k)) || keys[0];
+    return { text: '', needsReview: false, room: rm, key: firstActive };
+  };
+  return [
+    pick('mechanics', ['entry_point']),
+    pick('content', ['hero_promise','checklist_groups','landing_blocks','calc_inputs','catalog_categories','quiz_topics','site_sections','app_screens','game_world','core_blocks']),
+    pick('mechanics', ['answer_options','target_actions','visitor_actions','game_rules','catalog_search','calc_recalc']),
+    pick('mechanics', ['processing_rules','problem_detection','after_action','calc_logic','game_finish','catalog_action']),
+    pick('result', ['result_view','visitor_benefit']),
+    pick('result', ['next_step'])
+  ];
+}
 const matching = idea => Object.keys(plots).find(id => scenarios[id]?.match?.test(idea)) || 'general';
 const gameStep = () => state.open ? 3 : step >= 0 ? 2 : state.difference ? 1 : 0;
 const goal = record => scenarios[record.scene].goal ? local(scenarios[record.scene].goal) :
@@ -601,6 +1446,8 @@ function render() {
     <span class="sound-group"><button data-action="effects" aria-pressed="${state.effects}">◉ ${t().effects}</button><button data-action="music" aria-pressed="${state.music}">♫ ${t().music}</button></span>`;
   if (shared || panel === 'blueprint') {
     renderBlueprint(shared || state);
+  } else if (panel === 'interior' && state.open) {
+    renderInterior();
   } else if (!state.avatar) {
     renderOpening();
   } else {
@@ -661,7 +1508,8 @@ function worldDialog() {
     <input name="difference" value="${esc(state.difference)}" placeholder="${w.differenceExample}" maxlength="160" required></label>
     <div class="panel-actions"><button class="primary">${w.saveDifference}</button></div></form>`:''}`;
   if (panel === 'puzzle') return puzzle();
-  if (state.open) return `<div class="kicker">${w.level} 2</div><h2>${w.success}</h2><p>${w.arrived}</p>${button('blueprint',w.blueprint,'primary')}`;
+  if (state.open) return `<div class="kicker">${w.level} ${state.interior.started?3:2}</div><h2>${w.success}</h2><p>${w.arrived}</p>
+    <div class="panel-actions">${button('blueprint',w.blueprint,'secondary')}${button('interior',state.interior.started?w.l3Continue:w.l3Start,'primary')}</div>`;
   if (state.difference) return `<h2>${w.return}</h2><p>${esc(state.difference)}</p><p class="muted">${w.houseReady}</p>`;
   if (state.idea) return `<h2>${w.neighbor}</h2><p>${state.scene==='general'?w.explore:w.similar}</p>`;
   return '';
@@ -733,6 +1581,8 @@ function renderBlueprint(record) {
     <div class="panel-actions">${!shared?button('share',child?w.adult:w.share,'primary'):''}
     ${button('download',w.download)}${shared?button('own',w.startOwn):button('map',w.returnGame)}</div>
     ${shareVisible&&!shared?`<div class="share"><p>${child?w.adultHint:w.shareDisabled}</p></div>`:''}
+    ${!shared?`<div class="invite-card"><div class="kicker">${w.level} 3</div><h3>${esc(w.l3InviteTitle)}</h3><p>${esc(w.l3InviteText)}</p>
+      <div class="panel-actions">${button('interior',state.interior.started?w.l3Continue:w.l3Start,'primary')}</div></div>`:''}
     <hr style="border:0;border-top:1px solid var(--edge);margin:22px 0">
     ${child?`<p>${w.adultHint}</p>`:`<p>${w.invitation}</p><p><strong>${w.written}</strong></p>
     ${button('inquiry',w.contact,'primary')}
@@ -740,6 +1590,243 @@ function renderBlueprint(record) {
     <div class="panel-actions">${button('copyDraft',w.copyDraft)}<a class="primary" href="https://portfo.ru/#collab-form" target="_blank" rel="noopener">${w.form}</a></div><p class="muted">${w.paste}</p></div>`:''}`}
     <p class="notice" id="notice" role="status">${esc(saveError || notice)}</p>
     </section>`;
+}
+
+let helpOpenKey = '', exampleOpenKey = '';
+
+function renderInterior() {
+  const w = t();
+  const view = interiorViews.includes(state.interior.activeView) ? state.interior.activeView : 'setup';
+  const metrics = getInteriorMetrics(state);
+  const scenario = scenarios[state.scene];
+  const ptObj = productCatalog.find(p => p.id === state.productType);
+  const ptText = ptObj ? local(ptObj.label) + (state.productType === 'other' && state.productTypeCustom ? `: ${state.productTypeCustom}` : '') : w.undecided;
+
+  let bodyHtml = '';
+  if (view === 'setup') bodyHtml = renderSetupView(w);
+  else if (roomIds.includes(view)) bodyHtml = renderRoomView(view, w);
+  else bodyHtml = renderSummaryView(w, metrics);
+
+  app.innerHTML = `${corruptedBanner()}<section class="interior">
+    <div class="interior-head">
+      <div><div class="kicker">${w.level} 3 · ${esc(w.l3Title)}</div><h1>${esc(state.idea)}</h1></div>
+      <div class="panel-actions" style="margin-top:0">
+        ${button('blueprint', w.l3BackBlueprint, 'secondary')}
+        ${button('map', w.returnGame, 'quiet')}
+      </div>
+    </div>
+    <div class="interior-context">
+      <span><strong>${esc(w.l3KnownContext)}:</strong> ${esc(state.difference)}</span>
+      <span><strong>${esc(w.model)}:</strong> ${esc(local(scenario.model))}</span>
+      <span><strong>${esc(w.format)}:</strong> ${esc(ptText)}</span>
+    </div>
+    <div class="metrics-bar">
+      <div class="metric"><strong>${esc(w.l3ProgressPass)}:</strong> ${metrics.passed} / ${metrics.total} (${metrics.passPct}%)
+        <div class="metric-track"><div class="metric-fill" style="width:${metrics.passPct}%"></div></div></div>
+      <div class="metric"><strong>${esc(w.l3ProgressReady)}:</strong> ${metrics.ready} / ${metrics.total} (${metrics.readyPct}%)
+        <div class="metric-track"><div class="metric-fill ready" style="width:${metrics.readyPct}%"></div></div></div>
+    </div>
+    <nav class="house-nav" aria-label="${esc(w.l3Title)}">
+      <button type="button" class="room-tab ${view==='setup'?'active':''}" data-action="iView" data-id="setup">
+        <strong>⌂ ${esc(w.l3Setup)}</strong>
+        <span class="room-badge ${state.productType?'done':''}">${esc(state.productType ? ptText.slice(0,22) : w.undecided)}</span>
+      </button>
+      ${roomIds.map((rid, idx) => {
+        const st = getRoomStatus(rid, state);
+        return `<button type="button" class="room-tab ${view===rid?'active':''}" data-action="iView" data-id="${rid}">
+          <strong>${idx+1}. ${esc(w.l3Rooms[rid])}</strong>
+          <span class="room-badge ${st}">${esc(w.l3RoomStatus[st])}</span>
+        </button>`;
+      }).join('')}
+      <button type="button" class="room-tab ${view==='summary'?'active':''}" data-action="iView" data-id="summary">
+        <strong>★ ${esc(w.l3Summary)}</strong>
+        <span class="room-badge ${metrics.openCount===0 && metrics.total>0?'done':'progress'}">${metrics.ready}/${metrics.total}</span>
+      </button>
+    </nav>
+    ${bodyHtml}
+    <p class="notice" id="notice" role="status">${esc(saveError || notice)}</p>
+  </section>`;
+}
+
+function renderSetupView(w) {
+  return `<div>
+    <h2>${esc(w.l3TypeHeading)}</h2>
+    <p class="muted">${esc(w.l3TypeHint)}</p>
+    <div class="choice-grid">
+      ${productCatalog.map(p => `<button type="button" class="choice-card ${state.productType===p.id?'selected':''}" data-action="setProductType" data-id="${p.id}">
+        <strong>${esc(local(p.label))}</strong><span>${esc(local(p.desc))}</span></button>`).join('')}
+    </div>
+    ${state.productType==='other'?`<form data-form="productTypeCustom" class="inline-form">
+      <label class="field">${esc(w.l3TypeCustom)}<input name="custom" value="${esc(state.productTypeCustom)}" maxlength="120"></label>
+      <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>`:''}
+    <h2 style="margin-top:20px">${esc(w.l3ImplHeading)}</h2>
+    <p class="muted">${esc(w.l3ImplHint)}</p>
+    <div class="choice-grid">
+      ${implCatalog.map(f => `<button type="button" class="choice-card ${state.implementationFormat===f.id?'selected':''}" data-action="setImplFormat" data-id="${f.id}">
+        <strong>${esc(local(f.label))}</strong><span>${esc(local(f.desc))}</span></button>`).join('')}
+    </div>
+    ${state.implementationFormat==='other'?`<form data-form="implFormatCustom" class="inline-form">
+      <label class="field">${esc(w.l3ImplCustom)}<input name="custom" value="${esc(state.implementationFormatCustom)}" maxlength="120"></label>
+      <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>`:''}
+    <div class="pantry-preview">
+      <h3>${esc(w.l3PantryTitle)}</h3>
+      <p class="muted">${esc(w.l3PantryNote)}</p>
+      <form data-form="existingMaterials">
+        <label class="field">${esc(w.l3ExistingLabel)}
+          <textarea name="existing" maxlength="600" placeholder="${esc(w.l3ExistingPlaceholder)}">${esc(state.interior.existingMaterialsNote)}</textarea>
+        </label>
+        <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div>
+      </form>
+    </div>
+    <div class="panel-actions">${button('iViewRoom0', w.l3ToRooms, 'primary')}</div>
+  </div>`;
+}
+
+function renderRoomView(roomId, w) {
+  const qs = getRoomQuestions(roomId, state.productType, state);
+  const answers = state.interior.rooms[roomId].answers;
+  let stepIdx = state.interior.activeStep[roomId] || 0;
+  if (stepIdx >= qs.length) stepIdx = Math.max(0, qs.length - 1);
+  const q = qs[stepIdx];
+  const ans = q ? (answers[q.key] || { value:'', items:[], status:'unanswered', source:'user', needsReview:false }) : null;
+  const fullKey = q ? `${roomId}:${q.key}` : '';
+  const roomIdx = roomIds.indexOf(roomId);
+  const nextRoom = roomIds[roomIdx + 1];
+
+  let inputHtml = '';
+  if (q && ans.status === 'not_applicable') {
+    inputHtml = `<p class="muted">${esc(w.l3StatusNA)}</p>
+      <div class="panel-actions"><button type="button" class="secondary" data-action="qStatus" data-room="${roomId}" data-key="${q.key}" data-status="unanswered">${esc(w.l3RestoreNA)}</button></div>`;
+  } else if (q && q.kind === 'yesno') {
+    inputHtml = `<div class="panel-actions">
+      <button type="button" class="${ans.value==='yes' && isConfirmedAnswer(ans)?'primary':'secondary'}" data-action="qYesNo" data-room="${roomId}" data-key="${q.key}" data-val="yes">${esc(w.l3Yes)}</button>
+      <button type="button" class="${ans.value==='no' && isConfirmedAnswer(ans)?'primary':'secondary'}" data-action="qYesNo" data-room="${roomId}" data-key="${q.key}" data-val="no">${esc(w.l3No)}</button>
+    </div>`;
+  } else if (q && q.kind === 'list') {
+    const groups = q.linkSource ? (state.interior.rooms[q.linkSource.room]?.answers?.[q.linkSource.key]?.items || []) : [];
+    const groupMap = Object.fromEntries(groups.map(g => [g.id, g.text]));
+    const items = ans.items || [];
+    inputHtml = `<div class="list-editor">
+      ${items.map((it, idx) => `<div class="list-item">
+        <div class="list-item-main">
+          <strong>${idx+1}. ${esc(it.text)}</strong>
+          ${it.groupId && groupMap[it.groupId] ? `<span class="list-item-tag">${esc(groupMap[it.groupId])}</span>` : ''}
+        </div>
+        <div class="list-item-actions">
+          <button type="button" class="quiet" data-action="itemMove" data-room="${roomId}" data-key="${q.key}" data-id="${esc(it.id)}" data-dir="-1" ${idx===0?'disabled':''} aria-label="${esc(w.up)}">↑</button>
+          <button type="button" class="quiet" data-action="itemMove" data-room="${roomId}" data-key="${q.key}" data-id="${esc(it.id)}" data-dir="1" ${idx===items.length-1?'disabled':''} aria-label="${esc(w.down)}">↓</button>
+          <button type="button" class="quiet" data-action="itemEdit" data-room="${roomId}" data-key="${q.key}" data-id="${esc(it.id)}">${esc(w.l3EditItem)}</button>
+          <button type="button" class="quiet" data-action="itemDel" data-room="${roomId}" data-key="${q.key}" data-id="${esc(it.id)}">${esc(w.l3DeleteItem)}</button>
+        </div>
+      </div>`).join('')}
+      <form class="list-add" data-form="addListItem" data-room="${roomId}" data-key="${q.key}">
+        ${groups.length ? `<select name="groupId"><option value="">${esc(w.l3GroupNone)}</option>${groups.map(g=>`<option value="${esc(g.id)}">${esc(g.text)}</option>`).join('')}</select>` : ''}
+        <input name="text" placeholder="${esc(w.l3ItemPlaceholder)}" maxlength="180" required>
+        <button class="primary">${esc(w.l3AddItem)}</button>
+      </form>
+    </div>`;
+  } else if (q) {
+    inputHtml = `<form data-form="roomAnswer" data-room="${roomId}" data-key="${q.key}">
+      <textarea name="value" maxlength="1000" placeholder="${esc(local(q.example))}">${esc(ans.value)}</textarea>
+      <div class="panel-actions">
+        <button class="primary">${esc(w.l3SaveAnswer)}</button>
+        ${ans.status==='suggested'?`<button type="button" class="secondary" data-action="confirmSuggested" data-room="${roomId}" data-key="${q.key}">${esc(w.l3ConfirmSuggested)}</button>`:''}
+      </div>
+    </form>`;
+  }
+
+  return `<div>
+    <h2>${roomIdx+1}. ${esc(w.l3Rooms[roomId])}</h2>
+    <p class="muted">${esc(w.l3RoomSub[roomId])}</p>
+    <div class="q-dots">
+      ${qs.map((item, i) => {
+        const a = answers[item.key];
+        const cls = i===stepIdx ? 'active' : a?.status==='not_applicable' ? 'na' : isConfirmedAnswer(a) && !a?.needsReview ? 'answered' : isTouchedAnswer(a) ? 'unresolved' : '';
+        return `<button type="button" class="q-dot ${cls}" data-action="qStep" data-room="${roomId}" data-step="${i}">${i+1}</button>`;
+      }).join('')}
+    </div>
+    ${q ? `<div class="q-card">
+      ${ans.needsReview ? `<span class="review-tag">⚠ ${esc(w.l3ReviewTag)}</span>` : ''}
+      ${ans.status==='suggested' ? `<span class="suggested-tag">${esc(w.l3SuggestedTag)}</span>` : ''}
+      <h3>${stepIdx+1}. ${esc(local(q.title))}</h3>
+      <p class="muted">${esc(local(q.explain))}</p>
+      <div class="help-bar">
+        <button type="button" class="quiet" data-action="toggleHelp" data-id="${fullKey}">${esc(w.l3HelpExplain)}</button>
+        <button type="button" class="quiet" data-action="toggleExample" data-id="${fullKey}">${esc(w.l3ShowExample)}</button>
+      </div>
+      ${helpOpenKey===fullKey ? `<div class="help-box">${esc(local(q.explain))}</div>` : ''}
+      ${exampleOpenKey===fullKey ? `<div class="help-box"><strong>${esc(w.l3ShowExample)}:</strong> ${esc(local(q.example))}
+        ${q.kind==='text' ? `<div class="panel-actions" style="margin-top:8px"><button type="button" class="secondary" data-action="useExample" data-room="${roomId}" data-key="${q.key}">${esc(w.l3UseExample)}</button></div>` : ''}
+      </div>` : ''}
+      ${inputHtml}
+      ${ans.status !== 'not_applicable' ? `<div class="status-pills">
+        <button type="button" class="status-pill ${ans.status==='unsure'?'active':''}" data-action="qStatus" data-room="${roomId}" data-key="${q.key}" data-status="unsure">${esc(w.l3StatusUnsure)}</button>
+        <button type="button" class="status-pill ${ans.status==='need_help'?'active':''}" data-action="qStatus" data-room="${roomId}" data-key="${q.key}" data-status="need_help">${esc(w.l3StatusHelp)}</button>
+        <button type="button" class="status-pill" data-action="qStatus" data-room="${roomId}" data-key="${q.key}" data-status="not_applicable">${esc(w.l3StatusNA)}</button>
+        <button type="button" class="status-pill ${ans.status==='unanswered'?'active':''}" data-action="qStatus" data-room="${roomId}" data-key="${q.key}" data-status="unanswered">${esc(w.l3StatusLater)}</button>
+      </div>` : ''}
+    </div>` : ''}
+    <div class="panel-actions">
+      ${stepIdx > 0 ? `<button type="button" class="secondary" data-action="qStep" data-room="${roomId}" data-step="${stepIdx-1}">${esc(w.l3PrevQ)}</button>` : ''}
+      ${stepIdx < qs.length - 1 ? `<button type="button" class="primary" data-action="qStep" data-room="${roomId}" data-step="${stepIdx+1}">${esc(w.l3NextQ)}</button>` :
+        nextRoom ? `<button type="button" class="primary" data-action="iView" data-id="${nextRoom}">${esc(w.l3NextRoom)}</button>` :
+        `<button type="button" class="primary" data-action="iView" data-id="summary">${esc(w.l3ToSummary)}</button>`}
+    </div>
+  </div>`;
+}
+
+function renderSummaryView(w, metrics) {
+  const issues = checkConsistency(state);
+  const scenarioSteps = buildVisitorScenario(state);
+  const openItems = [];
+  const helpItems = [];
+  for (const rid of roomIds) {
+    const qs = getRoomQuestions(rid, state.productType, state);
+    const answers = state.interior.rooms[rid].answers;
+    for (let i = 0; i < qs.length; i++) {
+      const q = qs[i];
+      const a = answers[q.key];
+      if (a?.status === 'need_help') helpItems.push({ room: rid, idx: i, title: local(q.title) });
+      else if (!isConfirmedAnswer(a) || a?.needsReview) openItems.push({ room: rid, idx: i, title: local(q.title), review: Boolean(a?.needsReview) });
+    }
+  }
+  return `<div>
+    <h2>★ ${esc(w.l3Summary)}</h2>
+    <p class="muted">${esc(w.l3StageNote)}</p>
+    <div class="consistency-box">
+      <h3>${esc(w.l3ConsistencyTitle)}</h3>
+      ${issues.length ? `<ul>${issues.map(it => `<li>${esc(it.text)} <button type="button" class="quiet" style="padding:2px 7px;font-size:11px" data-action="jumpQ" data-room="${it.room}" data-key="${it.key}">${esc(w.l3GoFix)}</button></li>`).join('')}</ul>`
+      : `<p style="margin-bottom:0">${esc(w.l3ConsistencyOk)}</p>`}
+    </div>
+    <h3>${esc(w.l3VisitorTitle)}</h3>
+    <p class="muted">${esc(w.l3VisitorSub)}</p>
+    <div class="visitor-preview">
+      ${scenarioSteps.map((st, idx) => `<div class="vp-step">
+        <strong>${esc(w.l3VisitorSteps[idx])}</strong>
+        ${st.text ? `<span>${esc(st.text)}</span>` : `<span class="vp-missing">${esc(st.needsReview ? w.l3VisitorReview : w.l3VisitorMissing)}</span> <button type="button" class="quiet" style="padding:2px 6px;font-size:11px;margin-left:4px" data-action="jumpQ" data-room="${st.room}" data-key="${st.key}">${esc(w.l3GoFix)}</button>`}
+      </div>`).join('')}
+    </div>
+    <div class="blueprint grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:0;border:0;box-shadow:none;background:none">
+      <div class="sheet">
+        <h3>${esc(w.l3SummaryWorked)} (${metrics.ready} / ${metrics.total})</h3>
+        <ul class="route-list">${roomIds.map(rid => `<li><strong>${esc(w.l3Rooms[rid])}:</strong> ${esc(w.l3RoomStatus[getRoomStatus(rid, state)])}</li>`).join('')}</ul>
+      </div>
+      <div class="sheet">
+        <h3>${esc(w.l3SummaryHelp)} (${helpItems.length}) · ${esc(w.l3SummaryOpen)} (${openItems.length})</h3>
+        ${helpItems.length ? `<ul class="route-list">${helpItems.slice(0,6).map(it => `<li>${esc(it.title)} <button type="button" class="quiet" style="padding:1px 6px;font-size:11px" data-action="qStepView" data-room="${it.room}" data-step="${it.idx}">${esc(w.l3GoFix)}</button></li>`).join('')}</ul>` : ''}
+        ${openItems.length ? `<p class="muted footnote">${esc(w.l3SummaryOpen)}: ${openItems.length}</p>` : ''}
+      </div>
+    </div>
+    <div class="invite-card">
+      <h3>${esc(w.l3FinalText)}</h3>
+      <p class="muted">${esc(w.l3FinalSub)}</p>
+      <div class="panel-actions">
+        ${button('blueprint', w.l3BackBlueprint, 'primary')}
+        ${button('download', w.download, 'secondary')}
+        ${button('iViewRoom0', w.l3Rooms.content, 'quiet')}
+      </div>
+    </div>
+  </div>`;
 }
 
 let audioContext, melodyTimer;
@@ -915,7 +2002,7 @@ function switchPanel(next) {
   panel=next;
   notice='';
   render();
-  if (next==='blueprint'||next==='') window.scrollTo({top:0,behavior:'instant'});
+  if (next==='blueprint'||next==='interior'||next==='') window.scrollTo({top:0,behavior:'instant'});
 }
 
 document.addEventListener('click', event=>{
@@ -1024,6 +2111,178 @@ document.addEventListener('click', event=>{
     case 'blueprint':
       switchPanel('blueprint');
       break;
+    case 'interior':
+      state.interior.started = true;
+      save();
+      switchPanel('interior');
+      break;
+    case 'iView':
+      if (interiorViews.includes(id)) {
+        state.interior.activeView = id;
+        if (roomIds.includes(id)) state.interior.activeRoom = id;
+        if (id === 'summary') state.interior.completed = true;
+        helpOpenKey = '';
+        exampleOpenKey = '';
+        save();
+        render();
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+      break;
+    case 'iViewRoom0':
+      state.interior.activeView = 'content';
+      state.interior.activeRoom = 'content';
+      helpOpenKey = '';
+      exampleOpenKey = '';
+      save();
+      render();
+      window.scrollTo({top:0,behavior:'instant'});
+      break;
+    case 'setProductType': {
+      const res = changeProductType(id);
+      if (res.requiresConfirmation) {
+        if (confirm(w.l3SwitchTypeConfirm)) {
+          changeProductType(id, { confirmed: true });
+        }
+      }
+      render();
+      break;
+    }
+    case 'setImplFormat':
+      if (implementationFormats.includes(id)) {
+        state.implementationFormat = id;
+        save();
+        render();
+      }
+      break;
+    case 'qStep': {
+      const rm = control.dataset.room;
+      const idx = Number(control.dataset.step);
+      if (roomIds.includes(rm) && Number.isInteger(idx) && idx >= 0) {
+        state.interior.activeStep[rm] = idx;
+        helpOpenKey = '';
+        exampleOpenKey = '';
+        save();
+        render();
+      }
+      break;
+    }
+    case 'qStepView': {
+      const rm = control.dataset.room;
+      const idx = Number(control.dataset.step);
+      if (roomIds.includes(rm) && Number.isInteger(idx) && idx >= 0) {
+        state.interior.activeView = rm;
+        state.interior.activeRoom = rm;
+        state.interior.activeStep[rm] = idx;
+        save();
+        render();
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+      break;
+    }
+    case 'jumpQ': {
+      const rm = control.dataset.room;
+      const key = control.dataset.key;
+      if (roomIds.includes(rm)) {
+        const qs = getRoomQuestions(rm, state.productType, state);
+        const idx = Math.max(0, qs.findIndex(q => q.key === key));
+        state.interior.activeView = rm;
+        state.interior.activeRoom = rm;
+        state.interior.activeStep[rm] = idx;
+        save();
+        render();
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+      break;
+    }
+    case 'toggleHelp':
+      helpOpenKey = helpOpenKey === id ? '' : id;
+      render();
+      break;
+    case 'toggleExample':
+      exampleOpenKey = exampleOpenKey === id ? '' : id;
+      render();
+      break;
+    case 'useExample': {
+      const rm = control.dataset.room, key = control.dataset.key;
+      const q = getRoomQuestions(rm, state.productType, state, true).find(x => x.key === key);
+      if (q) {
+        setRoomAnswer(rm, key, local(q.example), 'suggested', 'game', { needsReview: false });
+        notice = w.l3SuggestedTag;
+        render();
+      }
+      break;
+    }
+    case 'confirmSuggested': {
+      const rm = control.dataset.room, key = control.dataset.key;
+      const cur = state.interior.rooms[rm]?.answers?.[key];
+      if (cur) {
+        setRoomAnswer(rm, key, cur.value, 'confirmed', 'user', { needsReview: false });
+        notice = w.saved;
+        render();
+      }
+      break;
+    }
+    case 'qYesNo': {
+      const rm = control.dataset.room, key = control.dataset.key, val = control.dataset.val;
+      if (val === 'yes' || val === 'no') {
+        setRoomAnswer(rm, key, val, 'confirmed', 'user', { needsReview: false });
+        notice = w.saved;
+        render();
+      }
+      break;
+    }
+    case 'qStatus': {
+      const rm = control.dataset.room, key = control.dataset.key, st = control.dataset.status;
+      const cur = state.interior.rooms[rm]?.answers?.[key] || {};
+      setRoomAnswer(rm, key, cur.value || '', st, 'user', { items: cur.items || [], needsReview: false });
+      render();
+      break;
+    }
+    case 'itemMove': {
+      const rm = control.dataset.room, key = control.dataset.key, itemId = control.dataset.id, dir = Number(control.dataset.dir);
+      const ans = state.interior.rooms[rm]?.answers?.[key];
+      if (ans && Array.isArray(ans.items)) {
+        const idx = ans.items.findIndex(x => x.id === itemId);
+        const target = idx + dir;
+        if (idx >= 0 && target >= 0 && target < ans.items.length) {
+          const copy = ans.items.slice();
+          [copy[idx], copy[target]] = [copy[target], copy[idx]];
+          setRoomAnswer(rm, key, ans.value || '', ans.status === 'unanswered' ? 'user_answer' : ans.status, 'user', { items: copy });
+          render();
+        }
+      }
+      break;
+    }
+    case 'itemEdit': {
+      const rm = control.dataset.room, key = control.dataset.key, itemId = control.dataset.id;
+      const ans = state.interior.rooms[rm]?.answers?.[key];
+      const item = ans?.items?.find(x => x.id === itemId);
+      if (item) {
+        const refs = hasLinkedReferences(rm, key, itemId, state);
+        if (refs.length && !confirm(w.l3LinkWarn)) break;
+        const nextText = prompt(w.l3EditItem, item.text);
+        if (nextText !== null && nextText.trim()) {
+          const copy = ans.items.map(x => x.id === itemId ? { ...x, text: nextText.trim().slice(0, 180) } : x);
+          setRoomAnswer(rm, key, ans.value || '', 'user_answer', 'user', { items: copy, needsReview: false });
+          if (refs.length) { markLinkedForReview(refs, 'linked_edited'); save(); }
+          render();
+        }
+      }
+      break;
+    }
+    case 'itemDel': {
+      const rm = control.dataset.room, key = control.dataset.key, itemId = control.dataset.id;
+      const ans = state.interior.rooms[rm]?.answers?.[key];
+      if (ans && Array.isArray(ans.items)) {
+        const refs = hasLinkedReferences(rm, key, itemId, state);
+        if (refs.length && !confirm(w.l3LinkWarn)) break;
+        const copy = ans.items.filter(x => x.id !== itemId);
+        setRoomAnswer(rm, key, ans.value || '', copy.length ? 'user_answer' : 'unanswered', 'user', { items: copy, needsReview: false });
+        if (refs.length) { markLinkedForReview(refs, 'linked_deleted'); save(); }
+        render();
+      }
+      break;
+    }
     case 'map':
       switchPanel('');
       break;
@@ -1090,6 +2349,51 @@ document.addEventListener('submit', event=>{
   if (!type) return;
   event.preventDefault();
   const fields=Object.fromEntries(new FormData(form));
+  if (type==='productTypeCustom') {
+    state.productTypeCustom = (fields.custom || '').trim().slice(0, 120);
+    notice = t().saved;
+    save();
+    render();
+    return;
+  } else if (type==='implFormatCustom') {
+    state.implementationFormatCustom = (fields.custom || '').trim().slice(0, 120);
+    notice = t().saved;
+    save();
+    render();
+    return;
+  } else if (type==='existingMaterials') {
+    state.interior.existingMaterialsNote = (fields.existing || '').trim().slice(0, 600);
+    notice = t().saved;
+    save();
+    render();
+    return;
+  } else if (type==='roomAnswer') {
+    const rm = form.dataset.room, key = form.dataset.key;
+    const val = (fields.value || '').trim();
+    const prevVal = state.interior.rooms[rm]?.answers?.[key]?.value || '';
+    setRoomAnswer(rm, key, val, val ? 'user_answer' : 'unanswered', 'user', { needsReview: false });
+    if (prevVal && prevVal !== val) {
+      const refs = getDownstreamRefs(rm, key, state);
+      if (refs.length) { markLinkedForReview(refs, 'upstream_changed'); save(); }
+    }
+    notice = t().saved;
+    effect(true);
+    render();
+    return;
+  } else if (type==='addListItem') {
+    const rm = form.dataset.room, key = form.dataset.key;
+    const text = (fields.text || '').trim().slice(0, 180);
+    if (!text) return;
+    const groupId = (fields.groupId || '').trim();
+    const prev = state.interior.rooms[rm]?.answers?.[key] || {};
+    const items = [...(prev.items || []), { id: 'el_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, groupId, meta: '' }];
+    const linkedTo = groupId && !(prev.linkedTo || []).includes(groupId) ? [...(prev.linkedTo || []), groupId] : (prev.linkedTo || []);
+    setRoomAnswer(rm, key, prev.value || '', 'user_answer', 'user', { items, linkedTo, needsReview: false });
+    notice = t().saved;
+    effect();
+    render();
+    return;
+  }
   const required=type==='idea'?['idea']:type==='difference'?['difference']:['idea','difference'];
   for (const name of required) {
     if (!fields[name]?.trim()) {
@@ -1120,7 +2424,7 @@ const directions = {arrowleft:'left',a:'left',ф:'left',arrowright:'right',d:'ri
 document.addEventListener('keydown', event=>{
   if (event.target.closest('input,textarea,select,[contenteditable]') || event.ctrlKey || event.metaKey || event.altKey) return;
   const direction=directions[event.key.toLowerCase()];
-  if (!direction || !state.avatar || shared || panel==='blueprint') return;
+  if (!direction || !state.avatar || shared || panel==='blueprint' || panel==='interior') return;
   event.preventDefault();
   move(direction);
 });
