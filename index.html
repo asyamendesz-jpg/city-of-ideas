@@ -147,7 +147,18 @@ const words = {
     l3ImplHeading:'2. В каком виде продукт может существовать?',
     l3ImplHint:'Не нужно знать технические термины. Если не уверен(а), выбери «Пока не знаю, нужна помощь исполнителя» — мы вернёмся к этому позже.',
     l3ImplCustom:'Опиши свой формат реализации',
-    l3ToRooms:'Перейти в комнату 1 · Содержание →',
+    l3ToRooms:'Войти в первую комнату →',
+    l3JourneyHint:'Как устроено обустройство: 1) выбери тип продукта (можно пропустить) → 2) выбери формат реализации → 3) пройди 4 комнаты → 4) проверь сводку и сценарий первого посетителя.',
+    l3TypePicked:'Выбран тип продукта:',
+    l3GoToImpl:'Перейти к выбору формата ↓',
+    l3SetupReadyTitle:'Основа дома',
+    l3SetupReadyType:'Тип продукта',
+    l3SetupReadyImpl:'Формат реализации',
+    l3SetupCanSkip:'Необязательно выбирать всё сразу — ты можешь войти в первую комнату и вернуться к основе в любой момент.',
+    l3BackSetup:'← К основе дома',
+    l3BackPrevRoom:'← В предыдущую комнату',
+    l3NextRoomPrefix:'Перейти в комнату',
+    l3ContinueAt:'Продолжить:',
     l3SwitchTypeConfirm:'В комнатах уже есть сохранённые ответы. При смене типа продукта старые ответы НЕ удалятся, но часть из них будет отмечена как «требует пересмотра». Сменить тип продукта?',
     l3ReviewTag:'Требует пересмотра',
     l3SuggestedTag:'Предложенный пример — подтверди, чтобы он стал твоим требованием',
@@ -161,10 +172,10 @@ const words = {
     l3StatusNA:'Не относится к моему проекту',
     l3StatusLater:'Вернуться позже',
     l3RestoreNA:'Вернуть вопрос в работу',
-    l3PrevQ:'← Предыдущий вопрос',
-    l3NextQ:'Следующий вопрос →',
+    l3PrevQ:'← Назад',
+    l3NextQ:'Далее →',
     l3NextRoom:'Перейти в следующую комнату →',
-    l3ToSummary:'Открыть сводку дома →',
+    l3ToSummary:'Перейти к сводке дома и проверке «Пригласи первого посетителя» →',
     l3AddItem:'Добавить',
     l3ItemPlaceholder:'Введите название элемента...',
     l3GroupNone:'Без группы',
@@ -263,7 +274,18 @@ const words = {
     l3ImplHeading:'2. How could this product be delivered?',
     l3ImplHint:'No technical jargon required. If unsure, pick “Not sure yet, need developer’s help”.',
     l3ImplCustom:'Describe your delivery format',
-    l3ToRooms:'Go to Room 1 · Content →',
+    l3ToRooms:'Enter Room 1 →',
+    l3JourneyHint:'How this works: 1) pick a product type (optional) → 2) pick a delivery format → 3) furnish 4 rooms → 4) check the summary and first-visitor scenario.',
+    l3TypePicked:'Selected product type:',
+    l3GoToImpl:'Go to delivery format ↓',
+    l3SetupReadyTitle:'House foundation',
+    l3SetupReadyType:'Product type',
+    l3SetupReadyImpl:'Delivery format',
+    l3SetupCanSkip:'You do not have to decide everything now — you can enter Room 1 and return here anytime.',
+    l3BackSetup:'← Back to foundation',
+    l3BackPrevRoom:'← Previous room',
+    l3NextRoomPrefix:'Go to Room',
+    l3ContinueAt:'Continue:',
     l3SwitchTypeConfirm:'You already have saved answers in the rooms. Switching product type will NOT delete them, but some answers will be marked “Needs review”. Switch product type?',
     l3ReviewTag:'Needs review',
     l3SuggestedTag:'Suggested example — confirm to make it your requirement',
@@ -277,10 +299,10 @@ const words = {
     l3StatusNA:'Not applicable to my project',
     l3StatusLater:'Return later',
     l3RestoreNA:'Restore question',
-    l3PrevQ:'← Previous question',
-    l3NextQ:'Next question →',
+    l3PrevQ:'← Back',
+    l3NextQ:'Next →',
     l3NextRoom:'Go to next room →',
-    l3ToSummary:'Open house summary →',
+    l3ToSummary:'Go to house summary & “Invite the first visitor” →',
     l3AddItem:'Add',
     l3ItemPlaceholder:'Enter item title...',
     l3GroupNone:'No group',
@@ -1517,7 +1539,7 @@ function worldDialog() {
     <div class="panel-actions"><button class="primary">${w.saveDifference}</button></div></form>`:''}`;
   if (panel === 'puzzle') return puzzle();
   if (state.open) return `<div class="kicker">${w.level} ${state.interior.started?3:2}</div><h2>${w.success}</h2><p>${w.arrived}</p>
-    <div class="panel-actions">${button('blueprint',w.blueprint,'secondary')}${button('interior',state.interior.started?w.l3Continue:w.l3Start,'primary')}</div>`;
+    <div class="panel-actions">${button('blueprint',w.blueprint,'secondary')}${button('interior',continueLabel(),'primary')}</div>`;
   if (state.difference) return `<h2>${w.return}</h2><p>${esc(state.difference)}</p><p class="muted">${w.houseReady}</p>`;
   if (state.idea) return `<h2>${w.neighbor}</h2><p>${state.scene==='general'?w.explore:w.similar}</p>`;
   return '';
@@ -1590,7 +1612,7 @@ function renderBlueprint(record) {
     ${button('download',w.download)}${shared?button('own',w.startOwn):button('map',w.returnGame)}</div>
     ${shareVisible&&!shared?`<div class="share"><p>${child?w.adultHint:w.shareDisabled}</p></div>`:''}
     ${!shared?`<div class="invite-card"><div class="invite-card-top"><span aria-hidden="true">⌂</span><span>${w.level} 3</span></div><h3>${esc(w.l3InviteTitle)}</h3><p>${esc(w.l3InviteText)}</p><p>${esc(w.l3InviteText2)}</p>
-      <button type="button" class="primary invite-btn" data-action="interior">${esc(state.interior.started?w.l3Continue:w.l3Start)}</button>
+      <button type="button" class="primary invite-btn" data-action="interior">${esc(continueLabel())}</button>
       <p class="invite-sub">${esc(w.l3InviteSub)}</p></div>`:''}
     <hr style="border:0;border-top:1px solid var(--edge);margin:22px 0">
     ${child?`<p>${w.adultHint}</p>`:`<p>${w.invitation}</p><p><strong>${w.written}</strong></p>
@@ -1657,8 +1679,68 @@ function renderInterior() {
   </section>`;
 }
 
+function continueLabel() {
+  const w = t();
+  if (!state.interior.started) return w.l3Start;
+  const v = state.interior.activeView;
+  if (roomIds.includes(v)) {
+    const idx = roomIds.indexOf(v) + 1;
+    return `${w.l3ContinueAt} ${idx}. ${w.l3Rooms[v]} →`;
+  }
+  if (v === 'summary') return `${w.l3ContinueAt} ${w.l3Summary} →`;
+  return w.l3Continue;
+}
+function typeGuidance(pt, view) {
+  const isRu = state.lang !== 'en';
+  const map = {
+    checklist: {
+      setup: ['В комнатах ты соберёшь группы вопросов, сами пункты чек-листа, варианты ответов и правила выявления проблемных участков.', 'In the rooms you will define question groups, checklist items, answer options, and bottleneck rules.'],
+      content: ['Опиши аудиторию, этапы проверки и конкретные вопросы чек-листа.', 'Describe the audience, check stages, and specific checklist questions.'],
+      mechanics: ['Задай варианты ответов, правила обработки и признаки проблемных участков.', 'Define answer options, processing rules, and bottleneck signals.'],
+      result: ['Определи, как выглядит итог чек-листа и нужны ли персональные рекомендации.', 'Define what the checklist result looks like and whether personal advice is needed.']
+    },
+    landing: {
+      setup: ['В комнатах ты соберёшь главное обещание, последовательность блоков страницы, примеры и целевые действия посетителя.', 'In the rooms you will define the hero promise, page sections, proof examples, and visitor actions.'],
+      content: ['Собери главное обещание первого экрана, порядок блоков и примеры работ.', 'Define the hero promise, section order, and proof examples.'],
+      mechanics: ['Определи целевые действия посетителя и нужна ли форма обращения.', 'Define target visitor actions and whether a contact form is needed.'],
+      result: ['Опиши, что человек должен понять после просмотра и какой следующий шаг ему предложить.', 'Describe what visitors should understand and what next step to offer.']
+    },
+    calculator: {
+      setup: ['В комнатах ты опишешь исходные параметры, рассчитываемые показатели и правила расчёта простыми словами.', 'In the rooms you will list input parameters, output metrics, and calculation logic in plain words.'],
+      content: ['Перечисли, какие данные вводит человек и какие показатели нужно посчитать.', 'List what inputs visitors enter and what metrics to calculate.'],
+      mechanics: ['Опиши логику расчёта простыми словами и момент обновления результата.', 'Describe calculation rules in plain words and when results update.']
+    },
+    catalog: {
+      setup: ['В комнатах ты определишь категории каталога, поля карточки, поиск/фильтры и действия с выбранной позицией.', 'In the rooms you will define catalog categories, card fields, filters, and item actions.']
+    },
+    quiz: {
+      setup: ['В комнатах ты соберёшь темы и вопросы теста, формат ответов и правило формирования итога.', 'In the rooms you will define quiz topics, questions, answer format, and scoring logic.']
+    },
+    game: {
+      setup: ['В комнатах ты опишешь мир игры, уровни, действия игрока и условия прохождения.', 'In the rooms you will describe the game world, levels, player actions, and completion rules.']
+    },
+    site: {
+      setup: ['В комнатах ты определишь разделы сайта, ключевую информацию и целевые действия посетителя.', 'In the rooms you will define site sections, key information, and visitor actions.']
+    },
+    app: {
+      setup: ['В комнатах ты опишешь основные экраны приложения, рабочие данные и типовой сценарий работы.', 'In the rooms you will describe main screens, user data, and the core workflow.']
+    }
+  };
+  const entry = map[pt]?.[view];
+  if (entry) return isRu ? entry[0] : entry[1];
+  if (view === 'setup') return isRu
+    ? 'В комнатах мы зададим простые вопросы о содержании, действиях посетителя, результате и нужных функциях.'
+    : 'In the rooms we will ask simple questions about content, visitor actions, outcomes, and needed features.';
+  return t().l3RoomSub[view] || '';
+}
+
 function renderSetupView(w) {
+  const ptObj = productCatalog.find(p => p.id === state.productType);
+  const ptLabel = ptObj ? local(ptObj.label) + (state.productType === 'other' && state.productTypeCustom ? `: ${state.productTypeCustom}` : '') : w.undecided;
+  const implObj = implCatalog.find(f => f.id === state.implementationFormat);
+  const implLabel = implObj ? local(implObj.label) + (state.implementationFormat === 'other' && state.implementationFormatCustom ? `: ${state.implementationFormatCustom}` : '') : w.undecided;
   return `<div>
+    <p class="help-box" style="margin-top:0">${esc(w.l3JourneyHint)}</p>
     <h2>${esc(w.l3TypeHeading)}</h2>
     <p class="muted">${esc(w.l3TypeHint)}</p>
     <div class="choice-grid">
@@ -1668,7 +1750,11 @@ function renderSetupView(w) {
     ${state.productType==='other'?`<form data-form="productTypeCustom" class="inline-form">
       <label class="field">${esc(w.l3TypeCustom)}<input name="custom" value="${esc(state.productTypeCustom)}" maxlength="120"></label>
       <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>`:''}
-    <h2 style="margin-top:20px">${esc(w.l3ImplHeading)}</h2>
+    ${state.productType?`<div class="feedback" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+      <span><strong>${esc(w.l3TypePicked)}</strong> ${esc(ptLabel)}</span>
+      <button type="button" class="secondary" data-action="scrollToImpl">${esc(w.l3GoToImpl)}</button>
+    </div>`:''}
+    <h2 id="impl-section" style="margin-top:22px">${esc(w.l3ImplHeading)}</h2>
     <p class="muted">${esc(w.l3ImplHint)}</p>
     <div class="choice-grid">
       ${implCatalog.map(f => `<button type="button" class="choice-card ${state.implementationFormat===f.id?'selected':''}" data-action="setImplFormat" data-id="${f.id}">
@@ -1677,6 +1763,13 @@ function renderSetupView(w) {
     ${state.implementationFormat==='other'?`<form data-form="implFormatCustom" class="inline-form">
       <label class="field">${esc(w.l3ImplCustom)}<input name="custom" value="${esc(state.implementationFormatCustom)}" maxlength="120"></label>
       <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div></form>`:''}
+    <div id="setup-summary" class="invite-card">
+      <div class="invite-card-top"><span aria-hidden="true">⌂</span><span>${esc(w.l3SetupReadyTitle)}</span></div>
+      <p style="margin-bottom:6px"><strong>${esc(w.l3SetupReadyType)}:</strong> ${esc(ptLabel)} · <strong>${esc(w.l3SetupReadyImpl)}:</strong> ${esc(implLabel)}</p>
+      <p class="muted" style="margin-bottom:6px">${esc(typeGuidance(state.productType, 'setup'))}</p>
+      ${(!state.productType || !state.implementationFormat) ? `<p class="muted" style="margin-bottom:6px">${esc(w.l3SetupCanSkip)}</p>` : ''}
+      <button type="button" class="primary invite-btn" data-action="iViewRoom0">${esc(w.l3ToRooms)}</button>
+    </div>
     <div class="pantry-preview">
       <h3>${esc(w.l3PantryTitle)}</h3>
       <p class="muted">${esc(w.l3PantryNote)}</p>
@@ -1687,7 +1780,6 @@ function renderSetupView(w) {
         <div class="panel-actions"><button class="secondary">${esc(w.l3SaveAnswer)}</button></div>
       </form>
     </div>
-    <div class="panel-actions">${button('iViewRoom0', w.l3ToRooms, 'primary')}</div>
   </div>`;
 }
 
@@ -1746,7 +1838,7 @@ function renderRoomView(roomId, w) {
 
   return `<div>
     <h2>${roomIdx+1}. ${esc(w.l3Rooms[roomId])}</h2>
-    <p class="muted">${esc(w.l3RoomSub[roomId])}</p>
+    <p class="muted">${esc(typeGuidance(state.productType, roomId))}</p>
     <div class="q-dots">
       ${qs.map((item, i) => {
         const a = answers[item.key];
@@ -1776,9 +1868,11 @@ function renderRoomView(roomId, w) {
       </div>` : ''}
     </div>` : ''}
     <div class="panel-actions">
-      ${stepIdx > 0 ? `<button type="button" class="secondary" data-action="qStep" data-room="${roomId}" data-step="${stepIdx-1}">${esc(w.l3PrevQ)}</button>` : ''}
+      ${stepIdx > 0 ? `<button type="button" class="secondary" data-action="qStep" data-room="${roomId}" data-step="${stepIdx-1}">${esc(w.l3PrevQ)}</button>` :
+        roomIdx > 0 ? `<button type="button" class="secondary" data-action="iView" data-id="${roomIds[roomIdx-1]}">${esc(w.l3BackPrevRoom)}</button>` :
+        `<button type="button" class="secondary" data-action="iView" data-id="setup">${esc(w.l3BackSetup)}</button>`}
       ${stepIdx < qs.length - 1 ? `<button type="button" class="primary" data-action="qStep" data-room="${roomId}" data-step="${stepIdx+1}">${esc(w.l3NextQ)}</button>` :
-        nextRoom ? `<button type="button" class="primary" data-action="iView" data-id="${nextRoom}">${esc(w.l3NextRoom)}</button>` :
+        nextRoom ? `<button type="button" class="primary" data-action="iView" data-id="${nextRoom}">${esc(w.l3NextRoomPrefix)} ${roomIdx+2} · ${esc(w.l3Rooms[nextRoom])} →</button>` :
         `<button type="button" class="primary" data-action="iView" data-id="summary">${esc(w.l3ToSummary)}</button>`}
     </div>
   </div>`;
@@ -2154,13 +2248,18 @@ document.addEventListener('click', event=>{
         }
       }
       render();
+      if (id !== 'other') document.querySelector('#impl-section')?.scrollIntoView({ behavior:'smooth', block:'start' });
       break;
     }
+    case 'scrollToImpl':
+      document.querySelector('#impl-section')?.scrollIntoView({ behavior:'smooth', block:'start' });
+      break;
     case 'setImplFormat':
       if (implementationFormats.includes(id)) {
         state.implementationFormat = id;
         save();
         render();
+        if (id !== 'other') document.querySelector('#setup-summary')?.scrollIntoView({ behavior:'smooth', block:'nearest' });
       }
       break;
     case 'qStep': {
